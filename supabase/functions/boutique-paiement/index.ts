@@ -1,7 +1,8 @@
-// Boutique PokéFaction : crée la page de paiement Stripe d'une commande (créée avant par pf_commande_creer).
-// Le joueur envoie { session, commande } ; on vérifie que c'est bien SA commande (pf_commande_pour_paiement),
-// puis on demande à Stripe une session Checkout. Sans clé Stripe (secret STRIPE_SECRET_KEY pas encore mis par Eddy) :
-// « Paiement bientôt disponible ».
+// Boutique PokéFaction : crée la page de paiement Stripe Checkout d'une commande (créée avant par pf_commande_creer).
+// Le joueur envoie { session, commande } ; on vérifie que c'est SA commande (pf_commande_pour_paiement) et qu'il peut payer
+// maintenant (pf_paiement_etat : mode test = admins seulement ; mode réel = boutique ouverte par Eddy).
+// Clé secrète : celle entrée dans /admin → Paiements (Vault) ; secours : secret STRIPE_SECRET_KEY. Sans clé :
+// « Paiement bientôt disponible ». À déployer avec verify_jwt = false (le site n'envoie pas de jeton Supabase).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const entetes = {
@@ -24,20 +25,25 @@ Deno.serve(async (req) => {
   if (typeof session !== "string" || !/^[0-9a-f-]{36}$/.test(commande ?? "")) return reponse({ erreur: "Requête invalide." }, 400);
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data: etat } = await admin.rpc("pf_paiement_etat", { p_session: session });
+  const { data: cfg } = await admin.rpc("pf_paiement_secrets");
+  const cle: string | undefined = cfg?.secrete || Deno.env.get("STRIPE_SECRET_KEY");
+  if (!cle || !etat?.pour_moi) return reponse({ erreur: "Paiement bientôt disponible : la boutique ouvre très vite !" }, 503);
+
   const { data: cmd, error } = await admin.rpc("pf_commande_pour_paiement", { p_session: session, p_id: commande });
   if (error) return reponse({ erreur: error.message }, 400);
-
-  const cle = Deno.env.get("STRIPE_SECRET_KEY");
-  if (!cle) return reponse({ erreur: "Paiement bientôt disponible : la boutique ouvre très vite !" }, 503);
 
   const f = new URLSearchParams();
   f.set("mode", "payment");
   f.set("success_url", `${SITE}/boutique/merci?commande=${cmd.id}`);
-  f.set("cancel_url", `${SITE}/boutique?annule=1`);
+  f.set("cancel_url", `${SITE}/boutique/annule?commande=${cmd.id}`);
   f.set("client_reference_id", cmd.id);
   f.set("metadata[commande]", cmd.id);
   f.set("metadata[pseudo]", cmd.pseudo);
+  f.set("payment_intent_data[metadata][commande]", cmd.id);
   f.set("locale", "fr");
+  f.set("expires_at", String(Math.floor(Date.now() / 1000) + 35 * 60)); // Stripe : 30 min minimum
+  f.set("custom_text[submit][message]", `Livraison immédiate en jeu sur le pseudo ${cmd.pseudo}.`);
   (cmd.lignes as { nom: string; prix: number }[]).forEach((l, i) => {
     f.set(`line_items[${i}][quantity]`, "1");
     f.set(`line_items[${i}][price_data][currency]`, "eur");
@@ -46,11 +52,11 @@ Deno.serve(async (req) => {
   });
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `pf-${cmd.id}` },
     body: f,
   });
   const s = await r.json();
   if (!r.ok || !s.url) return reponse({ erreur: "Stripe a refusé la commande : " + (s.error?.message ?? r.status) }, 502);
-  await admin.rpc("pf_commande_stripe", { p_id: cmd.id, p_stripe: s.id });
+  await admin.rpc("pf_commande_stripe", { p_id: cmd.id, p_stripe: s.id, p_mode: s.livemode ? "live" : "test" });
   return reponse({ url: s.url });
 });
