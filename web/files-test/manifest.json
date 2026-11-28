@@ -192,6 +192,12 @@
   "url": "https://edge.forgecdn.net/files/7553/235/Cobblemon-fabric-1.7.3%2B1.21.1.jar"
  },
  {
+  "path": "mods/cobblemonarmory-1.5.4-fabric-1.21.1.jar",
+  "size": 920690,
+  "hash": "f2ee46e0d7eb54f524392f8ab75c5d4bf94f28dc",
+  "url": "https://cdn.modrinth.com/data/2GSJkNsi/versions/PtHN23gq/cobblemonarmory-1.5.4-fabric-1.21.1.jar"
+ },
+ {
   "path": "mods/cobblemonminigames-fabric-4.2.1+cobblemon1.7.3.jar",
   "size": 7944142,
   "hash": "6e1fa6188239adb31e0b54264a65aec14942084d",
@@ -673,8 +679,8 @@
  },
  {
   "path": "mods/pokefaction-core-6.13.0-test.jar",
-  "size": 24834850,
-  "hash": "d4db288667b5b053598aa1f92317ec0feb048736",
+  "size": 25363281,
+  "hash": "8c275a0f2da45f836ded5b1ca771efb4b0209b80",
   "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files-test/mods/pokefaction-core-6.13.0-test.jar"
  },
  {
