@@ -86,6 +86,10 @@ async function ecrire(img, fichier) {
   // contour() reste disponible si un jour il en faut un : contour(logo, rayon, [r, g, b]).
   const logo = rogner(brut, 0.01);
   const logo800 = reduire(logo, 800, Math.round(800 * logo.bitmap.height / logo.bitmap.width));
+  // 28/11 : nouveau logo du designer = gros logo (logo-officiel.png) + icône « P » (icone-officielle.png 512, icone-64.png) pour les petites places
+  const icone = rogner(await Jimp.read(path.join(__dirname, 'icone-officielle.png')), 0.0);
+  const icone64 = await Jimp.read(path.join(__dirname, 'icone-64.png'));
+  for (const l of [48, 96, 144, 200]) await ecrire(carre(icone, l, 0.02), path.join(launcher, 'src/assets/images/logo/icone-' + l + '.png'));
 
   // Launcher
   await ecrire(logo800, path.join(launcher, 'src/assets/images/logo/logo.png'));
@@ -94,7 +98,7 @@ async function ecrire(img, fichier) {
   for (const l of [48, 96, 144, 200, 400]) {
     await ecrire(reduire(logo, l, Math.round(l * logo.bitmap.height / logo.bitmap.width)), path.join(launcher, `src/assets/images/logo/logo-${l}.png`));
   }
-  await ecrire(carre(logo, 1024, 0.03), path.join(launcher, 'src/assets/images/icon/icon.png'));
+  await ecrire(carre(icone, 1024, 0.03), path.join(launcher, 'src/assets/images/icon/icon.png'));
   // Écran de chargement du jeu (Custom Splash Screen « Aspect1to1 ») : copié dans l'instance au clic sur Jouer
   await ecrire(carre(logo, 512, 0.04), path.join(launcher, 'src/assets/images/logo/ecran-chargement.png'));
 
@@ -102,23 +106,23 @@ async function ecrire(img, fichier) {
   const site = path.join(serveur, 'PokeFaction-Site');
   if (fs.existsSync(site)) {
     await ecrire(logo800, path.join(site, 'src/assets/logo-pf.png'));
-    await ecrire(carre(logo, 256, 0.02), path.join(site, 'public/favicon.png'));
-    await ecrire(carre(logo, 180, 0.08), path.join(site, 'public/apple-touch-icon.png'));
+    await ecrire(carre(icone, 256, 0.02), path.join(site, 'public/favicon.png'));
+    await ecrire(carre(icone, 180, 0.08), path.join(site, 'public/apple-touch-icon.png'));
   }
 
   // Panel
   const panel = path.join(serveur, 'PokeFaction-Panel');
   if (fs.existsSync(panel)) {
     await ecrire(logo800, path.join(panel, 'logo.png'));
-    await ecrire(reduire(logo, 144, Math.round(144 * logo.bitmap.height / logo.bitmap.width)), path.join(panel, 'logo-144.png'));
-    const b = await carre(logo, 256, 0.02).getBuffer('image/png');
+    await ecrire(carre(icone, 144, 0.02), path.join(panel, 'logo-144.png'));
+    const b = await carre(icone, 256, 0.02).getBuffer('image/png');
     fs.writeFileSync(path.join(panel, 'icone.ico'), png2icons.createICO(b, png2icons.HERMITE, 0, false));
     console.log('écrit PokeFaction-Panel/icone.ico');
   }
 
   // Mod (icône de Mod Menu) et icône du serveur (liste des serveurs du jeu)
   const mod = path.join(serveur, 'PokeFaction-Launcher/pokefaction-core/src/main/resources/assets/pokefaction/icon.png');
-  if (fs.existsSync(path.dirname(mod))) await ecrire(carre(logo, 128, 0.02), mod);
-  await ecrire(carre(logo, 64, 0.0), path.join(serveur, 'server-icon.png'));
-  await ecrire(carre(logo, 512, 0.03), path.join(serveur, 'PokeFaction-Launcher/pokefaction_icon_512.png'));
+  if (fs.existsSync(path.dirname(mod))) await ecrire(carre(icone, 128, 0.02), mod);
+  await ecrire(icone64, path.join(serveur, 'server-icon.png'));
+  await ecrire(carre(icone, 512, 0.03), path.join(serveur, 'PokeFaction-Launcher/pokefaction_icon_512.png'));
 })();
