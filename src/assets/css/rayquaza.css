@@ -881,3 +881,5 @@ body.instance-fermee .play-btn svg { width: 20px; height: 20px; }
 body.instance-fermee .maj-btn { display: none; }
 .accueil-fermee { max-width: 360px; margin: 12px 0 0 4px; padding: 0; text-align: left; font: 500 13px/1.5 'Inter', sans-serif; color: #e8dcb8; text-shadow: 0 1px 6px rgba(0,0,0,.85); }
 .accueil-fermee[hidden] { display: none; }
+
+.rail-test img { width: 30px; height: 30px; object-fit: contain; }
