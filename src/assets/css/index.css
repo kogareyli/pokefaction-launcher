@@ -100,7 +100,7 @@ img {
 .splash-logo {
     position: relative;
     width: 190px;
-    aspect-ratio: 820 / 752;
+    aspect-ratio: 800 / 597;
 }
 
 .splash {
@@ -335,7 +335,7 @@ img {
         #0a0a0b;
 }
 .fond-lueur, .splash-halo { display: none; }
-.splash-logo { aspect-ratio: 800 / 768; }
+.splash-logo { aspect-ratio: 800 / 597; width: 240px; }
 .splash { filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
 @keyframes logo-entree {
     0% { opacity: 0; scale: .6; filter: blur(10px); }
