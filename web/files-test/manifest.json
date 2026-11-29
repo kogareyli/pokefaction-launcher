@@ -78,12 +78,6 @@
   "url": "https://edge.forgecdn.net/files/5873/256/BetterF3-11.0.3-Fabric-1.21.1.jar"
  },
  {
-  "path": "mods/betterspawn-1.0.9-1.21.1.jar",
-  "size": 14005,
-  "hash": "19e6ddadc8e673ea590d56d38f693245bd814b5e",
-  "url": "https://edge.forgecdn.net/files/9413/80/betterspawn-1.0.9-1.21.1.jar"
- },
- {
   "path": "mods/BetterThirdPerson-Fabric-1.21-1.9.0.jar",
   "size": 52188,
   "hash": "ea0dd2747e5d52d1b64dd29498e59602e79d9b69",
@@ -679,8 +673,8 @@
  },
  {
   "path": "mods/pokefaction-core-6.13.0-test.jar",
-  "size": 26931210,
-  "hash": "80a99a70281f1bc3f95ee4723339c42de006270d",
+  "size": 26960970,
+  "hash": "c0579ff29380f1080ed95885f19c6807f1f429eb",
   "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files-test/mods/pokefaction-core-6.13.0-test.jar"
  },
  {
