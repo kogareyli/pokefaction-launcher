@@ -22,8 +22,8 @@ function ouvrir() {
     return new Promise(resolve => {
         fenetre = new BrowserWindow({
             title: "PokéFaction Anti-Cheat",
-            width: 440,
-            height: 300,
+            width: 480,
+            height: 290,
             resizable: false,
             maximizable: false,
             minimizable: false,
