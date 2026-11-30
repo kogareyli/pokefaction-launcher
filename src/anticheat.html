@@ -18,15 +18,11 @@
     color: #f2f2f0; font-family: 'Inter', 'Segoe UI', sans-serif;
     -webkit-app-region: drag;
   }
-  /* fond : un halo or très léger derrière le logo (30/11 : grille de carrés retirée, Eddy) */
+  /* fond : un halo or très léger derrière le logo (30/11, Eddy : grille de carrés, cadre et coins dorés retirés) */
   body::before {
     content: ''; position: absolute; inset: 0;
     background: radial-gradient(42% 46% at 50% 38%, rgba(245, 181, 12, .10) 0%, rgba(245, 181, 12, 0) 70%);
   }
-  .cadre { position: absolute; inset: 0; border: 1px solid rgba(245, 181, 12, .18); pointer-events: none; }
-  .coin { position: absolute; width: 14px; height: 14px; border-color: #f5b50c; border-style: solid; opacity: .7; }
-  .coin.hg { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; } .coin.hd { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
-  .coin.bg { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; } .coin.bd { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
   .logo { position: relative; width: 78px; height: 78px; margin-bottom: 14px; }
   .logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6)); }
   .logo svg { position: absolute; right: -8px; bottom: -6px; width: 30px; height: 30px; background: #08080a; border-radius: 50%; padding: 4px; }
@@ -46,8 +42,6 @@
 </style>
 </head>
 <body>
-  <div class="cadre"></div>
-  <div class="coin hg"></div><div class="coin hd"></div><div class="coin bg"></div><div class="coin bd"></div>
   <div class="logo">
     <img src="assets/images/logo/icone-200.png" alt="">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path class="coche" d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
