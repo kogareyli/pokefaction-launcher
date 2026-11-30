@@ -746,6 +746,8 @@ body[data-panel="settings"] .reseaux { display: none; }
 
 /* 3.0.6 : seul le logo monte (Jouer et les actus restent à leur place) */
 .accueil-logo { position: relative; top: -24px; }
+/* 1/12 (Eddy : « agrandis juste le logo et rapproche-le de Jouer un tout petit peu ») : environ 25 % plus grand, 10 px plus près */
+.accueil-logo { height: clamp(138px, 31vh, 250px); top: -14px; }
 
 /* ------------------------------------------------------------------ Rayquaza shiny : boutons dorés */
 /* L'or de l'anneau est le seul accent. Sur un fond doré, le texte et les icônes sont presque noirs (contraste 10:1). */
