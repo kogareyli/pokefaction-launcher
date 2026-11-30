@@ -155,11 +155,11 @@ class Home {
         this.majEnCours = true
         document.querySelector('.play-instance').style.display = 'none'
         document.querySelector('.info-starting-game').style.display = 'block'
-        this.progression(`LAUNCHER · mise à jour ${version}…`)
+        this.progression(`LAUNCHER · mise à jour…`)
         ipcRenderer.removeAllListeners('maj-progression')
         ipcRenderer.removeAllListeners('maj-installation')
         ipcRenderer.removeAllListeners('maj-erreur')
-        ipcRenderer.on('maj-progression', (_, p) => this.progression(`LAUNCHER · téléchargement de la version ${version}`, Math.round(p.percent || 0), 100))
+        ipcRenderer.on('maj-progression', (_, p) => this.progression(`LAUNCHER · téléchargement de la mise à jour`, Math.round(p.percent || 0), 100))
         ipcRenderer.on('maj-installation', () => this.progression('LAUNCHER · installation… il va redémarrer tout seul'))
         ipcRenderer.on('maj-erreur', () => {
             this.majEnCours = false
@@ -346,11 +346,11 @@ class Home {
     mettreAJourLauncher(version) {
         document.querySelector('.play-instance').style.display = 'none'
         document.querySelector('.info-starting-game').style.display = 'block'
-        this.progression(`LAUNCHER · mise à jour ${version}…`)
+        this.progression(`LAUNCHER · mise à jour…`)
         ipcRenderer.removeAllListeners('maj-progression')
         ipcRenderer.removeAllListeners('maj-installation')
         ipcRenderer.removeAllListeners('maj-erreur')
-        ipcRenderer.on('maj-progression', (_, p) => this.progression(`LAUNCHER · téléchargement de la version ${version}`, Math.round(p.percent || 0), 100))
+        ipcRenderer.on('maj-progression', (_, p) => this.progression(`LAUNCHER · téléchargement de la mise à jour`, Math.round(p.percent || 0), 100))
         ipcRenderer.on('maj-installation', () => this.progression('LAUNCHER · installation… il va redémarrer tout seul'))
         ipcRenderer.on('maj-erreur', () => {
             // Impossible de mettre à jour maintenant : on joue quand même avec la version actuelle

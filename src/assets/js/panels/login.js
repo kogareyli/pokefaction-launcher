@@ -85,7 +85,7 @@ class Login {
         // 3.0 : carte « Compte PokéFaction » au-dessus de la barre, version, membres du Discord, « Rester connecté »
         panneau.querySelector('.pf-ouvrir-compte')?.addEventListener('click', () => panneau.classList.toggle('pf-carte-ouverte'));
         const version = panneau.querySelector('.connexion-version');
-        if (version) version.textContent = 'v' + pkg.version;
+        if (version) version.textContent = 'v' + (pkg.versionAffichee || pkg.version);
         const rester = panneau.querySelector('.pf-rester');
         if (rester) {
             rester.checked = localStorage.getItem('pf-rester') !== 'false';

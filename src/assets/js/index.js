@@ -38,7 +38,7 @@ class Splash {
         let splash = splashes[Math.floor(Math.random() * splashes.length)];
         this.splashMessage.textContent = splash.message;
         this.splashAuthor.children[0].textContent = "@" + splash.author;
-        document.querySelector(".splash-version").textContent = `v${pkg.version}`;
+        document.querySelector(".splash-version").textContent = `v${pkg.versionAffichee || pkg.version}`; // 30/11 (Eddy) : les joueurs voient 1.0
         await sleep(100);
         document.querySelector("#splash").style.display = "flex";
         await sleep(150);
@@ -63,7 +63,7 @@ class Splash {
         });
 
         ipcRenderer.on('updateAvailable', (event, version) => {
-            this.setStatus(`Mise à jour ${version ? 'v' + version + ' ' : ''}trouvée !`);
+            this.setStatus(`Mise à jour trouvée !`); // 30/11 : plus de numéro affiché
             if (os.platform() == 'win32') {
                 this.toggleProgress();
                 this.veille(45000, 'Téléchargement de la mise à jour trop lent');
