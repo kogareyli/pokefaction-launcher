@@ -673,8 +673,8 @@
  },
  {
   "path": "mods/pokefaction-core-6.13.0-test.jar",
-  "size": 29504555,
-  "hash": "129dc44d5e7399b12ba0941e1be18e49effacb5f",
+  "size": 29506440,
+  "hash": "958300a81932744349a38c7eb66ce63952cfb3de",
   "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files-test/mods/pokefaction-core-6.13.0-test.jar"
  },
  {
@@ -2196,6 +2196,12 @@
   "url": "https://cdn.modrinth.com/data/PgpTtNoI/versions/iKYRZwnm/crops-3d%282%29.zip"
  },
  {
+  "path": "resourcepacks/Better-Leaves-9.6.zip",
+  "size": 1977146,
+  "hash": "fa3a961b82a9f15a4e80b1f7f021bc121649f073",
+  "url": "https://cdn.modrinth.com/data/uvpymuxq/versions/w4ReEpuG/Better-Leaves-9.6.zip"
+ },
+ {
   "path": "resourcepacks/Clean Connected Glass.zip",
   "size": 343093,
   "hash": "c9ba6b65d840057ddac7f3e8acb214ea5c318040",
@@ -2286,6 +2292,12 @@
   "url": "https://edge.forgecdn.net/files/7585/194/E19%20Cobblemon%20Minimap%20Icons.zip"
  },
  {
+  "path": "resourcepacks/Flower Clusters 1.2.1.zip",
+  "size": 140904,
+  "hash": "9fd52f472ef18b0de3a8618632c97173331faf0d",
+  "url": "https://cdn.modrinth.com/data/rKubepOk/versions/PnXx6ERL/Flower%20Clusters%201.2.1.zip"
+ },
+ {
   "path": "resourcepacks/FreshAnimations_v1.10.4.zip",
   "size": 850941,
   "hash": "73db740a6868e043c5e615c036fca2c912615b6e",
@@ -2311,15 +2323,9 @@
  },
  {
   "path": "resourcepacks/PokeFaction Interface.zip",
-  "size": 317205,
-  "hash": "634c9257d1e208532c4b63bd8615b5eb41d65451",
+  "size": 326858,
+  "hash": "11bbc0b49c5de64304e56563408493d397564c3f",
   "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files-test/resourcepacks/PokeFaction%20Interface.zip"
- },
- {
-  "path": "resourcepacks/PokeFaction Musique.zip",
-  "size": 43127154,
-  "hash": "684bb97fb92fc3b464fd07c56b6073cb7986bc6c",
-  "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/resourcepacks/PokeFaction%20Musique.zip"
  },
  {
   "path": "shaderpacks/COBBLEVERSE - Shaders (High Quality).txt",
