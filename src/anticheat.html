@@ -7,54 +7,72 @@
 <link rel="stylesheet" href="assets/css/font.css">
 <style>
   /* Fenêtre « PokéFaction Anti-Cheat » : s'ouvre au clic sur Jouer, protège le jeu, puis laisse la place au jeu.
-     30/11 (Eddy : « fais-le plus joli et ne donne aucune info de ce qu'on regarde ») : plus aucune liste de vérifications,
-     un seul message neutre, un anneau d'or qui se remplit autour du bouclier. Noir et or, sobre. */
+     30/11 (Eddy : « rends l'anticheat plus stylé, comme Easy Anti-Cheat ou d'autres », « ne donne aucune info de ce qu'on
+     regarde ») : écran de démarrage façon anti-cheat de jeu : grand logo, nom en capitales espacées, barre fine qui avance avec
+     un reflet qui passe, un seul message neutre, signature « protégé par » en bas. Noir et or, sobre. */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; user-select: none; }
   body {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-    padding: 22px 28px 20px;
-    background: radial-gradient(80% 65% at 50% 0%, #1c1a15 0%, rgba(28, 26, 21, 0) 70%), #0a0a0b;
-    border: 1px solid rgba(245, 181, 12, .16);
-    color: #f2f2f0;
-    font-family: 'Inter', 'Segoe UI', sans-serif;
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #08080a;
+    color: #f2f2f0; font-family: 'Inter', 'Segoe UI', sans-serif;
     -webkit-app-region: drag;
   }
-  .anneau { position: relative; width: 92px; height: 92px; }
-  .anneau svg.rond { position: absolute; inset: 0; transform: rotate(-90deg); }
-  .anneau circle { fill: none; stroke-width: 4; }
-  .anneau .fond { stroke: rgba(255, 255, 255, .07); }
-  .anneau .plein { stroke: #f5b50c; stroke-linecap: round; stroke-dasharray: 264; stroke-dashoffset: 264; transition: stroke-dashoffset .45s ease; }
-  .anneau img { position: absolute; left: 50%; top: 50%; width: 44px; transform: translate(-50%, -50%); opacity: .95; }
-  .bouclier { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; background: #0a0a0b; border-radius: 50%; padding: 3px; }
-  .bouclier path { fill: none; stroke: #f5b50c; stroke-width: 1.8; stroke-linejoin: round; }
-  .bouclier .coche { stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset .4s ease .15s; }
-  body.ok .bouclier .coche { stroke-dashoffset: 0; }
-  .titre { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
-  .titre span { color: #f5b50c; }
-  .etat { font-size: 12.5px; font-weight: 600; color: rgba(242, 242, 240, .72); min-height: 17px; }
+  /* fond : un halo or très léger derrière le logo et une fine grille qui défile lentement */
+  body::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(42% 46% at 50% 38%, rgba(245, 181, 12, .10) 0%, rgba(245, 181, 12, 0) 70%);
+  }
+  .grille {
+    position: absolute; inset: -40px; opacity: .06;
+    background-image: linear-gradient(rgba(245, 181, 12, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 181, 12, .5) 1px, transparent 1px);
+    background-size: 26px 26px; animation: defile 18s linear infinite;
+  }
+  @keyframes defile { to { transform: translate(26px, 26px); } }
+  .cadre { position: absolute; inset: 0; border: 1px solid rgba(245, 181, 12, .18); pointer-events: none; }
+  .coin { position: absolute; width: 14px; height: 14px; border-color: #f5b50c; border-style: solid; opacity: .7; }
+  .coin.hg { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; } .coin.hd { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+  .coin.bg { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; } .coin.bd { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+  .logo { position: relative; width: 78px; height: 78px; margin-bottom: 14px; }
+  .logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6)); }
+  .logo svg { position: absolute; right: -8px; bottom: -6px; width: 30px; height: 30px; background: #08080a; border-radius: 50%; padding: 4px; }
+  .logo svg path { fill: none; stroke: #f5b50c; stroke-width: 1.8; stroke-linejoin: round; }
+  .logo svg .coche { stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset .45s ease .15s; }
+  body.ok .logo svg .coche { stroke-dashoffset: 0; }
+  .nom { position: relative; font-size: 15px; font-weight: 800; letter-spacing: .32em; text-indent: .32em; }
+  .nom span { color: #f5b50c; }
+  .barre { position: relative; width: 250px; height: 3px; margin: 18px 0 10px; background: rgba(255, 255, 255, .08); border-radius: 3px; overflow: hidden; }
+  .barre .plein { position: absolute; inset: 0 auto 0 0; width: 0; background: #f5b50c; border-radius: 3px; transition: width .4s ease; }
+  .barre .reflet { position: absolute; top: 0; bottom: 0; width: 60px; left: -60px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: reflet 1.6s ease-in-out infinite; }
+  @keyframes reflet { to { left: 260px; } }
+  body.ok .barre .reflet { animation: none; opacity: 0; }
+  .etat { position: relative; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; color: rgba(242, 242, 240, .6); min-height: 15px; }
   body.ok .etat { color: #f5b50c; }
-  .pied { font-size: 10.5px; color: rgba(242, 242, 240, .32); text-align: center; }
+  .signature { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 9.5px; letter-spacing: .18em;
+    color: rgba(242, 242, 240, .28); text-transform: uppercase; }
 </style>
 </head>
 <body>
-  <div class="anneau">
-    <svg class="rond" viewBox="0 0 92 92" aria-hidden="true"><circle class="fond" cx="46" cy="46" r="42"/><circle class="plein" id="plein" cx="46" cy="46" r="42"/></svg>
-    <img src="assets/images/logo/icone-96.png" srcset="assets/images/logo/icone-96.png 1x, assets/images/logo/icone-144.png 1.5x, assets/images/logo/icone-200.png 2x" alt="">
-    <svg class="bouclier" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path class="coche" d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+  <div class="grille"></div>
+  <div class="cadre"></div>
+  <div class="coin hg"></div><div class="coin hd"></div><div class="coin bg"></div><div class="coin bd"></div>
+  <div class="logo">
+    <img src="assets/images/logo/icone-200.png" alt="">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path class="coche" d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
   </div>
-  <div class="titre">PokéFaction <span>Anti-Cheat</span></div>
+  <div class="nom">POKÉFACTION <span>ANTI-CHEAT</span></div>
+  <div class="barre"><div class="plein" id="plein"></div><div class="reflet"></div></div>
   <div class="etat" id="etat">Protection du jeu…</div>
-  <div class="pied">Partie surveillée · les tricheurs sont bannis</div>
+  <div class="signature">Partie protégée · PokéFaction Anti-Cheat</div>
 <script>
   const { ipcRenderer } = require('electron');
   const $ = id => document.getElementById(id);
-  const TOUR = 264;
   ipcRenderer.on('anticheat-progres', (e, p) => {
-    if (typeof p.pct === 'number') $('plein').style.strokeDashoffset = String(TOUR * (1 - Math.max(0.02, Math.min(1, p.pct / 100))));
+    if (typeof p.pct === 'number') $('plein').style.width = Math.max(3, Math.min(100, p.pct)) + '%';
     if (p.fin || p.pct === 100) {
       document.body.classList.add('ok');
-      $('plein').style.strokeDashoffset = '0';
+      $('plein').style.width = '100%';
       $('etat').textContent = 'Protection active';
     }
   });
