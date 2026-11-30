@@ -553,7 +553,7 @@ class Home {
             ipcRenderer.send('anticheat-actif')
             if (corrige.length) {
                 // 30/11 (Eddy) : jamais le détail de ce qui a été trouvé
-                const html = 'Un élément non autorisé a été retiré de ton jeu.<br>Si tu penses que c'est une erreur, contacte le staff sur Discord.'
+                const html = 'Un élément non autorisé a été retiré de ton jeu.<br>Si tu penses que c’est une erreur, contacte le staff sur Discord.'
                 new popup().openPopup({ title: 'PokéFaction Anti-Cheat', content: html, color: 'red', options: true })
             }
         } catch (err) { console.error('anti-triche', err); ipcRenderer.send('anticheat-fermer') }
