@@ -6,74 +6,36 @@
 <title>PokéFaction Anti-Cheat</title>
 <link rel="stylesheet" href="assets/css/font.css">
 <style>
-  /* Fenêtre « PokéFaction Anti-Cheat » : s'ouvre au clic sur Jouer, protège le jeu, puis laisse la place au jeu.
-     30/11 (Eddy : « rends l'anticheat plus stylé, comme Easy Anti-Cheat ou d'autres », « ne donne aucune info de ce qu'on
-     regarde ») : écran de démarrage façon anti-cheat de jeu : grand logo, nom en capitales espacées, barre fine qui avance avec
-     un reflet qui passe, un seul message neutre, signature « protégé par » en bas. Noir et or, sobre. */
+  /* Fenêtre « PokéFaction Anti-Cheat » : s'ouvre au clic sur Jouer, analyse le jeu, puis laisse la place au jeu.
+     30/11 (Eddy : « refais-le mais plus simple ») : fond noir uni, le logo, le nom, une barre fine et un seul message neutre.
+     Rien d'autre (plus de grille, de cadre, de coins dorés, de halo, de bouclier ni de ligne en bas). */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; user-select: none; }
   body {
-    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: #08080a;
-    color: #f2f2f0; font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #0b0b0d; color: #f2f2f0; font-family: 'Inter', 'Segoe UI', sans-serif;
     -webkit-app-region: drag;
   }
-  /* fond : un halo or très léger derrière le logo et une fine grille qui défile lentement */
-  body::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(42% 46% at 50% 38%, rgba(245, 181, 12, .10) 0%, rgba(245, 181, 12, 0) 70%);
-  }
-  .grille {
-    position: absolute; inset: -40px; opacity: .06;
-    background-image: linear-gradient(rgba(245, 181, 12, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 181, 12, .5) 1px, transparent 1px);
-    background-size: 26px 26px; animation: defile 18s linear infinite;
-  }
-  @keyframes defile { to { transform: translate(26px, 26px); } }
-  .cadre { position: absolute; inset: 0; border: 1px solid rgba(245, 181, 12, .18); pointer-events: none; }
-  .coin { position: absolute; width: 14px; height: 14px; border-color: #f5b50c; border-style: solid; opacity: .7; }
-  .coin.hg { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; } .coin.hd { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
-  .coin.bg { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; } .coin.bd { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
-  .logo { position: relative; width: 78px; height: 78px; margin-bottom: 14px; }
-  .logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6)); }
-  .logo svg { position: absolute; right: -8px; bottom: -6px; width: 30px; height: 30px; background: #08080a; border-radius: 50%; padding: 4px; }
-  .logo svg path { fill: none; stroke: #f5b50c; stroke-width: 1.8; stroke-linejoin: round; }
-  .logo svg .coche { stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset .45s ease .15s; }
-  body.ok .logo svg .coche { stroke-dashoffset: 0; }
-  .nom { position: relative; font-size: 15px; font-weight: 800; letter-spacing: .32em; text-indent: .32em; }
-  .nom span { color: #f5b50c; }
-  .barre { position: relative; width: 250px; height: 3px; margin: 18px 0 10px; background: rgba(255, 255, 255, .08); border-radius: 3px; overflow: hidden; }
-  .barre .plein { position: absolute; inset: 0 auto 0 0; width: 0; background: #f5b50c; border-radius: 3px; transition: width .4s ease; }
-  .barre .reflet { position: absolute; top: 0; bottom: 0; width: 60px; left: -60px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); animation: reflet 1.6s ease-in-out infinite; }
-  @keyframes reflet { to { left: 260px; } }
-  body.ok .barre .reflet { animation: none; opacity: 0; }
-  .etat { position: relative; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; color: rgba(242, 242, 240, .6); min-height: 15px; }
-  body.ok .etat { color: #f5b50c; }
-  .signature { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 9.5px; letter-spacing: .18em;
-    color: rgba(242, 242, 240, .28); text-transform: uppercase; }
+  .logo { width: 64px; height: 64px; object-fit: contain; margin-bottom: 14px; }
+  .nom { font-size: 13px; font-weight: 700; letter-spacing: .28em; text-indent: .28em; }
+  .barre { width: 220px; height: 3px; margin: 16px 0 10px; background: rgba(255, 255, 255, .08); border-radius: 3px; overflow: hidden; }
+  .plein { width: 0; height: 100%; background: #f5b50c; border-radius: 3px; transition: width .4s ease; }
+  .etat { font-size: 11.5px; color: rgba(242, 242, 240, .6); min-height: 15px; }
 </style>
 </head>
 <body>
-  <div class="grille"></div>
-  <div class="cadre"></div>
-  <div class="coin hg"></div><div class="coin hd"></div><div class="coin bg"></div><div class="coin bd"></div>
-  <div class="logo">
-    <img src="assets/images/logo/icone-200.png" alt="">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path class="coche" d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
-  </div>
-  <div class="nom">POKÉFACTION <span>ANTI-CHEAT</span></div>
-  <div class="barre"><div class="plein" id="plein"></div><div class="reflet"></div></div>
-  <div class="etat" id="etat">Protection du jeu…</div>
-  <div class="signature">Partie protégée · PokéFaction Anti-Cheat</div>
+  <img class="logo" src="assets/images/logo/icone-200.png" alt="">
+  <div class="nom">POKÉFACTION ANTI-CHEAT</div>
+  <div class="barre"><div class="plein" id="plein"></div></div>
+  <div class="etat" id="etat">Analyse du jeu…</div>
 <script>
   const { ipcRenderer } = require('electron');
   const $ = id => document.getElementById(id);
   ipcRenderer.on('anticheat-progres', (e, p) => {
     if (typeof p.pct === 'number') $('plein').style.width = Math.max(3, Math.min(100, p.pct)) + '%';
     if (p.fin || p.pct === 100) {
-      document.body.classList.add('ok');
       $('plein').style.width = '100%';
-      $('etat').textContent = 'Protection active';
+      $('etat').textContent = 'Analyse terminée';
     }
   });
 </script>

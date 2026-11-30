@@ -85,7 +85,7 @@ export async function analyserJeu(dossierInstance, etape) {
     const debut = Date.now();
     const corrige = [];
     // 30/11 (Eddy : « ne donne aucune info de ce qu'on regarde ») : un seul message neutre, jamais le détail des vérifications
-    const signaler = (texte, pct) => { try { etape({ texte: pct === 100 ? 'Protection active' : 'Protection du jeu…', pct, fin: pct === 100 }); } catch { } };
+    const signaler = (texte, pct) => { try { etape({ texte: pct === 100 ? 'Analyse terminée' : 'Analyse du jeu…', pct, fin: pct === 100 }); } catch { } };
     const quarantaine = nom => { const d = path.join(dossierInstance, nom); fs.mkdirSync(d, { recursive: true }); return d; };
 
     // 1. Mods : un .jar de triche est retiré (le launcher efface ensuite tout ce qui n'est pas dans le modpack)
