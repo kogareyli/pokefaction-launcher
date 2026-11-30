@@ -18,17 +18,11 @@
     color: #f2f2f0; font-family: 'Inter', 'Segoe UI', sans-serif;
     -webkit-app-region: drag;
   }
-  /* fond : un halo or très léger derrière le logo et une fine grille qui défile lentement */
+  /* fond : un halo or très léger derrière le logo (30/11 : grille de carrés retirée, Eddy) */
   body::before {
     content: ''; position: absolute; inset: 0;
     background: radial-gradient(42% 46% at 50% 38%, rgba(245, 181, 12, .10) 0%, rgba(245, 181, 12, 0) 70%);
   }
-  .grille {
-    position: absolute; inset: -40px; opacity: .06;
-    background-image: linear-gradient(rgba(245, 181, 12, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 181, 12, .5) 1px, transparent 1px);
-    background-size: 26px 26px; animation: defile 18s linear infinite;
-  }
-  @keyframes defile { to { transform: translate(26px, 26px); } }
   .cadre { position: absolute; inset: 0; border: 1px solid rgba(245, 181, 12, .18); pointer-events: none; }
   .coin { position: absolute; width: 14px; height: 14px; border-color: #f5b50c; border-style: solid; opacity: .7; }
   .coin.hg { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; } .coin.hd { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
@@ -54,7 +48,6 @@
 </style>
 </head>
 <body>
-  <div class="grille"></div>
   <div class="cadre"></div>
   <div class="coin hg"></div><div class="coin hd"></div><div class="coin bg"></div><div class="coin bd"></div>
   <div class="logo">
