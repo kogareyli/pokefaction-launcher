@@ -50,10 +50,14 @@ Deno.serve(async (req) => {
     f.set(`line_items[${i}][price_data][currency]`, "eur");
     f.set(`line_items[${i}][price_data][unit_amount]`, String(l.prix));
     f.set(`line_items[${i}][price_data][product_data][name]`, `${l.nom} (PokéFaction, pour ${cmd.pseudo})`);
+    // 1/12 : Managed Payments exige un code de taxe par article (contenu numérique : services fournis par voie électronique),
+    // et nos prix sont TTC : la taxe est comprise dedans (sinon Stripe l'ajouterait et le montant payé ne correspondrait plus)
+    f.set(`line_items[${i}][price_data][product_data][tax_code]`, "txcd_10000000");
+    f.set(`line_items[${i}][price_data][tax_behavior]`, "inclusive");
   });
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `pf2-${cmd.id}` },
+    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `pf3-${cmd.id}` },
     body: f,
   });
   const s = await r.json();
