@@ -30,9 +30,16 @@ class Config {
         let instancesList = []
         instances = Object.entries(instances)
 
+        // 1/12 (Eddy : « automatise que le jour de l'ouverture tout s'ouvre ») : dates dans web/instances (ISO avec fuseau) :
+        //   « ouverture » : à partir de cette date, plus de liste blanche pour ce pack (tout le monde peut jouer) ;
+        //   « jusqua »    : à partir de cette date, ce pack n'existe plus (le cadenas « Bientôt » d'avant l'ouverture).
+        const maintenant = Date.now()
         for (let [name, data] of instances) {
             let instance = data
-            if (instance && typeof instance.url === 'string' && !instance.url.includes('?')) instance.url += `?t=${Date.now()}`
+            if (!instance || typeof instance !== 'object') continue
+            if (instance.jusqua && maintenant >= Date.parse(instance.jusqua)) continue
+            if (instance.ouverture && maintenant >= Date.parse(instance.ouverture)) instance.whitelistActive = false
+            if (typeof instance.url === 'string' && !instance.url.includes('?')) instance.url += `?t=${Date.now()}`
             instancesList.push(instance)
         }
         return instancesList

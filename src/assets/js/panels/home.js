@@ -277,7 +277,7 @@ class Home {
         // Statut du serveur rafraîchi toutes les minutes (seulement quand l'accueil est affiché)
         setInterval(async () => {
             if (!document.querySelector('.home.active') || document.hidden) return
-            try { await this.instancePermise(instancesList) } catch (err) { console.error('instance permise', err) }
+            try { await this.instancePermise() } catch (err) { console.error('instance permise', err) } // liste fraîche : l'heure d'ouverture passe toute seule
             let configClient = await this.db.readData('configClient')
             let instance = instancesList.find(i => i.name == configClient?.instance_select)
             if (instance) setStatus(instance.status)
@@ -285,7 +285,7 @@ class Home {
         // 1/12 : retour sur l'accueil (après une connexion ou un changement de compte) : le pack affiché suit le compte
         const accueil = document.querySelector('.home')
         if (accueil) new MutationObserver(() => {
-            if (accueil.classList.contains('active')) this.instancePermise(instancesList).catch(err => console.error('instance permise', err))
+            if (accueil.classList.contains('active')) this.instancePermise().catch(err => console.error('instance permise', err))
         }).observe(accueil, { attributes: true, attributeFilter: ['class'] })
 
         instancePopup.addEventListener('click', async e => {

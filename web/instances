@@ -215,7 +215,8 @@
             "pokefaction.com",
             "play.pokefaction.com",
             "impairment-session.tun.ply.gg"
-        ]
+        ],
+        "ouverture": "2026-12-05T20:00:00+01:00"
     },
     "PokeFaction-Release": {
         "name": "PokeFaction-Release",
@@ -432,6 +433,7 @@
         "ferme": {
             "titre": "Bientôt",
             "message": "PokéFaction ouvre le samedi 5 décembre à 20 h. À très vite !"
-        }
+        },
+        "jusqua": "2026-12-05T20:00:00+01:00"
     }
 }
