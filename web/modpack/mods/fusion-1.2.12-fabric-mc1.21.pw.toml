@@ -1,0 +1,12 @@
+name = "fusion-1.2.12-fabric-mc1.21"
+filename = "fusion-1.2.12-fabric-mc1.21.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/p19vrgc2/versions/6fQXv7Yl/fusion-1.2.12-fabric-mc1.21.jar"
+hash-format = "sha512"
+hash = "571db7262ae65a1e556013bb94843c701b8bc9c68527b736bb01bc3a62077a76924a7fea76623842b19acb42cfe987e11803d6e01be2f55350b0c804acaa505b"
+
+[update.modrinth]
+mod-id = "p19vrgc2"
+version = "6fQXv7Yl"

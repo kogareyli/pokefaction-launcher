@@ -1,0 +1,12 @@
+name = "MobsBeGone-0.0.7"
+filename = "MobsBeGone-0.0.7.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/hXvXSxxg/versions/B5tawRRL/MobsBeGone-0.0.7.jar"
+hash-format = "sha512"
+hash = "ccb53610de6d477da5a307f75e74c4ec68984afff00e9a4497dd4c9c77d2d6bfd55973ebc760102a4e6a93c0cac41fb0f5c2b7aec03e5c824cdf6f6c7847efbd"
+
+[update.modrinth]
+mod-id = "hXvXSxxg"
+version = "B5tawRRL"

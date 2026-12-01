@@ -1,0 +1,12 @@
+name = "defaultoptions-fabric-1.21.1-21.1.7"
+filename = "defaultoptions-fabric-1.21.1-21.1.7.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/WEg59z5b/versions/xaqHFEAN/defaultoptions-fabric-1.21.1-21.1.7.jar"
+hash-format = "sha512"
+hash = "1aae0d6af43c1b4b50e93e0ba5b7f3c093ad4093edc7e8ff574014c05772bb9ae0209583645bf8da164f672c8fe007243680968cedbbab43c70b97363e6fb8c7"
+
+[update.modrinth]
+mod-id = "WEg59z5b"
+version = "xaqHFEAN"

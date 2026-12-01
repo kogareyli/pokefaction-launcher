@@ -1,0 +1,12 @@
+name = "waveycapes-fabric-1.11.3-mc1.21.1"
+filename = "waveycapes-fabric-1.11.3-mc1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/kYuIpRLv/versions/NuT1fOdy/waveycapes-fabric-1.11.3-mc1.21.1.jar"
+hash-format = "sha512"
+hash = "382a94187354248dc53214687aaccbe59bd098de2399ba701fdc4f5b46796da81c090e6d17738ffe9797aae6d3d457866351c21afe40db48182cf55f0a286e09"
+
+[update.modrinth]
+mod-id = "kYuIpRLv"
+version = "NuT1fOdy"

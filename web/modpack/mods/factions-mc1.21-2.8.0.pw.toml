@@ -1,0 +1,12 @@
+name = "factions-mc1.21-2.8.0"
+filename = "factions-mc1.21-2.8.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZjwW8Q6n/versions/JSZER60J/factions-mc1.21-2.8.0.jar"
+hash-format = "sha512"
+hash = "89e15f0552c122b05a61cf3e16f90dc59556f6d97ef3868bc5ea36654d026a4328ec8f34281074d86fef77c730e1c998bfce501d5333b42892a6d0a9451f10dc"
+
+[update.modrinth]
+mod-id = "ZjwW8Q6n"
+version = "JSZER60J"

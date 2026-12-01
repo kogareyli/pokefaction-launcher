@@ -1,0 +1,12 @@
+name = "Flower Clusters 1.2.1"
+filename = "Flower Clusters 1.2.1.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/rKubepOk/versions/PnXx6ERL/Flower%20Clusters%201.2.1.zip"
+hash-format = "sha512"
+hash = "35c4c9edbcb09fda81b393e0aeba43368de1c43ae9a0a87dc156f78604490a5337f743a4d0e00e06b23b018203649ad9839d9e2cc14bf7627beb71aca76a4684"
+
+[update.modrinth]
+mod-id = "rKubepOk"
+version = "PnXx6ERL"

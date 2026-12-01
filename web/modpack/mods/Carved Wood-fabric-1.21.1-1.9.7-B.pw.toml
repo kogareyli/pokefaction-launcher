@@ -1,0 +1,12 @@
+name = "Carved Wood-fabric-1.21.1-1.9.7-B"
+filename = "Carved Wood-fabric-1.21.1-1.9.7-B.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/WuwijfrW/versions/h1wI9HyK/Carved%20Wood-fabric-1.21.1-1.9.7-B.jar"
+hash-format = "sha512"
+hash = "be1f1a67b76f5d92a0d7c56a7e25976062e40e33a17aa52246da988253e21ae879196939834b896739ffdc486de7149d23951639772524e59f7ac6b13ab5d84a"
+
+[update.modrinth]
+mod-id = "WuwijfrW"
+version = "h1wI9HyK"

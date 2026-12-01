@@ -1,0 +1,12 @@
+name = "rctapi-fabric-1.21.1-0.15.2-beta"
+filename = "rctapi-fabric-1.21.1-0.15.2-beta.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/CBfM2yw7/versions/9OZx0coL/rctapi-fabric-1.21.1-0.15.2-beta.jar"
+hash-format = "sha512"
+hash = "f0e740fed61051e2e4a35345e8900d0dcf59c6e69de59ae5c8f1a88e06c8f4aa711e7c2480c7d86d95b1e03a1b9466031d092d9eea1bcb3d2362c8db746c4150"
+
+[update.modrinth]
+mod-id = "CBfM2yw7"
+version = "9OZx0coL"

@@ -1,0 +1,12 @@
+name = "simplehomes-fabric-1.21.1-1.0.0"
+filename = "simplehomes-fabric-1.21.1-1.0.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/zxqNtU6s/versions/zi9zF3wO/simplehomes-fabric-1.21.1-1.0.0.jar"
+hash-format = "sha512"
+hash = "ee754b06752a727f99077a19ecf3851a6b031a98a501f40fa011ed9c7c511187a33ebefd3f7fb3c6050c74ac216a6e027af1b61a29ab9db3a0ebab0d0707c82a"
+
+[update.modrinth]
+mod-id = "zxqNtU6s"
+version = "zi9zF3wO"

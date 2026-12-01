@@ -1,0 +1,12 @@
+name = "Glowing Trim Armors MG-5.0"
+filename = "Glowing Trim Armors MG-5.0.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/zSHTYbCW/versions/fHqxyaq8/Glowing%20Trim%20Armors%5BMG-5.0%5D%5B1.21.0-1.21.1%5D.zip"
+hash-format = "sha512"
+hash = "b4faae249613246b7e3502e9979905cce18bf1f8286cd8cba0d87dd1ffb03c28c558d24f4bedaefb26e28f6bff470038376be871df62e8b393dcc3ba4edddc67"
+
+[update.modrinth]
+mod-id = "zSHTYbCW"
+version = "fHqxyaq8"

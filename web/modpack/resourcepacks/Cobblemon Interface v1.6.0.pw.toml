@@ -1,0 +1,12 @@
+name = "Cobblemon Interface v1.6.0"
+filename = "Cobblemon Interface v1.6.0.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/gfiYlQU0/versions/8SjyMuZO/Cobblemon%20Interface%20v1.6.0.zip"
+hash-format = "sha512"
+hash = "abdcfbebba867f7479080ca52f9ebbaecfdecd5a8b459508426f65543ade53fb8b8761b2f319a9a234167a8f24683334faaadd5134b5748d6a6f152cc9601c54"
+
+[update.modrinth]
+mod-id = "gfiYlQU0"
+version = "8SjyMuZO"

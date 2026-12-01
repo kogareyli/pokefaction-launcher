@@ -1,0 +1,13 @@
+name = "PokéFaction"
+author = "PokéFaction"
+version = "1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "0caec913c7e88081f1ee8d6a35e98dfbd439f2c5aa85312275ec9d18a77421eb"
+
+[versions]
+minecraft = "1.21.1"
+fabric = "0.18.4"
