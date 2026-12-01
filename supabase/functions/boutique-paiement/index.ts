@@ -11,7 +11,7 @@ const entetes = {
   "Content-Type": "application/json",
 };
 const reponse = (corps: unknown, statut = 200) => new Response(JSON.stringify(corps), { status: statut, headers: entetes });
-const SITE = Deno.env.get("SITE_URL") ?? "https://www.xn--pokfaction-d7a.com";
+const SITE = Deno.env.get("SITE_URL") ?? "https://www.pokefaction.com"; // 1/12 : adresse principale du site
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: entetes });
@@ -43,7 +43,8 @@ Deno.serve(async (req) => {
   f.set("payment_intent_data[metadata][commande]", cmd.id);
   f.set("locale", "fr");
   f.set("expires_at", String(Math.floor(Date.now() / 1000) + 35 * 60)); // Stripe : 30 min minimum
-  f.set("custom_text[submit][message]", `Livraison immédiate en jeu sur le pseudo ${cmd.pseudo}.`);
+  // 1/12 : plus de custom_text : Stripe le refuse avec Managed Payments (activé par défaut sur le compte d'Eddy).
+  // Le pseudo reste dans le nom de chaque article.
   (cmd.lignes as { nom: string; prix: number }[]).forEach((l, i) => {
     f.set(`line_items[${i}][quantity]`, "1");
     f.set(`line_items[${i}][price_data][currency]`, "eur");
@@ -52,7 +53,7 @@ Deno.serve(async (req) => {
   });
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `pf-${cmd.id}` },
+    headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `pf2-${cmd.id}` },
     body: f,
   });
   const s = await r.json();
