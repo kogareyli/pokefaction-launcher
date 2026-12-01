@@ -275,10 +275,16 @@ class Home {
         // Statut du serveur rafraîchi toutes les minutes (seulement quand l'accueil est affiché)
         setInterval(async () => {
             if (!document.querySelector('.home.active') || document.hidden) return
+            try { await this.instancePermise(instancesList) } catch (err) { console.error('instance permise', err) }
             let configClient = await this.db.readData('configClient')
             let instance = instancesList.find(i => i.name == configClient?.instance_select)
             if (instance) setStatus(instance.status)
         }, 60000)
+        // 1/12 : retour sur l'accueil (après une connexion ou un changement de compte) : le pack affiché suit le compte
+        const accueil = document.querySelector('.home')
+        if (accueil) new MutationObserver(() => {
+            if (accueil.classList.contains('active')) this.instancePermise(instancesList).catch(err => console.error('instance permise', err))
+        }).observe(accueil, { attributes: true, attributeFilter: ['class'] })
 
         instancePopup.addEventListener('click', async e => {
             let configClient = await this.db.readData('configClient')
@@ -397,8 +403,36 @@ class Home {
         }
     }
 
+    /**
+     * 1/12 (Eddy : « je me suis connecté sur mes autres comptes et j'ai accès ») : le pack choisi doit être permis au compte
+     * connecté (liste blanche de l'instance). Sinon on passe sur le pack ouvert à tous (cadenas « Bientôt » avant l'ouverture).
+     * Avant, ce contrôle ne se faisait qu'au démarrage du launcher : un compte ajouté ensuite gardait le pack du compte précédent.
+     * Rend le nom du pack retenu.
+     */
+    async instancePermise(liste) {
+        const cc = await this.db.readData('configClient')
+        const auth = await this.db.readData('accounts', cc?.account_selected)
+        const instances = liste || await config.getInstanceList()
+        const permise = i => !i.whitelistActive || (Array.isArray(i.whitelist) && i.whitelist.includes(auth?.name))
+        const choisie = instances.find(i => i.name == cc?.instance_select)
+        if (choisie && permise(choisie)) return choisie.name
+        const autre = instances.find(i => !i.whitelistActive) || instances.find(permise)
+        if (!autre) return null
+        cc.instance_select = autre.name
+        await this.db.updateData('configClient', cc)
+        try { this.afficherVersion(autre); setStatus(autre.status) } catch (err) { console.error('instance permise', err) }
+        await appliquerFermeture(autre.name).catch(() => { })
+        return autre.name
+    }
+
     /** Prépare et lance le jeu. true = le jeu est lancé (la fin du lancement est gérée par close / error). */
     async demarrerJeu(sansMaj) {
+        // 1/12 : jamais le pack d'un autre compte (liste blanche revue au moment de lancer, avec des données fraîches)
+        try { await this.instancePermise() } catch (e) {
+            console.error('[Instance permise]', e)
+            new popup().openPopup({ title: 'Vérification impossible', content: 'Le launcher n’a pas pu vérifier ton accès au serveur. Vérifie ta connexion internet, puis réessaie.', color: 'var(--or)', options: true })
+            return false
+        }
         // 22/11 : serveur fermé (fin de la bêta) ? Rien n'est lancé, même si l'accueil n'a pas encore été mis à jour.
         try {
             const cc = await this.db.readData('configClient')
