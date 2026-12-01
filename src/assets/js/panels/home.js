@@ -271,6 +271,8 @@ class Home {
                 this.afficherVersion(instance)
             }
         }
+        // 1/12 soir : dès l'ouverture, le bouton montre le bon état pour ce compte (Jouer, ou le cadenas « Bientôt »)
+        try { await this.instancePermise(instancesList) } catch (err) { console.error('instance permise', err) }
 
         // Statut du serveur rafraîchi toutes les minutes (seulement quand l'accueil est affiché)
         setInterval(async () => {
@@ -415,7 +417,9 @@ class Home {
         const instances = liste || await config.getInstanceList()
         const permise = i => !i.whitelistActive || (Array.isArray(i.whitelist) && i.whitelist.includes(auth?.name))
         const choisie = instances.find(i => i.name == cc?.instance_select)
-        if (choisie && permise(choisie)) return choisie.name
+        // 1/12 soir (Eddy : « j'ai toujours Jouer ») : le bouton (Jouer / cadenas « Bientôt ») est remis à jour à chaque fois,
+        // même quand le pack ne change pas ; avant, il ne l'était qu'après un clic sur Jouer
+        if (choisie && permise(choisie)) { await appliquerFermeture(choisie.name).catch(() => { }); return choisie.name }
         const autre = instances.find(i => !i.whitelistActive) || instances.find(permise)
         if (!autre) return null
         cc.instance_select = autre.name
