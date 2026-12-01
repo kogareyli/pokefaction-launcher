@@ -132,13 +132,38 @@ export async function appliquerEcranChargement(dossierInstance) {
     fs.mkdirSync(`${dossier}/customsplashscreen`, { recursive: true });
     const logo = `${dossier}/customsplashscreen/square_logo.png`;
     if (!fs.existsSync(logo) || !fs.readFileSync(logo).equals(image)) fs.writeFileSync(logo, image);
+    // 1/12 (Eddy : « mets toutes ces images en diapo sur le launcher et sur le chargement du jeu » ; « laisse le logo que en haut
+    // et en plus gros ») : le fond est une photo du serveur avec le logo en grand EN HAUT, déjà dessiné dedans
+    // (web/images/chargement, liste dans web/chargement.json) ; une photo différente à chaque lancement ; plus de logo au milieu.
+    // Sans internet : le dernier fond posé ; jamais posé : l'ancien écran (logo au milieu sur fond sombre).
+    const fond = `${dossier}/customsplashscreen/background.png`, tourFichier = `${dossier}/customsplashscreen/pokefaction-tour.txt`;
+    let avecFond = false;
+    try {
+        const nodeFetch = require('node-fetch');
+        const liste = await (await nodeFetch(`${pkg.url}/chargement.json?t=${Date.now()}`, { timeout: 4000 })).json();
+        const fonds = (Array.isArray(liste) ? liste : []).filter(u => typeof u === 'string' && u.startsWith('https://'));
+        if (fonds.length) {
+            let tour = parseInt(fs.existsSync(tourFichier) ? fs.readFileSync(tourFichier, 'utf8') : '', 10);
+            tour = ((Number.isFinite(tour) ? tour : Math.floor(Math.random() * fonds.length) - 1) + 1) % fonds.length;
+            const r = await nodeFetch(encodeURI(fonds[tour]), { timeout: 8000 });
+            if (!r.ok) throw new Error('fond ' + r.status);
+            const octets = await r.buffer();
+            if (octets.length < 1000 || octets[0] !== 0x89 || octets[1] !== 0x50) throw new Error('le fond n’est pas un PNG');
+            fs.writeFileSync(fond, octets);
+            fs.writeFileSync(tourFichier, String(tour));
+            avecFond = true;
+        }
+    } catch (err) {
+        console.error('fond du chargement', err);
+        avecFond = fs.existsSync(fond) && fs.existsSync(tourFichier); // un de nos fonds est déjà là
+    }
     const fichier = `${dossier}/customsplashscreen.json`;
     let cfg = {};
     try { cfg = JSON.parse(fs.readFileSync(fichier, 'utf8')); } catch { /* absent ou abîmé : on le refait */ }
     Object.assign(cfg, {
-        logoStyle: 'Aspect1to1',
+        logoStyle: avecFond ? 'Hidden' : 'Aspect1to1',
         logoBlend: false,
-        backgroundImage: false,
+        backgroundImage: avecFond,
         splashBackgroundColor: '#0A0A0B',
         splashProgressBarColor: '#b8944a',
         splashProgressFrameColor: '#383838',

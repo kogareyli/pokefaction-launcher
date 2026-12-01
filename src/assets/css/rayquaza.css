@@ -856,6 +856,9 @@ body[data-panel="settings"] .reseaux { display: none; }
     position: absolute; right: 126px; bottom: 26px; z-index: 4; display: flex; gap: 8px; flex: none;
 }
 .accueil.avec-diapo .diapo-vignette { flex: 0 0 auto; width: 92px; height: 52px; border-radius: 9px; opacity: .55; }
+/* 1/12 : 9 photos d'Eddy : plus de 6 vignettes = plus petites (la bande tient dans la fenêtre de 980 px sans toucher Jouer) */
+.accueil.avec-diapo .diapo-vignettes:has(> :nth-child(7)) { gap: 6px; }
+.accueil.avec-diapo .diapo-vignettes:has(> :nth-child(7)) .diapo-vignette { width: 64px; height: 36px; border-radius: 7px; }
 .accueil.avec-diapo .diapo-vignette.montree { opacity: 1; border-color: #d8c070; box-shadow: 0 0 0 1px #d8c070; }
 .accueil.avec-diapo .diapo-vignette:hover { opacity: 1; }
 /* le bouton Jouer se lit sur l'image : cadre un peu plus opaque */

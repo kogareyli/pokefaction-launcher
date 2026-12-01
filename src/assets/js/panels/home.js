@@ -192,7 +192,7 @@ class Home {
             if (typeof u === 'string' && u.startsWith('https://') && !images.includes(u)) images.push(encodeURI(u));
         // 3.4.7 : aucune image dans web/articles = pas d'actus (plus d'image de secours) ; 3.4.8 : le logo et Jouer ne bougent pas pour autant
         if (!images.length) { liste.style.display = 'none'; return; }
-        images = images.slice(0, 6);
+        images = images.slice(0, 12); // 1/12 : les 9 photos d'Eddy (avant : 6 au plus)
         // 3.4.6 (Eddy : « refais les actus ») : un diaporama (grande image qui change toute seule, vignettes en dessous)
         diaporama(liste, images, url => this.ouvrirArticle({ title: '', content: '' }, url, null));
         // Fermer l'article : croix, clic à côté, Échap
