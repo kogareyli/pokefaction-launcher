@@ -1054,5 +1054,41 @@
   "size": 268435,
   "hash": "c4f4d09a4b9362bcc952f370ce8c8b44d662dc42",
   "url": "https://cdn.modrinth.com/data/dlNu0RQY/versions/WuY7eJX9/wakes-0.4.1%2B1.21.1.jar"
+ },
+ {
+  "path": "mods/afk-cinematics-1.21.1.jar",
+  "size": 43564,
+  "hash": "c845821f6201b3af4eaaf52e37f4e381be1e8eee",
+  "url": "https://cdn.modrinth.com/data/MjVuY1gY/versions/UxoI2zMA/afk-cinematics-1.21.1.jar"
+ },
+ {
+  "path": "resourcepacks/ChristmasPack_26.3_v3.3.zip",
+  "size": 9466409,
+  "hash": "c97758352caa5134e7aa73becc01107a02c4e32e",
+  "url": "https://cdn.modrinth.com/data/GVW3MpmB/versions/XC3fqfHS/ChristmasPack_26.3_v3.3.zip"
+ },
+ {
+  "path": "resourcepacks/Emissive-Cobblemon-Ores-1.7.zip",
+  "size": 803304,
+  "hash": "8bb4afe1b3b1a3b2ec5edf14367cb29860197456",
+  "url": "https://cdn.modrinth.com/data/SpgcWKWY/versions/r0ix2gfK/Emissive-Cobblemon-Ores-1.7.zip"
+ },
+ {
+  "path": "resourcepacks/Canon PC Wallpapers.zip",
+  "size": 1423022,
+  "hash": "a86b33e6d4f782d4b8d5ae9e0ebfaea68c1746a0",
+  "url": "https://cdn.modrinth.com/data/chI5vWhB/versions/L55EKlrV/Canon%20PC%20Wallpapers.zip"
+ },
+ {
+  "path": "resourcepacks/EvenBetterEnchants_v2_r1.zip",
+  "size": 242292,
+  "hash": "e1bb05c0a9d61c345bf020d50f0d13d27a233752",
+  "url": "https://cdn.modrinth.com/data/6udpuGCH/versions/mXaMyhFE/EvenBetterEnchants_v2_r1.zip"
+ },
+ {
+  "path": "resourcepacks/3D Pokenavs.zip",
+  "size": 162473,
+  "hash": "0fb418885ee88f31e1a915c7733b34ddb9629a9c",
+  "url": "https://cdn.modrinth.com/data/APfalZZx/versions/5dkStwgi/3D%20Pokenavs.zip"
  }
 ]

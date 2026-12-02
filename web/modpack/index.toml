@@ -1686,9 +1686,43 @@ hash = "799348e24c23151d2b7f4f32eee449732a15d711aedc0efa00278936993d93ea"
 
 [[files]]
 file = "mods/pokefaction-core-1.0-client.jar"
-hash = "00717b70b7093503b8d5981aaf686528b3f304c547483cd88e1b311b1214aa51"
+hash = "c8a0dacc4ab2bbd29e60371f089748843302751a51213ac8459eae74c468e9f1"
 
 [[files]]
 file = "servers.dat"
 hash = "b0270964d5fb2146119d5aeddae9d52ebd8643516264b06a66a48c658cb931ac"
 preserve = true
+
+[[files]]
+file = "mods/afk-cinematics-1.21.1.pw.toml"
+hash = "a0e49a4c91b3aa54e37b6fc5bf8279ecd9e961e919a707cd2d069d9a05d74fe8"
+metafile = true
+
+[[files]]
+file = "resourcepacks/ChristmasPack_26.3_v3.3.pw.toml"
+hash = "5928431c5807491e27c9033a2eb3a78e36522fc3d4e65d6b596564d0db7821bd"
+metafile = true
+
+[[files]]
+file = "resourcepacks/Emissive-Cobblemon-Ores-1.7.pw.toml"
+hash = "7b7c2af185ad2cc4f6d3b58ad19d483d250045c0cd4d7177178b986e730ffeb4"
+metafile = true
+
+[[files]]
+file = "resourcepacks/Canon PC Wallpapers.pw.toml"
+hash = "f6e7bb9e747c2ed139b022d1f7e715841f49eb5d2fd6d64c20af77e404923014"
+metafile = true
+
+[[files]]
+file = "resourcepacks/EvenBetterEnchants_v2_r1.pw.toml"
+hash = "d94b084d83ed18becc14c00cad8dd10789fff86d84f036b5dc4d2d876159d12a"
+metafile = true
+
+[[files]]
+file = "resourcepacks/3D Pokenavs.pw.toml"
+hash = "d5d4fd262342d0661214614fa1af8c9759406d6546bad0fa6153776fcb7fff2b"
+metafile = true
+
+[[files]]
+file = "resourcepacks/CobbleCats-PokeFaction.zip"
+hash = "501ae92a24e81c0e68983a2eb7426b3fba665b45b4208ea89146527c8b3fd981"

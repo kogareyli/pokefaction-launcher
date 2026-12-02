@@ -1,0 +1,12 @@
+name = "Cobblemon: 3D Pokenavs"
+filename = "3D Pokenavs.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/APfalZZx/versions/5dkStwgi/3D%20Pokenavs.zip"
+hash-format = "sha512"
+hash = "e6447e653fbaf331d38486beef292610a2d43c4407833ce0c9d59c80b29aae2d88f30d347788d543f5a6ee971f1690a1ac5b94ed64e712d46e7492df661e4d8e"
+
+[update.modrinth]
+mod-id = "APfalZZx"
+version = "5dkStwgi"
