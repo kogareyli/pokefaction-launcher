@@ -1686,7 +1686,7 @@ hash = "799348e24c23151d2b7f4f32eee449732a15d711aedc0efa00278936993d93ea"
 
 [[files]]
 file = "mods/pokefaction-core-1.0-client.jar"
-hash = "c8a0dacc4ab2bbd29e60371f089748843302751a51213ac8459eae74c468e9f1"
+hash = "99e075716661af1aaec81710a4b8ebfe363554e77adf561181e9a2fc4c13ed71"
 
 [[files]]
 file = "servers.dat"
@@ -1726,3 +1726,8 @@ metafile = true
 [[files]]
 file = "resourcepacks/CobbleCats-PokeFaction.zip"
 hash = "501ae92a24e81c0e68983a2eb7426b3fba665b45b4208ea89146527c8b3fd981"
+
+[[files]]
+file = "resourcepacks/Cobblemotion_v1.5.1.pw.toml"
+hash = "d2ee67896998f188d6071a0013b293eefed4df3d4ee3b8928a8576d2f5d3e477"
+metafile = true
