@@ -67,15 +67,19 @@ export function modeAuto() {
     return mode;
 }
 
-/** Applique le mode choisi dans le dossier de l'instance, juste avant de lancer le jeu. */
+/**
+ * Applique le mode choisi dans le dossier de l'instance, juste avant de lancer le jeu.
+ * Rend true quand c'est fait (ou rien à faire : « perso »), false si le jeu n'a pas encore d'options.txt (à refaire au prochain Jouer).
+ * 5/12 : appelé une seule fois par choix (voir home.js, configClient.graphismes_faits).
+ */
 export function appliquerGraphismes(dossierInstance, mode) {
     if (!mode || mode === 'auto') mode = modeAuto();
     const m = MODES_GRAPHIQUES[mode];
-    if (!m) return; // « perso » : on ne touche à rien
+    if (!m) return true; // « perso » : on ne touche à rien
     // options.txt : on remplace seulement nos clés, le reste (touches, son…) ne bouge pas
     const fichier = `${dossierInstance}/options.txt`;
     // Premier lancement (pas d'options.txt) : on n'en crée pas, sinon Default Options ne poserait pas les touches du modpack
-    if (!fs.existsSync(fichier)) return;
+    if (!fs.existsSync(fichier)) return false;
     let lignes = fs.readFileSync(fichier, 'utf8').split(/\r?\n/).filter(l => l.length);
     const vus = new Set();
     lignes = lignes.map(l => {
@@ -101,6 +105,7 @@ export function appliquerGraphismes(dossierInstance, mode) {
         fs.mkdirSync(`${dossierInstance}/config`, { recursive: true });
         fs.writeFileSync(iris, t);
     } catch (err) { console.error('iris.properties', err); }
+    return true;
 }
 
 // ---------------------------------------------------------------- Écran de chargement du jeu
@@ -267,6 +272,7 @@ export default class OngletsPF {
         boutons.forEach(b => b.addEventListener('click', async () => {
             const cfg = await this.db.readData('configClient');
             cfg.graphismes = b.dataset.mode;
+            cfg.graphismes_instant = Date.now(); // 5/12 : appliqué une fois, au prochain Jouer
             await this.db.updateData('configClient', cfg);
             boutons.forEach(x => x.classList.toggle('active-close', x === b));
         }));
