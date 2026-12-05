@@ -241,6 +241,8 @@ export function initNoel() {
         };
         verifier();
         document.addEventListener('visibilitychange', verifier);
+        // après un clic (changement de panneau, réglage « Neige »), sans attendre la vérification suivante
+        document.addEventListener('click', () => setTimeout(verifier, 60));
         // reprise après une partie, changement de panneau, réglage, et fin de saison si le launcher reste ouvert
         setInterval(verifier, 1500);
     } catch (err) {
