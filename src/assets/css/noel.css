@@ -57,21 +57,9 @@ body.noel .musique-noel.prete {
     z-index: 5;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    padding: 8px 8px 8px;
-    border-radius: 12px;
-    background: rgba(10, 10, 11, .78);
-    border: 1px solid rgba(216, 192, 112, .26);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
-    pointer-events: auto;
+    pointer-events: auto; /* 3.7.20 (Eddy) : plus de cadre autour, juste le lecteur */
 }
-.musique-noel-titre {
-    font: 600 11.5px/1 'Inter', sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: rgba(216, 192, 112, .9);
-    padding: 2px 2px 0;
-}
+.musique-noel-titre { display: none; }
 .musique-noel-lecteur {
     display: block;
     width: 356px;
