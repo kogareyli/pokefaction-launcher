@@ -11,6 +11,7 @@ import Settings from './panels/settings.js';
 import { logger, config, changePanel, database, popup, setBackground, accountSelect, addAccount, pkg } from './utils.js';
 import Fond from './utils/fond.js';
 import { initNoel } from './utils/noel.js';
+import { initMusique } from './utils/musique.js';
 const { AZauth, Microsoft, Mojang } = require('minecraft-java-core');
 
 // libs
@@ -32,7 +33,7 @@ class Launcher {
         this.db = new database();
         await this.initConfigClient();
         this.createPanels(Login, Home, Settings);
-        initNoel(); // v51 : neige et ligne de saison du 1er décembre au 6 janvier, rien le reste de l’année
+        initNoel(); initMusique(); // 3.7.18 : musique de Noël (lecteur YouTube officiel) ; v51 : neige et ligne de saison du 1er décembre au 6 janvier, rien le reste de l’année
         this.startLauncher();
     }
 

@@ -16,6 +16,7 @@ const UpdateWindow = require("./assets/js/windows/updateWindow.js");
 const MainWindow = require("./assets/js/windows/mainWindow.js");
 const AntiCheat = require("./assets/js/windows/antiCheat.js");
 const Evenements = require("./assets/js/windows/evenements.js");
+const { activerRefererYoutube } = require("./assets/js/utils/referer-youtube.js");
 
 let dev = process.env.NODE_ENV === 'dev';
 
@@ -143,6 +144,8 @@ function majBloquee(version) {
     return !!t && t.version === version && t.essais >= 2;
 }
 app.whenReady().then(() => {
+    // 3.7.18 : Referer demandé par YouTube pour le lecteur de la musique de Noël (adresses YouTube seulement)
+    try { activerRefererYoutube(require("electron").session.defaultSession); } catch (e) { console.error(e); }
     // Raccourci sur le bureau : l'installeur le crée, mais certains PC (bureau OneDrive…) n'en ont pas
     if (process.platform === 'win32' && app.isPackaged) {
         try {

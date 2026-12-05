@@ -33,7 +33,8 @@ function createWindow() {
         show: false,
         webPreferences: {
             contextIsolation: false,
-            nodeIntegration: true
+            nodeIntegration: true,
+            autoplayPolicy: 'no-user-gesture-required' // 3.7.18 : musique de Noël de l’accueil
         },
     });
     Menu.setApplicationMenu(null);
