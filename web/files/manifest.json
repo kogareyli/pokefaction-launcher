@@ -2202,12 +2202,6 @@
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/resourcepacks/3D%20Crops%20Revamped%20v3.zip"
     },
     {
-        "path": "resourcepacks/Better-Leaves-9.6.zip",
-        "size": 1977146,
-        "hash": "fa3a961b82a9f15a4e80b1f7f021bc121649f073",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/resourcepacks/Better-Leaves-9.6.zip"
-    },
-    {
         "path": "resourcepacks/Clean Connected Glass.zip",
         "size": 343093,
         "hash": "c9ba6b65d840057ddac7f3e8acb214ea5c318040",
@@ -2358,10 +2352,10 @@
         "url": "https://cdn.modrinth.com/data/MjVuY1gY/versions/UxoI2zMA/afk-cinematics-1.21.1.jar"
     },
     {
-        "path": "resourcepacks/ChristmasPack_26.3_v3.3.zip",
-        "size": 9466409,
-        "hash": "c97758352caa5134e7aa73becc01107a02c4e32e",
-        "url": "https://cdn.modrinth.com/data/GVW3MpmB/versions/XC3fqfHS/ChristmasPack_26.3_v3.3.zip"
+        "path": "resourcepacks/ChristmasPack_26.3_v3.3_PokeFaction.zip",
+        "size": 9445510,
+        "hash": "0cdc668805c0a6fd1849369aacc91ede976b5e65",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/resourcepacks/ChristmasPack_26.3_v3.3_PokeFaction.zip"
     },
     {
         "path": "resourcepacks/Emissive-Cobblemon-Ores-1.7.zip",
