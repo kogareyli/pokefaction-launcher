@@ -4,6 +4,7 @@
 @import 'panels/home.css';
 @import 'panels/settings.css';
 @import 'rayquaza.css';
+@import 'noel.css';
 
 * {
     outline: none;

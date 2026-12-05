@@ -1,0 +1,55 @@
+/* ------------------------------------------------------------------ v51 : saison de Noël (1er décembre → 6 janvier) */
+/* Tout est sous body.noel (ajouté par assets/js/utils/noel.js selon la date) : hors saison, rien ne change.
+   Sobre : neige blanche fine, une ligne de saison, une guirlande dorée très fine. Pas de lueur, pas de clignotement. */
+
+.neige {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+}
+
+body.noel .neige { display: block; }
+body.noel.sans-neige .neige { display: none; }
+
+/* Accueil : par-dessus les images du diaporama (z 1), sous le logo et Jouer (z 3). Les flocons passent aussi devant les vignettes, sans bloquer les clics. */
+.accueil .neige-accueil { z-index: 2; }
+
+/* Ligne de saison sous Jouer : petite, gris clair, un trait doré devant */
+.noel-ligne { display: none; }
+body.noel .noel-ligne {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 2px 0 0 6px;
+    font: 500 12.5px/1.4 'Inter', sans-serif;
+    letter-spacing: .02em;
+    color: rgba(242, 242, 240, .74);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
+    pointer-events: none;
+    user-select: none;
+}
+body.noel .noel-ligne::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: #f5b50c;
+    opacity: .8;
+}
+body.noel .noel-ligne:empty { display: none; }
+
+/* Cadre de Jouer : un liseré blanc en haut, comme un peu de givre */
+body.noel .play-cadre { border-top-color: rgba(255, 255, 255, .2) !important; }
+
+/* Réglage « Neige » : seulement pendant la saison */
+.noel-reglage { display: none; }
+body.noel .noel-reglage { display: block; }
+body.noel .settings-elements.neige-box { display: flex; }
+.neige-box .close-btn { width: 180px; }
+.neige-choisi {
+    background: var(--degrade-doux);
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(216, 192, 112, .15);
+}
