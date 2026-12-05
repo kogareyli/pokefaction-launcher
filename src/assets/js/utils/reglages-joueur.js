@@ -87,6 +87,23 @@ export function restaurerReglagesJoueur(chemin, instance, pseudo) {
     const dossierJoueur = path.join(chemin, 'reglages-joueurs', joueur);
     const etat = lireEtat(dossierInstance);
     const remis = [];
+    // Pas encore de sauvegarde pour ce joueur (première fois avec ce launcher) et pack tout neuf (ex. ouverture du 5/12) :
+    // on reprend les réglages du pack joué le plus récemment sur ce PC, au lieu de repartir de zéro.
+    const dejaSauve = fs.existsSync(dossierJoueur);
+    for (const f of FICHIERS_REGLAGES) {
+        if (dejaSauve || fs.existsSync(path.join(dossierInstance, f))) continue;
+        try {
+            let recent = null, date = 0;
+            for (const autre of fs.readdirSync(path.join(chemin, 'instances'))) {
+                if (autre === instance) continue;
+                try {
+                    const st = fs.statSync(path.join(chemin, 'instances', autre, f));
+                    if (st.isFile() && st.size > 0 && st.mtimeMs > date) { date = st.mtimeMs; recent = path.join(chemin, 'instances', autre, f); }
+                } catch { /* pas ce fichier dans ce pack */ }
+            }
+            if (recent) { ecrire(path.join(dossierInstance, f), lire(recent)); remis.push(f); }
+        } catch (err) { console.error('[réglages] reprise', f, err); }
+    }
     for (const f of FICHIERS_REGLAGES) {
         try {
             const sauve = lire(path.join(dossierJoueur, f));
