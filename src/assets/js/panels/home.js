@@ -698,7 +698,7 @@ class Home {
         const debutJeu = Date.now()
         let codeSortie
         const retirerEcoute = ecouterSortieJava((code, signal) => { codeSortie = code; journal(`Java s’est arrêté (code ${code}${signal ? ', ' + signal : ''})`) })
-        setTimeout(retirerEcoute, 10 * 60000) // jamais d’écoute oubliée si le jeu ne démarre pas
+        setTimeout(retirerEcoute, 60 * 60000) // jamais d’écoute oubliée si le jeu ne démarre pas (1 h : première installation lente)
         launch.Launch(opt);
         // Le jeu a-t-il démarré ? (après, une « erreur » de la bibliothèque n'est plus un problème de téléchargement)
         let jeuDemarre = false

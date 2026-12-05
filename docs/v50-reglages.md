@@ -51,7 +51,7 @@ Chez Eddy (`lancement-launcher.txt`) : « jeu fermé (code Minecraft closed) ».
 Corrigé (`home.js`) :
 - `ecouterSortieJava` : au moment où la bibliothèque crée le processus Java (`child_process.spawn`, reconnu par
   `KnotClient` / `net.minecraft.client.main.Main` dans les arguments), on écoute son vrai code de sortie (`exit`). L'écoute se
-  retire tout de suite après (et au plus tard au bout de 10 min), rien ne change au lancement lui-même ; en cas d'erreur, on laisse faire.
+  retire tout de suite après (et au plus tard au bout d’1 h), rien ne change au lancement lui-même ; en cas d'erreur, on laisse faire.
   Le journal `lancement-launcher.txt` note « Java s'est arrêté (code N) ».
 - `plantageReel` : code 0 → jamais de message. Sinon : message si un rapport de plantage (`crash-reports/crash-*.txt` ou
   `hs_err_pid*.log`) a été écrit pendant cette partie, ou si le journal montre une erreur sûre (mémoire, RAM impossible,
