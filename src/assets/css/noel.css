@@ -17,7 +17,7 @@ body.noel.sans-neige .neige { display: none; }
 /* Accueil : par-dessus les images du diaporama (z 1), sous le logo et Jouer (z 3). Les flocons passent aussi devant les vignettes, sans bloquer les clics. */
 .accueil .neige-accueil { z-index: 2; }
 
-/* Ligne de saison sous Jouer : petite, gris clair, un trait doré devant */
+/* Ligne de saison sous Jouer : petite, gris clair (3.7.19 : sans le trait doré devant, demande d’Eddy) */
 .noel-ligne { display: none; }
 body.noel .noel-ligne {
     display: flex;
@@ -30,13 +30,6 @@ body.noel .noel-ligne {
     text-shadow: 0 1px 6px rgba(0, 0, 0, .8);
     pointer-events: none;
     user-select: none;
-}
-body.noel .noel-ligne::before {
-    content: '';
-    width: 18px;
-    height: 1px;
-    background: #f5b50c;
-    opacity: .8;
 }
 body.noel .noel-ligne:empty { display: none; }
 
