@@ -210,12 +210,6 @@
         "url": "https://edge.forgecdn.net/files/8358/837/cobblemonraiddens-fabric-0.11.3%2B1.21.1.jar"
     },
     {
-        "path": "mods/cobblemonxpbar-fabric-1.0.5.jar",
-        "size": 24012,
-        "hash": "8358103452f284567ff57ad7afafa818aa1df67c",
-        "url": "https://cdn.modrinth.com/data/bjhnUFM7/versions/kyhVnpSO/cobblemonxpbar-fabric-1.0.5.jar"
-    },
-    {
         "path": "mods/cobblenav-fabric-2.3.3.jar",
         "size": 1090821,
         "hash": "63681a16bc562089329533686fcc60e7bb7cd63d",
