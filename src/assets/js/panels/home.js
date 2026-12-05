@@ -13,6 +13,7 @@ import { fabricSansAttente, journalLancement } from '../utils/fabric-cache.js'
 import { diaporama } from '../utils/diaporama.js'
 import { initRailTest } from '../utils/serveur-test.js'
 import { fermeture, appliquerFermeture } from '../utils/fermeture.js'
+import { restaurerReglagesJoueur, sauverReglagesJoueur } from '../utils/reglages-joueur.js'
 const { shell, ipcRenderer } = require('electron')
 const fs = require('fs')
 
@@ -96,6 +97,72 @@ function diagnosticPlantage(sortie, dossier) {
             'paramètres du launcher (roue en bas à droite, Java), vérifie ton antivirus, puis relance Jouer.'
     }
     return null
+}
+
+/**
+ * 5/12 (Eddy : « enlever le "jeu s’est fermé" quand c’est toi qui quittes le jeu, ça croit que c’est le jeu qui a crash ») :
+ * minecraft-java-core ne donne pas le code de sortie de Java (son événement « close » renvoie toujours le texte
+ * « Minecraft closed »), donc « code ≠ 0 » était TOUJOURS vrai : chaque fermeture passait pour un plantage.
+ * On écoute ici le vrai processus Java au moment où la bibliothèque le crée (spawn), sans rien changer à son lancement.
+ * Rend une fonction qui retire l’écoute (à appeler dès que le jeu est lancé ou que le lancement a échoué).
+ */
+function ecouterSortieJava(surSortie) {
+    const cp = require('child_process')
+    const original = cp.spawn
+    let actif = true
+    const retirer = () => { if (actif) { actif = false; if (cp.spawn === espion) cp.spawn = original } }
+    function espion(commande, args, ...reste) {
+        const enfant = original.call(this, commande, args, ...reste)
+        try {
+            if (actif && Array.isArray(args) && args.some(a => /KnotClient|net\.minecraft\.client\.main\.Main/.test(String(a)))) {
+                retirer()
+                enfant.once('exit', (code, signal) => { try { surSortie(code, signal) } catch { } })
+            }
+        } catch { /* l’écoute ne doit jamais empêcher le jeu de démarrer */ }
+        return enfant
+    }
+    try { cp.spawn = espion } catch { actif = false }
+    return retirer
+}
+
+/** Un rapport de plantage (crash-reports/*.txt) ou un plantage de Java (hs_err_pid*.log) écrit depuis le clic sur Jouer ? */
+function rapportPlantageRecent(dossierInstance, depuis) {
+    const recents = []
+    const chercher = (dossier, motif) => {
+        try {
+            for (const f of fs.readdirSync(dossier)) {
+                if (!motif.test(f)) continue
+                const chemin = `${dossier}/${f}`
+                try { if (fs.statSync(chemin).mtimeMs >= depuis - 2000) recents.push(chemin) } catch { }
+            }
+        } catch { /* pas de dossier : pas de rapport */ }
+    }
+    chercher(`${dossierInstance}/crash-reports`, /^crash-.*\.txt$/i)
+    chercher(dossierInstance, /^hs_err_pid.*\.log$/i)
+    return recents[0] || null
+}
+
+/**
+ * Le jeu a-t-il vraiment planté ? Rend le message à montrer, ou null (le joueur a quitté : aucun message).
+ *  - code 0 : le joueur a quitté (bouton Quitter, croix de la fenêtre) → jamais de message ;
+ *  - un rapport de plantage écrit pendant cette partie → vrai plantage ;
+ *  - sinon (code ≠ 0 ou inconnu) : seulement les erreurs sûres (mémoire, mods incompatibles), et les fichiers bloqués
+ *    seulement si le jeu s’est arrêté pendant son démarrage (moins de 3 minutes).
+ */
+function plantageReel(code, sortie, dossierWindows, dossierInstance, debut) {
+    if (code === 0) return null
+    const rapport = rapportPlantageRecent(dossierInstance, debut)
+    if (rapport) {
+        return 'Minecraft a planté. Envoie à un admin le fichier ci-dessous et le rapport de plantage : ' +
+            `<b>${echapper(cheminWindows(rapport))}</b>`
+    }
+    const sur = sortie.split('\n').filter(l => !/Crash report saved to/i.test(l)).join('\n')
+    const message = diagnosticPlantage(sur, dossierWindows)
+    if (!message) return null
+    const fichiersBloques = /EPERM|EACCES|AccessDenied|Access is denied|Accès refusé|ZipException|zip END header|invalid LOC header/i.test(sur)
+        && !/Could not reserve enough space|Error occurred during initialization of VM|Invalid maximum heap size|OutOfMemoryError|GC overhead limit|Incompatible mods? found|requires .* which is missing|Mod resolution failed/i.test(sur)
+    if (fichiersBloques && Date.now() - debut > 3 * 60000) return null
+    return message
 }
 
 // Garde une trace des erreurs pour pouvoir les envoyer à un admin
@@ -513,8 +580,23 @@ class Home {
             }
         }
 
+        // 5/12 : les derniers réglages du joueur (touches, vidéo, son, packs, minimap) remis dans ce pack s'il ne les a pas
+        try {
+            const remis = restaurerReglagesJoueur(chemin, options.name, authenticator?.name)
+            if (remis.length) console.log('[réglages] remis dans ' + options.name + ' :', remis.join(', '))
+        } catch (err) { console.error('réglages du joueur', err) }
         // Graphismes choisis dans les paramètres (PC faible / équilibré / beau)
-        try { appliquerGraphismes(`${chemin}/instances/${options.name}`, configClient.graphismes) } catch (err) { console.error('graphismes', err) }
+        // 5/12 : appliqués UNE fois par choix (et par joueur), plus à chaque Jouer : avant, le mode « Automatique » (par défaut)
+        // remettait à chaque lancement la distance d'affichage, les particules, les ombres… choisies dans le jeu
+        try {
+            const choix = `${configClient.graphismes || 'auto'}@${configClient.graphismes_instant || 0}`
+            const qui = String(authenticator?.name || '').toLowerCase()
+            const faits = configClient.graphismes_faits || {}
+            if (faits[qui] !== choix && appliquerGraphismes(`${chemin}/instances/${options.name}`, configClient.graphismes)) {
+                configClient.graphismes_faits = { ...faits, [qui]: choix }
+                await this.db.updateData('configClient', configClient)
+            }
+        } catch (err) { console.error('graphismes', err) }
         // 4.3 : musique à 20 % pour tout le monde, une seule fois (ensuite chacun la règle comme il veut)
         try {
             const opts = `${chemin}/instances/${options.name}/options.txt`
@@ -612,6 +694,11 @@ class Home {
             if (s >= 12) this.progression(`Encore un instant… (${etape}, ${s} s)`)
             if (s === 12 || s === 40) journal(`rien depuis ${s} s pendant : ${etape}`)
         }, 1000)
+        // 5/12 : vrai code de sortie de Java (undefined = pas encore connu / écoute impossible)
+        const debutJeu = Date.now()
+        let codeSortie
+        const retirerEcoute = ecouterSortieJava((code, signal) => { codeSortie = code; journal(`Java s’est arrêté (code ${code}${signal ? ', ' + signal : ''})`) })
+        setTimeout(retirerEcoute, 10 * 60000) // jamais d’écoute oubliée si le jeu ne démarre pas
         launch.Launch(opt);
         // Le jeu a-t-il démarré ? (après, une « erreur » de la bibliothèque n'est plus un problème de téléchargement)
         let jeuDemarre = false
@@ -699,17 +786,22 @@ class Home {
             while (tailleJournal > 3_000_000 && journalJeu.length > 1) tailleJournal -= journalJeu.shift().length
         })
 
-        launch.on('close', code => {
+        launch.on('close', () => {
+            retirerEcoute()
+            // (l'argument de « close » est toujours le texte « Minecraft closed » : le vrai code vient de ecouterSortieJava)
+            const code = codeSortie
             clearInterval(veille); journal('jeu fermé (code ' + code + ')')
             ipcRenderer.send('anticheat-stop') // plus d'icône anti-triche : la partie est finie
             this.lancementEnCours = false
+            // 5/12 : réglages du joueur gardés pour son prochain lancement (même sur un autre pack, même après une déconnexion)
+            try { sauverReglagesJoueur(chemin, options.name, authenticator?.name) } catch (err) { console.error('réglages du joueur', err) }
             // Le jeu est fermé : on enregistre le journal, et s'il n'y a pas eu de vrai plantage, tout se ferme
             // (le launcher cherchera les mises à jour à sa prochaine ouverture).
             let sortieJeu = masquerSecrets(journalJeu.join(''))
             ecrireJournalJeu(chemin, sortieJeu)
-            // 3.0.2 : diagnostic seulement si le jeu s'est vraiment arrêté en erreur (code ≠ 0). Quitter le jeu = rien.
-            const vraiPlantage = code !== 0 && code !== null;
-            if (!(vraiPlantage && diagnosticPlantage(sortieJeu, echapper(cheminWindows(chemin)))) && configClient.launcher_config.closeLauncher != 'close-none') {
+            // 5/12 : un message seulement pour un VRAI plantage (rapport de plantage, erreur sûre). Quitter le jeu = rien.
+            const plantage = plantageReel(code, sortieJeu, echapper(cheminWindows(chemin)), `${chemin}/instances/${options.name}`, debutJeu)
+            if (!plantage && configClient.launcher_config.closeLauncher != 'close-none') {
                 ipcRenderer.send('main-window-close')
                 return
             }
@@ -724,9 +816,7 @@ class Home {
             new logger(pkg.name, '#7289da');
             console.log('Close');
 
-            let sortie = sortieJeu
             let dossierWindows = echapper(cheminWindows(chemin))
-            let plantage = vraiPlantage && !jeuEnRoute ? diagnosticPlantage(sortie, dossierWindows) : null
             if (plantage) {
                 new popup().openPopup({
                     title: 'Le jeu s\'est fermé',
@@ -740,6 +830,7 @@ class Home {
 
         launch.on('error', err => {
             clearInterval(veille)
+            if (!jeuDemarre) retirerEcoute()
             try { journal('ERREUR : ' + (err?.error || err?.message || JSON.stringify(err)).toString().slice(0, 400)) } catch { }
             this.lancementEnCours = false
             // Jeu déjà démarré (fermé par le joueur, etc.) : pas de message « vérifie ta connexion », juste le journal
