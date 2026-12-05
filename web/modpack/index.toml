@@ -16,6 +16,11 @@ hash = "5dd11c98eafb6b5901582f10a0b72484c69c0c3f72547e0e23fb5077e9454ee8"
 metafile = true
 
 [[files]]
+file = "mods/afk-cinematics-1.21.1.pw.toml"
+hash = "a0e49a4c91b3aa54e37b6fc5bf8279ecd9e961e919a707cd2d069d9a05d74fe8"
+metafile = true
+
+[[files]]
 file = "mods/architectury-13.0.8-fabric.pw.toml"
 hash = "ea5c82543c8489758dd9fb1a6afcf203bc87ee9f47efb16066f6b617bb3224c8"
 metafile = true
@@ -48,6 +53,11 @@ metafile = true
 [[files]]
 file = "mods/betterbeds-fabric-1.4.0.pw.toml"
 hash = "135b12039d6e589f1ef16c2878185ee2ace68dc13f125761bfa173edd8d3b2b9"
+metafile = true
+
+[[files]]
+file = "mods/BetterCobblemonSpectation-2.0.3.pw.toml"
+hash = "977a8df9565d7d1544860790cdec56ca2203655802ccb870193f09cc01918a99"
 metafile = true
 
 [[files]]
@@ -756,8 +766,13 @@ hash = "3eb5daa1ec7e7d9258f6aa0dc3bbc55ab6e6fa9af25512f55a6e834b474f2ecb"
 metafile = true
 
 [[files]]
-file = "resourcepacks/Better-Leaves-9.6.pw.toml"
-hash = "e9a6f1122c0b3ceff41f46226889930b93607130d0a1d2366f020ecd9f296ada"
+file = "resourcepacks/3D Pokenavs.pw.toml"
+hash = "d5d4fd262342d0661214614fa1af8c9759406d6546bad0fa6153776fcb7fff2b"
+metafile = true
+
+[[files]]
+file = "resourcepacks/Canon PC Wallpapers.pw.toml"
+hash = "f6e7bb9e747c2ed139b022d1f7e715841f49eb5d2fd6d64c20af77e404923014"
 metafile = true
 
 [[files]]
@@ -786,6 +801,11 @@ hash = "08cd75fb694f30ba1633d6aa82acb94e315abd3a002823e0f28c04d527893656"
 metafile = true
 
 [[files]]
+file = "resourcepacks/Cobblemotion_v1.5.1.pw.toml"
+hash = "d2ee67896998f188d6071a0013b293eefed4df3d4ee3b8928a8576d2f5d3e477"
+metafile = true
+
+[[files]]
 file = "resourcepacks/Comforts Modernized - V1.1.pw.toml"
 hash = "ac519c1dec05f94238f2946e82c621eb1b6cacaba724a51c24e2dcf7f1dfdf10"
 metafile = true
@@ -803,6 +823,16 @@ metafile = true
 [[files]]
 file = "resourcepacks/E19 Cobblemon Minimap Icons.pw.toml"
 hash = "fb30e1a03db43ef01cdfbf9660d194447ad6d7403bec0dbd6cc4b8784a2bd6ff"
+metafile = true
+
+[[files]]
+file = "resourcepacks/Emissive-Cobblemon-Ores-1.7.pw.toml"
+hash = "7b7c2af185ad2cc4f6d3b58ad19d483d250045c0cd4d7177178b986e730ffeb4"
+metafile = true
+
+[[files]]
+file = "resourcepacks/EvenBetterEnchants_v2_r1.pw.toml"
+hash = "d94b084d83ed18becc14c00cad8dd10789fff86d84f036b5dc4d2d876159d12a"
 metafile = true
 
 [[files]]
@@ -1648,6 +1678,14 @@ file = "config/zoomify.json"
 hash = "82caee9b1f532332c798ee216c9a9ba5857c35e58afacba44946d9264fc05b36"
 
 [[files]]
+file = "resourcepacks/ChristmasPack_26.3_v3.3_PokeFaction.zip"
+hash = "3491c3fe2330d0ce271a82ca25621b7e285fdbe2e5860d38c3020c3d45c904a8"
+
+[[files]]
+file = "resourcepacks/CobbleCats-PokeFaction.zip"
+hash = "501ae92a24e81c0e68983a2eb7426b3fba665b45b4208ea89146527c8b3fd981"
+
+[[files]]
 file = "resourcepacks/Cobblemon Interface Modded v1.9.4.zip.rpo"
 hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 
@@ -1686,48 +1724,9 @@ hash = "799348e24c23151d2b7f4f32eee449732a15d711aedc0efa00278936993d93ea"
 
 [[files]]
 file = "mods/pokefaction-core-1.0-client.jar"
-hash = "99e075716661af1aaec81710a4b8ebfe363554e77adf561181e9a2fc4c13ed71"
+hash = "8030473916ce6a962dffeddade5f5ddd7b3c9e95205a7c07271155c1514891a5"
 
 [[files]]
 file = "servers.dat"
 hash = "b0270964d5fb2146119d5aeddae9d52ebd8643516264b06a66a48c658cb931ac"
 preserve = true
-
-[[files]]
-file = "mods/afk-cinematics-1.21.1.pw.toml"
-hash = "a0e49a4c91b3aa54e37b6fc5bf8279ecd9e961e919a707cd2d069d9a05d74fe8"
-metafile = true
-
-[[files]]
-file = "resourcepacks/ChristmasPack_26.3_v3.3.pw.toml"
-hash = "5928431c5807491e27c9033a2eb3a78e36522fc3d4e65d6b596564d0db7821bd"
-metafile = true
-
-[[files]]
-file = "resourcepacks/Emissive-Cobblemon-Ores-1.7.pw.toml"
-hash = "7b7c2af185ad2cc4f6d3b58ad19d483d250045c0cd4d7177178b986e730ffeb4"
-metafile = true
-
-[[files]]
-file = "resourcepacks/Canon PC Wallpapers.pw.toml"
-hash = "f6e7bb9e747c2ed139b022d1f7e715841f49eb5d2fd6d64c20af77e404923014"
-metafile = true
-
-[[files]]
-file = "resourcepacks/EvenBetterEnchants_v2_r1.pw.toml"
-hash = "d94b084d83ed18becc14c00cad8dd10789fff86d84f036b5dc4d2d876159d12a"
-metafile = true
-
-[[files]]
-file = "resourcepacks/3D Pokenavs.pw.toml"
-hash = "d5d4fd262342d0661214614fa1af8c9759406d6546bad0fa6153776fcb7fff2b"
-metafile = true
-
-[[files]]
-file = "resourcepacks/CobbleCats-PokeFaction.zip"
-hash = "501ae92a24e81c0e68983a2eb7426b3fba665b45b4208ea89146527c8b3fd981"
-
-[[files]]
-file = "resourcepacks/Cobblemotion_v1.5.1.pw.toml"
-hash = "d2ee67896998f188d6071a0013b293eefed4df3d4ee3b8928a8576d2f5d3e477"
-metafile = true

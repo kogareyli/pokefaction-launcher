@@ -1,0 +1,12 @@
+name = "BetterCobblemonSpectation-2.0.3"
+filename = "BetterCobblemonSpectation-2.0.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/MpFeVYoR/versions/VSd4vQbc/BetterCobblemonSpectation-2.0.3.jar"
+hash-format = "sha512"
+hash = "303a619bceace7c984710558eb73d6a10dd9578bbff1347698d43398668c95e7dc7df56315e2225727b62efe2819385a5d47450c3d3bf4ccae3cda292745ef4f"
+
+[update.modrinth]
+mod-id = "MpFeVYoR"
+version = "VSd4vQbc"
