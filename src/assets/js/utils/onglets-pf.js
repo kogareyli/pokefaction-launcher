@@ -108,6 +108,36 @@ export function appliquerGraphismes(dossierInstance, mode) {
     return true;
 }
 
+// ---------------------------------------------------------------- Narrateur
+/**
+ * v53 (6/12, Eddy : « au tout début du jeu, le narrateur de Minecraft se met à parler, il faut le supprimer ») : à CHAQUE Jouer,
+ * narrateur coupé, raccourci Ctrl+B coupé, pas d'écran d'accessibilité au premier lancement (c'est lui qui fait parler le
+ * narrateur tout seul). On remplace seulement ces 3 clés de options.txt ; pas de fichier (premier lancement) : on n'en crée pas
+ * (Default Options pose config/defaultoptions/options.txt, qui a déjà ces 3 valeurs, et le mod PokéFaction les remet aussi).
+ */
+export const OPTIONS_NARRATEUR = { narrator: '0', narratorHotkey: 'false', onboardAccessibility: 'false' };
+
+export function appliquerNarrateurCoupe(dossierInstance) {
+    const fichier = `${dossierInstance}/options.txt`;
+    if (!fs.existsSync(fichier)) return false;
+    let lignes = fs.readFileSync(fichier, 'utf8').split(/\r?\n/).filter(l => l.length);
+    const vus = new Set();
+    let change = false;
+    lignes = lignes.map(l => {
+        const k = l.slice(0, l.indexOf(':'));
+        if (k in OPTIONS_NARRATEUR) {
+            vus.add(k);
+            const voulu = `${k}:${OPTIONS_NARRATEUR[k]}`;
+            if (l !== voulu) change = true;
+            return voulu;
+        }
+        return l;
+    });
+    for (const [k, v] of Object.entries(OPTIONS_NARRATEUR)) if (!vus.has(k)) { lignes.push(`${k}:${v}`); change = true; }
+    if (change) fs.writeFileSync(fichier, lignes.join('\n') + '\n');
+    return change;
+}
+
 // ---------------------------------------------------------------- Écran de chargement du jeu
 /**
  * Écran de chargement de Minecraft (mod Custom Splash Screen) aux couleurs PokéFaction :

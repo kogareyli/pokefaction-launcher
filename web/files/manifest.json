@@ -678,10 +678,16 @@
         "url": "https://edge.forgecdn.net/files/6376/530/pokeblocks-1.4.0-1.21.1.jar"
     },
     {
-        "path": "mods/pokefaction-core-6.13.0-test.jar",
-        "size": 29798757,
-        "hash": "a7788509308ecf39fc56ab8db4db657facbc8bca",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-core-6.13.0-test.jar"
+        "path": "mods/pokefaction-core-6.14.0.jar",
+        "size": 30123187,
+        "hash": "a6f5b49c4cf27c23391b932286255881844d9181",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-core-6.14.0.jar"
+    },
+    {
+        "path": "mods/pokefaction-voix-1.0.jar",
+        "size": 32123484,
+        "hash": "4715d690add728c645490078f3e5d8a04195d685",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-voix-1.0.jar"
     },
     {
         "path": "mods/rctapi-fabric-1.21.1-0.15.2-beta.jar",

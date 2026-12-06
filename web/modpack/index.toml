@@ -1122,6 +1122,10 @@ file = "config/defaultoptions-common.toml"
 hash = "8940df321d8290f5783445ac133406886654a8890998955089dfa98ba658cca4"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "6644f3e994a471d022c7eea55ca7516e2532de916515f2544ec39dcd9558b150"
+
+[[files]]
 file = "config/entityculling.json"
 hash = "e92e6772c4b6ec28b9c179c80831d56d11fc65064591424a120133d397b2ab49"
 
@@ -1707,7 +1711,7 @@ hash = "9e4de5b12421150ca12e549bbb8efae1677827c83ece6c85f48c32d7eafcb901"
 
 [[files]]
 file = "options.txt"
-hash = "d6e7b7715a2845eb30c06001415164f89bb62506fba6085e8734f0348224766b"
+hash = "e3da91ede35f98e19a7fe83f890429c43cc98cdc8dd94e52c1d8b73938fcfd0e"
 preserve = true
 
 [[files]]
@@ -1724,7 +1728,11 @@ hash = "799348e24c23151d2b7f4f32eee449732a15d711aedc0efa00278936993d93ea"
 
 [[files]]
 file = "mods/pokefaction-core-1.0-client.jar"
-hash = "bbb5814baa4b901cea266d654ab6deb5ec2523888eb5c09898957809ccff25a3"
+hash = "cf764f8690c44dfd8740cb7d77746b6c6a7d0474536eb0f82808c42d08b401a1"
+
+[[files]]
+file = "mods/pokefaction-voix-1.0.jar"
+hash = "ad91c94f20f9c496c9a30ebe42add4d7ae82407f1ec893ad73aba16b041f472f"
 
 [[files]]
 file = "servers.dat"

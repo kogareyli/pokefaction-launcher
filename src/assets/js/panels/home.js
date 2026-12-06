@@ -6,7 +6,7 @@ import { config, database, logger, changePanel, appdata, dossierJeu, setStatus, 
 
 const { Launch } = require('minecraft-java-core')
 import { PokeFactionAPI, ecrireTicket } from '../utils/pokefaction-api.js'
-import { appliquerGraphismes, appliquerEcranChargement, appliquerDemarrageRapide } from '../utils/onglets-pf.js'
+import { appliquerGraphismes, appliquerEcranChargement, appliquerDemarrageRapide, appliquerNarrateurCoupe } from '../utils/onglets-pf.js'
 import { analyserJeu } from '../utils/anti-triche.js'
 import { accelererVerification } from '../utils/empreintes-cache.js'
 import { fabricSansAttente, journalLancement } from '../utils/fabric-cache.js'
@@ -611,6 +611,8 @@ class Home {
         // Écran de chargement du jeu : logo PokéFaction sur fond sombre (au lieu du logo Mojang sur fond rouge)
         try { await appliquerEcranChargement(`${chemin}/instances/${options.name}`) } catch (err) { console.error('écran de chargement', err) }
         try { await appliquerDemarrageRapide(`${chemin}/instances/${options.name}`) } catch (err) { console.error('démarrage rapide', err) }
+        // v53 (Eddy 6/12) : narrateur coupé à chaque Jouer (narrator:0, narratorHotkey:false, onboardAccessibility:false)
+        try { if (appliquerNarrateurCoupe(`${chemin}/instances/${options.name}`)) console.log('[narrateur] coupé') } catch (err) { console.error('narrateur', err) }
 
         // Skin choisi dans le launcher : le mod PokéFaction l'envoie au serveur en arrivant
         try {
