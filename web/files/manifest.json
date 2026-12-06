@@ -678,10 +678,10 @@
         "url": "https://edge.forgecdn.net/files/6376/530/pokeblocks-1.4.0-1.21.1.jar"
     },
     {
-        "path": "mods/pokefaction-core-6.14.0.jar",
-        "size": 30123187,
-        "hash": "a6f5b49c4cf27c23391b932286255881844d9181",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-core-6.14.0.jar"
+        "path": "mods/pokefaction-core-6.15.0.jar",
+        "size": 33330945,
+        "hash": "e314d0b4305bffc20833c9b98feb992c115e49cd",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-core-6.15.0.jar"
     },
     {
         "path": "mods/pokefaction-voix-1.0.jar",
