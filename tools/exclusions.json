@@ -1,10 +1,14 @@
 {
     "_explication": "Fichiers de l'instance CurseForge que « Envoyer mes modifs » n'envoie jamais (et ne retire jamais du launcher). Un chemin qui finit par / = tout le dossier.",
+    "_serveur_seul": "v57 (perf) : C2ME, WorldEdit et Chunky ne servent qu'au serveur. Retirés du pack joueur ; exclus ici pour qu'« Envoyer mes modifs » ne les remette pas dans le launcher. Le serveur les garde (un chemin exclu n'est jamais ni envoyé ni retiré du serveur). ATTENTION pour changer de version d'un de ces 3 mods : mettre le nouveau nom ici à la place de l'ancien ET remplacer le jar à la main dans mods/ du serveur, sinon le nouveau partirait chez les joueurs et l'ancien resterait sur le serveur à côté du nouveau.",
     "chemins": [
         "resourcepacks/COBBLEVERSE Soundtrack.zip",
         "shaderpacks/COBBLEVERSE - Shaders/",
         "shaderpacks/COBBLEVERSE - Shaders (High Quality)/",
         "config/defaultoptions/",
-        "config/pokefaction/"
+        "config/pokefaction/",
+        "mods/c2me-fabric-mc1.21.1-0.4.0-alpha.0.23.jar",
+        "mods/worldedit-mod-7.3.8.jar",
+        "mods/Chunky-Fabric-1.4.23.jar"
     ]
 }

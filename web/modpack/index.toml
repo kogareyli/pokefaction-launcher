@@ -86,11 +86,6 @@ hash = "77281af7c287a2a9b8bce655e1029383d7d6ff805f9ac07a5cbd960303ff3c06"
 metafile = true
 
 [[files]]
-file = "mods/c2me-fabric-mc1.21.1-0.4.0-alpha.0.23.pw.toml"
-hash = "3378a6a445af8ed731e68191296556d2e2bdd70eaaf7a99f83ef103fcdc42cd9"
-metafile = true
-
-[[files]]
 file = "mods/capturexp-fabric-1.7.3-1.3.0.pw.toml"
 hash = "ec4b7f7dc95e31d5dac9381a80bc6343c454106188ef3741a222363bd4bd780f"
 metafile = true
@@ -108,11 +103,6 @@ metafile = true
 [[files]]
 file = "mods/catchrate-display-fabric-2.8.22.pw.toml"
 hash = "4c4f148f4edcb19ff3ed36bc9a388c017157a1e24ebd6887a88ac87bcfff990b"
-metafile = true
-
-[[files]]
-file = "mods/Chunky-Fabric-1.4.23.pw.toml"
-hash = "fc585486062eee6ca68fb5788cc181d4374a40f2312e0f97bfc79ede0dc2b809"
 metafile = true
 
 [[files]]
@@ -703,11 +693,6 @@ metafile = true
 [[files]]
 file = "mods/waystones-fabric-1.21.1-21.1.37.pw.toml"
 hash = "fb9e9c5c235bbfe54ec119431e452fb37389efa43359c227b1e0f9e51d5f5c09"
-metafile = true
-
-[[files]]
-file = "mods/worldedit-mod-7.3.8.pw.toml"
-hash = "dd85a3f17f251447f84a8614ccbc2a31fad7e3cddd1d6ff8f26ec3938e6ad939"
 metafile = true
 
 [[files]]
@@ -1728,7 +1713,7 @@ hash = "799348e24c23151d2b7f4f32eee449732a15d711aedc0efa00278936993d93ea"
 
 [[files]]
 file = "mods/pokefaction-core-1.0-client.jar"
-hash = "5a9adda2821bbeaa20fceba065f097cf88b39b6064e28954d166d3815a1c9c88"
+hash = "f05208e2acfe06bc4cd98d0ed1dc7dddc12586115af95caf0e25c8eebfbed3a1"
 
 [[files]]
 file = "mods/pokefaction-voix-1.0.jar"
