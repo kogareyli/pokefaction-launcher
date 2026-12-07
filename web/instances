@@ -215,8 +215,7 @@
         },
         "jvm_args": [
             "-XX:+UseG1GC",
-            "-XX:+ParallelRefProcEnabled",
-            "-XX:MaxGCPauseMillis=200"
+            "-XX:+ParallelRefProcEnabled"
         ],
         "game_args": [
             "--quickPlayMultiplayer",
@@ -440,8 +439,7 @@
         },
         "jvm_args": [
             "-XX:+UseG1GC",
-            "-XX:+ParallelRefProcEnabled",
-            "-XX:MaxGCPauseMillis=200"
+            "-XX:+ParallelRefProcEnabled"
         ],
         "game_args": [
             "--quickPlayMultiplayer",

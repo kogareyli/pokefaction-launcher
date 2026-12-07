@@ -7,6 +7,7 @@ import { config, database, logger, changePanel, appdata, dossierJeu, setStatus, 
 const { Launch } = require('minecraft-java-core')
 import { PokeFactionAPI, ecrireTicket } from '../utils/pokefaction-api.js'
 import { appliquerGraphismes, appliquerEcranChargement, appliquerDemarrageRapide, appliquerNarrateurCoupe } from '../utils/onglets-pf.js'
+import { memoireJeu, argumentsJvm } from '../utils/memoire-jeu.js'
 import { analyserJeu } from '../utils/anti-triche.js'
 import { accelererVerification } from '../utils/empreintes-cache.js'
 import { fabricSansAttente, journalLancement } from '../utils/fabric-cache.js'
@@ -498,8 +499,15 @@ class Home {
 
     /** Prépare et lance le jeu. true = le jeu est lancé (la fin du lancement est gérée par close / error). */
     async demarrerJeu(sansMaj) {
+        // 3.7.23 (v57-perf, Eddy : « que le launcher soit plus rapide ») : la liste des packs, la config (maintenance) et la
+        // recherche d'une nouvelle version du launcher partent EN MÊME TEMPS ; avant, l'une après l'autre, et la liste des
+        // packs était relue 3 fois. Les contrôles restent les mêmes, dans le même ordre, sur des données aussi fraîches.
+        const listeDemandee = config.getInstanceList()
+        const configDemandee = config.GetConfig().catch(() => null)
+        const majDemandee = sansMaj ? Promise.resolve(null) : ipcRenderer.invoke('maj-avant-jeu').catch(() => null)
+        let liste = null
         // 1/12 : jamais le pack d'un autre compte (liste blanche revue au moment de lancer, avec des données fraîches)
-        try { await this.instancePermise() } catch (e) {
+        try { liste = await listeDemandee; await this.instancePermise(liste) } catch (e) {
             console.error('[Instance permise]', e)
             new popup().openPopup({ title: 'Vérification impossible', content: 'Le launcher n’a pas pu vérifier ton accès au serveur. Vérifie ta connexion internet, puis réessaie.', color: 'var(--or)', options: true })
             return false
@@ -507,7 +515,7 @@ class Home {
         // 22/11 : serveur fermé (fin de la bêta) ? Rien n'est lancé, même si l'accueil n'a pas encore été mis à jour.
         try {
             const cc = await this.db.readData('configClient')
-            const f = fermeture((await config.getInstanceList()).find(i => i.name == cc?.instance_select))
+            const f = fermeture((liste || await config.getInstanceList()).find(i => i.name == cc?.instance_select))
             if (f) {
                 appliquerFermeture(cc.instance_select).catch(() => { })
                 new popup().openPopup({ title: f.titre, content: f.message, color: 'var(--or)', options: true })
@@ -516,8 +524,8 @@ class Home {
         } catch (e) { console.error('[Fermeture]', e) }
         // Maintenance en cours ? (activée par le PokéFaction Panel pendant les mises à jour du serveur)
         try {
-            let conf = await config.GetConfig()
-            if (enMaintenance(conf)) {
+            let conf = await configDemandee
+            if (conf && enMaintenance(conf)) {
                 new popup().openPopup({ title: 'Maintenance en cours', content: texteMaintenance(conf) + '<br>Réessaie dans quelques minutes.', color: 'red', options: true })
                 return
             }
@@ -525,12 +533,12 @@ class Home {
         // Nouvelle version du launcher ? Installée avant de jouer (le launcher redémarre tout seul).
         // Les mods, eux, sont vérifiés à chaque lancement (liste relue en ligne juste en dessous).
         if (!sansMaj) {
-            let maj = await ipcRenderer.invoke('maj-avant-jeu').catch(() => null)
+            let maj = await majDemandee
             if (maj?.version) { this.majEnCours = true; this.mettreAJourLauncher(maj.version); return false }
         }
         let launch = new Launch()
         let configClient = await this.db.readData('configClient')
-        let instance = await config.getInstanceList()
+        let instance = Array.isArray(liste) && liste.length ? liste : await config.getInstanceList()
         let authenticator = await this.db.readData('accounts', configClient.account_selected)
         let options = instance.find(i => i.name == configClient.instance_select)
 
@@ -540,6 +548,9 @@ class Home {
         let progressBar = document.querySelector('.progress-bar')
 
         let chemin = await dossierJeu(this.config.dataDirectory)
+        // 3.7.23 (v57-perf) : l'image de l'écran de chargement (téléchargée) se prépare pendant la connexion au compte, au lieu
+        // d'attendre après ; on attend qu'elle soit posée juste avant de lancer le jeu (plus bas)
+        const ecranChargement = appliquerEcranChargement(`${chemin}/instances/${options.name}`).catch(err => console.error('écran de chargement', err))
 
         // Comptes PokéFaction : ticket de jeu (12 h) que le serveur vérifie quand on se connecte
         if (this.config.auth === 'pokefaction') {
@@ -609,7 +620,7 @@ class Home {
             }
         } catch (err) { console.error('musique', err) }
         // Écran de chargement du jeu : logo PokéFaction sur fond sombre (au lieu du logo Mojang sur fond rouge)
-        try { await appliquerEcranChargement(`${chemin}/instances/${options.name}`) } catch (err) { console.error('écran de chargement', err) }
+        await ecranChargement
         try { await appliquerDemarrageRapide(`${chemin}/instances/${options.name}`) } catch (err) { console.error('démarrage rapide', err) }
         // v53 (Eddy 6/12) : narrateur coupé à chaque Jouer (narrator:0, narratorHotkey:false, onboardAccessibility:false)
         try { if (appliquerNarrateurCoupe(`${chemin}/instances/${options.name}`)) console.log('[narrateur] coupé') } catch (err) { console.error('narrateur', err) }
@@ -647,7 +658,7 @@ class Home {
                 path: configClient.java_config.java_path,
             },
 
-            JVM_ARGS:  options.jvm_args ? options.jvm_args : [],
+            JVM_ARGS:  argumentsJvm(options.jvm_args), // 3.7.23 : sans le doublon MaxGCPauseMillis=200 (voir utils/memoire-jeu.js)
             GAME_ARGS: options.game_args ? options.game_args : [],
 
             screen: {
@@ -655,10 +666,11 @@ class Home {
                 height: configClient.game_config.screen_size.height
             },
 
-            memory: {
-                min: `${configClient.java_config.java_memory.min * 1024}M`,
-                max: `${configClient.java_config.java_memory.max * 1024}M`
-            }
+            // 3.7.23 : mémoire adaptée au PC tant que le joueur n'a pas choisi, jamais plus que ce que le PC peut donner
+            memory: (() => {
+                const m = memoireJeu(configClient.java_config?.java_memory, require('os').totalmem())
+                return { min: `${Math.round(m.min * 1024)}M`, max: `${Math.round(m.max * 1024)}M` }
+            })()
         }
 
         // 4.3 : PokéFaction Anti-Cheat, comme Vanguard : petite fenêtre d'analyse du jeu avant de le lancer,
