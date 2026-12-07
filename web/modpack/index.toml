@@ -1103,7 +1103,7 @@ hash = "8940df321d8290f5783445ac133406886654a8890998955089dfa98ba658cca4"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "6644f3e994a471d022c7eea55ca7516e2532de916515f2544ec39dcd9558b150"
+hash = "76a38a8ed4f608a728e5158f66da9a455c8fa33373e4e2bbb6d18e8fd46fd113"
 
 [[files]]
 file = "config/entityculling.json"
@@ -1708,7 +1708,7 @@ hash = "799348e24c23151d2b7f4f32eee449732a15d711aedc0efa00278936993d93ea"
 
 [[files]]
 file = "mods/pokefaction-core-1.0-client.jar"
-hash = "82434c7b23dafe0539a8ce645b4c3ebccf9a3f0996c770263d013520703c1a1d"
+hash = "77e8ae8f96575eccb2b53c898a06d626b4d1c9a5446d26a5c5e5e340ce6306bb"
 
 [[files]]
 file = "mods/pokefaction-voix-1.0.jar"

@@ -661,8 +661,8 @@
     },
     {
         "path": "mods/pokefaction-core-6.18.0.jar",
-        "size": 38909580,
-        "hash": "3355c2280d19b51f765171edd4dabc3dab2ea65e",
+        "size": 38919511,
+        "hash": "327e5699d8fa3c81f94cd340dd20e1fe4bc96593",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-core-6.18.0.jar"
     },
     {
@@ -1282,6 +1282,24 @@
         "size": 427,
         "hash": "759a6371b3c2b60c5b08c30fd798094858b05306",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/defaultoptions-common.toml"
+    },
+    {
+        "path": "config/defaultoptions/options.txt",
+        "size": 4379,
+        "hash": "1b23269720709bc2e538807b840979aa8cef94d1",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/defaultoptions/options.txt"
+    },
+    {
+        "path": "config/defaultoptions/keybindings.txt",
+        "size": 5942,
+        "hash": "5c4a88da9f616b28fa3a063564ce645eb5108361",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/defaultoptions/keybindings.txt"
+    },
+    {
+        "path": "config/defaultoptions/servers.dat",
+        "size": 8275,
+        "hash": "9256ae31892ce609203b13df92c5722953ff2b51",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/defaultoptions/servers.dat"
     },
     {
         "path": "config/entityculling.json",
