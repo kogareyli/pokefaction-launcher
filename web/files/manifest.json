@@ -180,12 +180,6 @@
         "url": "https://edge.forgecdn.net/files/7553/235/Cobblemon-fabric-1.7.3%2B1.21.1.jar"
     },
     {
-        "path": "mods/cobblemonarmory-1.5.4-fabric-1.21.1.jar",
-        "size": 920690,
-        "hash": "f2ee46e0d7eb54f524392f8ab75c5d4bf94f28dc",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/cobblemonarmory-1.5.4-fabric-1.21.1.jar"
-    },
-    {
         "path": "mods/cobblemonminigames-fabric-4.2.1+cobblemon1.7.3.jar",
         "size": 7944142,
         "hash": "6e1fa6188239adb31e0b54264a65aec14942084d",

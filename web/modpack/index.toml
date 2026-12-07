@@ -141,11 +141,6 @@ hash = "e75c30eabbe5cf734d796f80b55fe9fe9416e7f01deeee4a9bdd0ee575cf6b62"
 metafile = true
 
 [[files]]
-file = "mods/cobblemonarmory-1.5.4-fabric-1.21.1.pw.toml"
-hash = "1d59ed5b88c47566fc777c2be740b5801477313c06ab189ca436b7af74d364ab"
-metafile = true
-
-[[files]]
 file = "mods/cobblemonminigames-fabric-4.2.1+cobblemon1.7.3.pw.toml"
 hash = "8f93fc0d4f7d5d610cc0c42e3efb32a0acf22b03f8e84d6a40a58f1a24f42bf2"
 metafile = true
