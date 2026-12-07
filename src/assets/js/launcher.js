@@ -12,6 +12,7 @@ import { logger, config, changePanel, database, popup, setBackground, accountSel
 import Fond from './utils/fond.js';
 import { initNoel } from './utils/noel.js';
 import { initMusique } from './utils/musique.js';
+import { memoireConseillee } from './utils/memoire-jeu.js';
 const { AZauth, Microsoft, Mojang } = require('minecraft-java-core');
 
 // libs
@@ -19,16 +20,31 @@ const { ipcRenderer } = require('electron');
 const fs = require('fs');
 const os = require('os');
 
+/** Config lue par l'écran de démarrage (index.js) il y a moins d'une minute, une seule fois ; sinon null. */
+function configDuDemarrage() {
+    try {
+        const t = localStorage.getItem('pf-config-demarrage')
+        localStorage.removeItem('pf-config-demarrage')
+        if (!t) return null
+        const { quand, config: c } = JSON.parse(t)
+        if (!c || typeof c !== 'object' || c.error || !(Date.now() - quand < 60000)) return null
+        return Promise.resolve(c)
+    } catch { return null }
+}
+
 class Launcher {
     async init() {
         this.initLog();
         console.log('Initializing Launcher...');
         this.shortcut()
+        // 3.7.23 (v57-perf) : la config que l'écran de démarrage vient de lire (moins d'une minute) est reprise au lieu d'être
+        // redemandée à GitHub ; sinon on la demande tout de suite, pendant que la fenêtre se prépare
+        const configPrete = configDuDemarrage() || config.GetConfig().then(res => res).catch(err => err);
         await setBackground()
         new Fond(document.querySelector('.fond-particules'));
         this.initFrame();
         this.initRail();
-        this.config = await config.GetConfig().then(res => res).catch(err => err);
+        this.config = await configPrete;
         if (await this.config.error) return this.errorConnect()
         this.db = new database();
         await this.initConfigClient();
@@ -115,10 +131,9 @@ class Launcher {
                 instance_select: null,
                 java_config: {
                     java_path: null,
-                    java_memory: {
-                        min: 4,
-                        max: 6
-                    }
+                    // 3.7.23 : selon la mémoire du PC (avant : 4 et 6 Go pour tout le monde) ; « auto » jusqu'à ce que le joueur
+                    // bouge la barre des Paramètres (voir utils/memoire-jeu.js)
+                    java_memory: { ...memoireConseillee(os.totalmem() / 1024 ** 3), auto: true }
                 },
                 game_config: {
                     screen_size: {

@@ -39,15 +39,23 @@ class Splash {
         this.splashMessage.textContent = splash.message;
         this.splashAuthor.children[0].textContent = "@" + splash.author;
         document.querySelector(".splash-version").textContent = `v${pkg.versionAffichee || pkg.version}`; // 30/11 (Eddy) : les joueurs voient 1.0
-        await sleep(100);
-        document.querySelector("#splash").style.display = "flex";
-        await sleep(150);
-        this.splash.classList.add("opacity");
-        await sleep(650);
-        this.splashMessage.classList.add("opacity");
-        this.splashAuthor.classList.add("opacity");
-        this.message.classList.add("opacity");
-        await sleep(700);
+        // 3.7.23 (v57-perf, Eddy : « que le launcher soit plus rapide ») : avant, la recherche de mise à jour attendait la fin
+        // de l'animation (1,6 s pour rien) puis la config était demandée ensuite. Maintenant les deux partent tout de suite,
+        // pendant l'animation ; la grande fenêtre s'ouvre seulement quand l'animation est finie (pas de clignotement).
+        this.configPrete = config.GetConfig();
+        this.configQuand = Date.now();
+        this.configPrete.catch(() => {}); // erreur traitée dans maintenanceCheck
+        this.animationFinie = (async () => {
+            await sleep(100);
+            document.querySelector("#splash").style.display = "flex";
+            await sleep(150);
+            this.splash.classList.add("opacity");
+            await sleep(650);
+            this.splashMessage.classList.add("opacity");
+            this.splashAuthor.classList.add("opacity");
+            this.message.classList.add("opacity");
+            await sleep(700);
+        })();
         this.checkUpdate();
     }
 
@@ -164,22 +172,28 @@ class Splash {
 
 
     async maintenanceCheck() {
-        config.GetConfig().then(res => {
+        // la première fois : la config demandée au début de l'animation ; ensuite (attente de fin de maintenance) : une neuve
+        const demande = (this.configPrete && Date.now() - this.configQuand < 30000) ? this.configPrete : config.GetConfig();
+        this.configPrete = null;
+        demande.then(async res => {
+            await this.animationFinie;
             if (enMaintenance(res)) {
                 this.setStatus(`${texteMaintenance(res)}<br><span class="detail">Le launcher s'ouvrira tout seul dès que c'est fini.</span>`);
                 clearTimeout(this.attenteMaintenance);
                 this.attenteMaintenance = setTimeout(() => this.maintenanceCheck(), 20000);
                 return;
             }
-            this.startLauncher();
+            this.startLauncher(res);
         }).catch(e => {
             console.error(e);
             return this.shutdown("Aucune connexion internet détectée,<br>veuillez réessayer ultérieurement.");
         })
     }
 
-    startLauncher() {
+    startLauncher(res) {
         this.setStatus(`Démarrage du launcher`);
+        // la grande fenêtre reprend cette config au lieu de la redemander (voir launcher.js, configDuDemarrage)
+        try { localStorage.setItem('pf-config-demarrage', JSON.stringify({ quand: Date.now(), config: res })) } catch { /* pas grave */ }
         ipcRenderer.send('main-window-open');
         ipcRenderer.send('update-window-close');
     }
