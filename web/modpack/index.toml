@@ -1708,11 +1708,11 @@ hash = "799348e24c23151d2b7f4f32eee449732a15d711aedc0efa00278936993d93ea"
 
 [[files]]
 file = "mods/pokefaction-core-1.0-client.jar"
-hash = "7d2905490524f2c071494bc8906672cd46b24c3bb722a3e01374ff84699151c1"
+hash = "3aa359b15ea559f1d2f8b4d6745fe2a97bc14af3b250d47bd31103093d4d0155"
 
 [[files]]
 file = "mods/pokefaction-voix-1.0.jar"
-hash = "ad91c94f20f9c496c9a30ebe42add4d7ae82407f1ec893ad73aba16b041f472f"
+hash = "763b48885b08a5bd0d2f4b1af1b83786ce2f1e804eb54fa6737aa8864d9a4fa2"
 
 [[files]]
 file = "servers.dat"
