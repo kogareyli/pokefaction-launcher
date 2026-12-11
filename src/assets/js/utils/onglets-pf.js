@@ -29,19 +29,24 @@ function ilYA(ms) {
 
 // ---------------------------------------------------------------- Graphismes
 export const MODES_GRAPHIQUES = {
+    // 11/12 (optimisation, PC faibles) : en plus, 60 images/s au plus sans synchronisation verticale (avec elle, une carte faible
+    // qui passe sous 60 tombe d’un coup à 30) et pas de flou derrière les menus (lourd pour une carte graphique intégrée)
     faible: {
         options: { renderDistance: '8', simulationDistance: '6', graphicsMode: '0', particles: '2', entityDistanceScaling: '0.75',
-            renderClouds: '"false"', ao: 'false', biomeBlendRadius: '0', entityShadows: 'false' },
+            renderClouds: '"false"', ao: 'false', biomeBlendRadius: '0', entityShadows: 'false',
+            maxFps: '60', enableVsync: 'false', menuBackgroundBlurriness: '0' },
         shaders: false
     },
     equilibre: {
         options: { renderDistance: '12', simulationDistance: '8', graphicsMode: '1', particles: '1', entityDistanceScaling: '1.0',
-            renderClouds: '"fast"', ao: 'true', biomeBlendRadius: '2', entityShadows: 'true' },
+            renderClouds: '"fast"', ao: 'true', biomeBlendRadius: '2', entityShadows: 'true',
+            maxFps: '260', enableVsync: 'true', menuBackgroundBlurriness: '5' }, // 11/12 : valeurs du modpack (retour depuis « PC faible »)
         shaders: false
     },
     beau: {
         options: { renderDistance: '14', simulationDistance: '8', graphicsMode: '1', particles: '0', entityDistanceScaling: '1.25',
-            renderClouds: '"true"', ao: 'true', biomeBlendRadius: '5', entityShadows: 'true' },
+            renderClouds: '"true"', ao: 'true', biomeBlendRadius: '5', entityShadows: 'true',
+            maxFps: '260', enableVsync: 'true', menuBackgroundBlurriness: '5' }, // 11/12 : valeurs du modpack (retour depuis « PC faible »)
         shaders: true
     }
 };
@@ -77,9 +82,16 @@ export function appliquerGraphismes(dossierInstance, mode) {
     const m = MODES_GRAPHIQUES[mode];
     if (!m) return true; // « perso » : on ne touche à rien
     // options.txt : on remplace seulement nos clés, le reste (touches, son…) ne bouge pas
-    const fichier = `${dossierInstance}/options.txt`;
-    // Premier lancement (pas d'options.txt) : on n'en crée pas, sinon Default Options ne poserait pas les touches du modpack
-    if (!fs.existsSync(fichier)) return false;
+    let fichier = `${dossierInstance}/options.txt`;
+    // Premier lancement (pas d'options.txt) : on n'en crée pas, sinon Default Options ne poserait pas les touches du modpack.
+    // 11/12 (optimisation, PC faibles) : on règle à la place les options PAR DÉFAUT du modpack (config/defaultoptions/options.txt,
+    // déjà téléchargées par la préparation en fond), que Default Options recopie au premier démarrage : un PC faible a ses
+    // réglages légers dès la toute première partie (avant : seulement à partir du 2e lancement).
+    if (!fs.existsSync(fichier)) {
+        const defaut = `${dossierInstance}/config/defaultoptions/options.txt`;
+        if (!fs.existsSync(defaut)) return false;
+        fichier = defaut;
+    }
     let lignes = fs.readFileSync(fichier, 'utf8').split(/\r?\n/).filter(l => l.length);
     const vus = new Set();
     lignes = lignes.map(l => {
@@ -159,6 +171,40 @@ export async function appliquerDemarrageRapide(dossierInstance) {
     return true
 }
 
+/** Télécharge la photo qui suit celle du dernier lancement (liste web/chargement.json) dans « dest » ; true si c’est fait. */
+async function telechargerFond(dossier, dest, destTour) {
+    const nodeFetch = require('node-fetch');
+    const liste = await (await nodeFetch(`${pkg.url}/chargement.json?t=${Date.now()}`, { timeout: 4000 })).json();
+    const fonds = (Array.isArray(liste) ? liste : []).filter(u => typeof u === 'string' && u.startsWith('https://'));
+    if (!fonds.length) return false;
+    const tourFichier = `${dossier}/customsplashscreen/pokefaction-tour.txt`;
+    let tour = parseInt(fs.existsSync(tourFichier) ? fs.readFileSync(tourFichier, 'utf8') : '', 10);
+    tour = ((Number.isFinite(tour) ? tour : Math.floor(Math.random() * fonds.length) - 1) + 1) % fonds.length;
+    const r = await nodeFetch(encodeURI(fonds[tour]), { timeout: 8000 });
+    if (!r.ok) throw new Error('fond ' + r.status);
+    const octets = await r.buffer();
+    if (octets.length < 1000 || octets[0] !== 0x89 || octets[1] !== 0x50) throw new Error('le fond n’est pas un PNG');
+    fs.mkdirSync(`${dossier}/customsplashscreen`, { recursive: true });
+    // écrit à côté puis renomme : jamais une image coupée en deux
+    fs.writeFileSync(dest + '.pf-temp', octets);
+    fs.renameSync(dest + '.pf-temp', dest);
+    fs.writeFileSync(destTour, String(tour));
+    return true;
+}
+
+let fondEnPreparation = null;
+/**
+ * 11/12 : prépare la photo du PROCHAIN lancement (background-suivant.png), en fond. Rien à faire si elle est déjà prête,
+ * ou si le jeu n’a pas encore de dossier config (premier lancement).
+ */
+export function preparerFondSuivant(dossierInstance) {
+    const dossier = `${dossierInstance}/config`;
+    const suivant = `${dossier}/customsplashscreen/background-suivant.png`, tourSuivant = `${dossier}/customsplashscreen/pokefaction-tour-suivant.txt`;
+    if (!fs.existsSync(dossier) || (fs.existsSync(suivant) && fs.existsSync(tourSuivant))) return Promise.resolve(false);
+    if (!fondEnPreparation) fondEnPreparation = telechargerFond(dossier, suivant, tourSuivant).finally(() => { fondEnPreparation = null; });
+    return fondEnPreparation;
+}
+
 export async function appliquerEcranChargement(dossierInstance) {
     const dossier = `${dossierInstance}/config`;
     if (!fs.existsSync(dossier)) return; // premier lancement : le modpack pose d'abord ses réglages
@@ -172,25 +218,23 @@ export async function appliquerEcranChargement(dossierInstance) {
     // (web/images/chargement, liste dans web/chargement.json) ; une photo différente à chaque lancement ; plus de logo au milieu.
     // Sans internet : le dernier fond posé ; jamais posé : l'ancien écran (logo au milieu sur fond sombre).
     const fond = `${dossier}/customsplashscreen/background.png`, tourFichier = `${dossier}/customsplashscreen/pokefaction-tour.txt`;
+    const suivant = `${dossier}/customsplashscreen/background-suivant.png`, tourSuivant = `${dossier}/customsplashscreen/pokefaction-tour-suivant.txt`;
     let avecFond = false;
+    // 11/12 (optimisation du lancement) : la photo (1,2 à 1,7 Mo) n’est plus téléchargée APRÈS le clic sur Jouer (jusqu’à
+    // plusieurs secondes d’attente avec une connexion lente) : la suivante est préparée à l’avance (ouverture du launcher,
+    // ou pendant la partie précédente) dans background-suivant.png ; au clic, on la met en place sans rien télécharger.
     try {
-        const nodeFetch = require('node-fetch');
-        const liste = await (await nodeFetch(`${pkg.url}/chargement.json?t=${Date.now()}`, { timeout: 4000 })).json();
-        const fonds = (Array.isArray(liste) ? liste : []).filter(u => typeof u === 'string' && u.startsWith('https://'));
-        if (fonds.length) {
-            let tour = parseInt(fs.existsSync(tourFichier) ? fs.readFileSync(tourFichier, 'utf8') : '', 10);
-            tour = ((Number.isFinite(tour) ? tour : Math.floor(Math.random() * fonds.length) - 1) + 1) % fonds.length;
-            const r = await nodeFetch(encodeURI(fonds[tour]), { timeout: 8000 });
-            if (!r.ok) throw new Error('fond ' + r.status);
-            const octets = await r.buffer();
-            if (octets.length < 1000 || octets[0] !== 0x89 || octets[1] !== 0x50) throw new Error('le fond n’est pas un PNG');
-            fs.writeFileSync(fond, octets);
-            fs.writeFileSync(tourFichier, String(tour));
-            avecFond = true;
+        if (fs.existsSync(suivant) && fs.existsSync(tourSuivant)) {
+            fs.renameSync(suivant, fond);
+            fs.renameSync(tourSuivant, tourFichier);
         }
-    } catch (err) {
-        console.error('fond du chargement', err);
-        avecFond = fs.existsSync(fond) && fs.existsSync(tourFichier); // un de nos fonds est déjà là
+    } catch (err) { console.error('fond du chargement (suivant)', err); }
+    if (fs.existsSync(fond) && fs.existsSync(tourFichier)) {
+        avecFond = true;
+        preparerFondSuivant(dossierInstance).catch(err => console.error('fond suivant', err)); // pour le prochain lancement, sans attendre
+    } else {
+        // jamais de fond posé (2e lancement d’une installation) : on le télécharge maintenant, comme avant
+        try { avecFond = await telechargerFond(dossier, fond, tourFichier); } catch (err) { console.error('fond du chargement', err); }
     }
     const fichier = `${dossier}/customsplashscreen.json`;
     let cfg = {};
