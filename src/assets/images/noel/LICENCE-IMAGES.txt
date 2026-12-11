@@ -8,6 +8,7 @@ Rien n'est dessiné à la main.
 present-a-cube, present-a-rectangle, present-b-cube, present-b-round, tree-decorated-snow, lantern, sock-red-cane,
 wreath-decorated, snowman-hat, candy-cane-red
 
-fond-launcher.jpg : fond calculé sous Blender pour PokéFaction (chantier Noël 2026, agent D) : le village enneigé de la map,
-le sapin, les cadeaux et les lanternes, rendus à partir de modèles libres (voir son rapport dans sauvegardes-maj\noel-2026-12-11\D).
+fond-launcher.jpg : fond calculé sous Blender pour PokéFaction (chantier Noël 2026, agent D) : nuit sur le village enneigé
+de la map, sapin, cadeaux, lanternes, Père Noël, Pikachu et Évoli en tenue de Noël. Sources et licences : rapport de l'agent D
+(sauvegardes-maj\noel-2026-12-11\D\RAPPORT.md).
 Si une version améliorée est livrée sous le même nom, la recopier ici : le launcher la prend toute seule (utils/accueil-noel.js).
