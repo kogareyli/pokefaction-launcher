@@ -15,6 +15,9 @@ import { diaporama } from '../utils/diaporama.js'
 import { initRailTest } from '../utils/serveur-test.js'
 import { fermeture, appliquerFermeture } from '../utils/fermeture.js'
 import { restaurerReglagesJoueur, sauverReglagesJoueur } from '../utils/reglages-joueur.js'
+import { preparerJeu, preparationEnCours, attendrePreparation, surPreparation, javaDuJeu } from '../utils/preparation-jeu.js'
+import { argumentsCds } from '../utils/cds-java.js'
+import { preparerFondSuivant } from '../utils/onglets-pf.js'
 const { shell, ipcRenderer } = require('electron')
 const fs = require('fs')
 
@@ -353,8 +356,15 @@ class Home {
         // 1/12 : retour sur l'accueil (après une connexion ou un changement de compte) : le pack affiché suit le compte
         const accueil = document.querySelector('.home')
         if (accueil) new MutationObserver(() => {
-            if (accueil.classList.contains('active')) this.instancePermise().catch(err => console.error('instance permise', err))
+            if (accueil.classList.contains('active')) {
+                this.instancePermise().catch(err => console.error('instance permise', err))
+                this.lancerPreparation() // 11/12 : un compte vient de se connecter : son pack se prépare en fond
+            }
         }).observe(accueil, { attributes: true, attributeFilter: ['class'] })
+        // 11/12 (Eddy : « que le clic sur Jouer lance le jeu tout de suite ») : le jeu se prépare en fond dès l'ouverture
+        // (fichiers vérifiés, mises à jour téléchargées), puis toutes les 10 minutes si le modpack a changé en ligne
+        setTimeout(() => this.lancerPreparation(), 2500)
+        setInterval(() => this.lancerPreparation(), 10 * 60000)
 
         instancePopup.addEventListener('click', async e => {
             let configClient = await this.db.readData('configClient')
@@ -411,6 +421,32 @@ class Home {
         })
 
         instanceCloseBTN.addEventListener('click', () => instancePopup.style.display = 'none')
+    }
+
+    /**
+     * 11/12 : prépare le jeu en fond (utils/preparation-jeu.js), jamais pendant un lancement, une partie ou une mise à jour du
+     * launcher, et seulement pour le pack du compte connecté. Ne montre rien : si le joueur clique sur Jouer pendant ce temps,
+     * la barre de progression la suit.
+     */
+    async lancerPreparation() {
+        try {
+            if (this.lancementEnCours || this.majEnCours || document.body.classList.contains('en-jeu') || preparationEnCours()) return
+            // nouvelle version du launcher ? (seulement retenu ici : installée au clic sur Jouer, comme avant)
+            const connue = await ipcRenderer.invoke('maj-connue').catch(() => null)
+            if (!connue || Date.now() - connue.quand > 9 * 60000) await ipcRenderer.invoke('maj-avant-jeu').catch(() => null)
+            const cc = await this.db.readData('configClient')
+            const auth = cc?.account_selected != null ? await this.db.readData('accounts', cc.account_selected) : null
+            if (!auth) return
+            const liste = await config.getInstanceList()
+            const nom = await this.instancePermise(liste)
+            const instance = liste.find(i => i.name == nom)
+            if (!instance || fermeture(instance)) return
+            const chemin = await dossierJeu(this.config.dataDirectory)
+            // revu juste avant de commencer (sans attente entre les deux) : jamais en même temps qu'un clic sur Jouer
+            if (this.lancementEnCours || this.majEnCours || document.body.classList.contains('en-jeu') || preparationEnCours()) return
+            await preparerJeu({ chemin, instance, configClient: cc })
+            if (!this.lancementEnCours) preparerFondSuivant(`${chemin}/instances/${instance.name}`).catch(() => { })
+        } catch (err) { console.error('préparation du jeu', err) }
     }
 
     afficherVersion(instance) {
@@ -504,7 +540,9 @@ class Home {
         // packs était relue 3 fois. Les contrôles restent les mêmes, dans le même ordre, sur des données aussi fraîches.
         const listeDemandee = config.getInstanceList()
         const configDemandee = config.GetConfig().catch(() => null)
-        const majDemandee = sansMaj ? Promise.resolve(null) : ipcRenderer.invoke('maj-avant-jeu').catch(() => null)
+        // 11/12 : une recherche de moins de 10 minutes (écran de démarrage, ou faite en fond) qui n'a rien trouvé n'est pas refaite
+        const majDemandee = sansMaj ? Promise.resolve(null) : ipcRenderer.invoke('maj-connue').catch(() => null).then(c =>
+            (c && !c.version && Date.now() - c.quand < 10 * 60000) ? null : ipcRenderer.invoke('maj-avant-jeu')).catch(() => null)
         let liste = null
         // 1/12 : jamais le pack d'un autre compte (liste blanche revue au moment de lancer, avec des données fraîches)
         try { liste = await listeDemandee; await this.instancePermise(liste) } catch (e) {
@@ -591,6 +629,17 @@ class Home {
             }
         }
 
+        // 11/12 : préparation en fond pas finie (ex. mise à jour du modpack en train de se télécharger) : on la laisse finir en
+        // montrant sa progression (sinon deux téléchargements du même fichier en même temps), avant de toucher aux fichiers du jeu
+        if (preparationEnCours()) {
+            const mo = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1)
+            this.progression('JEU · préparation…')
+            const retirer = surPreparation(e => {
+                if (e.total > 0 && !e.fin) this.progression(`JEU · mise à jour en cours (${mo(e.fait)} / ${mo(e.total)} Mo)`, e.fait, e.total)
+            })
+            try { await attendrePreparation() } finally { retirer() }
+            this.progression('Préparation…')
+        }
         // 5/12 : les derniers réglages du joueur (touches, vidéo, son, packs, minimap) remis dans ce pack s'il ne les a pas
         try {
             const remis = restaurerReglagesJoueur(chemin, options.name, authenticator?.name)
@@ -658,7 +707,10 @@ class Home {
                 path: configClient.java_config.java_path,
             },
 
-            JVM_ARGS:  argumentsJvm(options.jvm_args), // 3.7.23 : sans le doublon MaxGCPauseMillis=200 (voir utils/memoire-jeu.js)
+            // 3.7.23 : sans le doublon MaxGCPauseMillis=200 (voir utils/memoire-jeu.js)
+            // 11/12 : + archive CDS de Java (utils/cds-java.js), seulement avec le Java du launcher et si son archive de base existe
+            JVM_ARGS: [...argumentsJvm(options.jvm_args),
+                ...(configClient.java_config?.java_path ? [] : argumentsCds(chemin, options.name, javaDuJeu()))],
             GAME_ARGS: options.game_args ? options.game_args : [],
 
             screen: {

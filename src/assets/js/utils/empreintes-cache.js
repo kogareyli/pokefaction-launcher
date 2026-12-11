@@ -8,6 +8,7 @@
  */
 const fs = require('fs')
 const path = require('path')
+const crypto = require('crypto')
 
 /**
  * Branche le cache sur la bibliothèque de lancement.
@@ -40,12 +41,51 @@ export function accelererVerification(dossier) {
         change = true
         return h
     }
-    return () => {
+    const enregistrer = () => {
         if (evites) console.log(`Vérification : ${evites} fichier(s) inchangé(s), pas relus`)
         if (!change) return
         change = false
         // on oublie les fichiers qui n'existent plus (anciennes versions de mods)
         for (const c of Object.keys(cache)) if (!fs.existsSync(c)) delete cache[c]
-        try { fs.writeFileSync(fichier, JSON.stringify(cache)) } catch (e) { console.warn('Cache des empreintes pas enregistré :', e.message) }
+        try {
+            // écrit à côté puis remplace : jamais un cache coupé en deux
+            fs.writeFileSync(fichier + '.pf-temp', JSON.stringify(cache))
+            fs.renameSync(fichier + '.pf-temp', fichier)
+        } catch (e) { console.warn('Cache des empreintes pas enregistré :', e.message) }
     }
+    /**
+     * 11/12 (préparation du jeu en fond, utils/preparation-jeu.js) : même chose, sans bloquer le launcher
+     * (fs.promises.stat au lieu de fs.statSync). Rend null si le fichier n'existe pas.
+     */
+    enregistrer.empreinte = async (chemin) => {
+        let etat
+        try { etat = await fs.promises.stat(chemin) } catch { return null }
+        const connu = cache[chemin], date = Math.round(etat.mtimeMs)
+        if (connu && connu.t === etat.size && connu.m === date && typeof connu.h === 'string') { evites++; return connu.h }
+        const h = await hacher(chemin)
+        if (!h) return null // illisible (bloqué par un antivirus…) : sera retéléchargé
+        cache[chemin] = { t: etat.size, m: date, h }
+        change = true
+        return h
+    }
+    /** Note l'empreinte d'un fichier qu'on vient d'écrire et de vérifier (il ne sera pas relu au clic sur Jouer). */
+    enregistrer.noter = (chemin, h) => {
+        try {
+            const etat = fs.statSync(chemin)
+            cache[chemin] = { t: etat.size, m: Math.round(etat.mtimeMs), h }
+            change = true
+        } catch { /* pas grave : il sera relu */ }
+    }
+    return enregistrer
+}
+
+/** SHA-1 d'un fichier ; null s'il ne peut pas être lu (jamais d'attente sans fin, contrairement à la bibliothèque). */
+export function hacher(chemin) {
+    return new Promise(resolve => {
+        const h = crypto.createHash('sha1')
+        const flux = fs.createReadStream(chemin)
+        flux.on('data', d => h.update(d))
+        flux.on('end', () => resolve(h.digest('hex')))
+        flux.on('error', () => resolve(null))
+    })
 }

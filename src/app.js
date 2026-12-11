@@ -172,6 +172,14 @@ let versionProposee = null;
 const fenetreMaj = () => UpdateWindow.getWindow();
 const versFenetreMaj = (canal, ...args) => { const w = fenetreMaj(); if (w && !w.isDestroyed()) w.webContents.send(canal, ...args); };
 
+// 11/12 (optimisation du lancement) : résultat de la dernière recherche de mise à jour du launcher (écran de démarrage, clic sur
+// Jouer, bouton des flèches, ou vérification en fond toutes les 10 minutes). Au clic sur Jouer, une recherche de moins de 10 minutes
+// qui n'a rien trouvé n'est pas refaite (0,3 à plusieurs secondes d'attente en moins).
+let derniereRecherche = null;
+autoUpdater.on('update-not-available', () => { derniereRecherche = { quand: Date.now(), version: null }; });
+autoUpdater.on('update-available', info => { derniereRecherche = { quand: Date.now(), version: info?.version || '?' }; });
+ipcMain.handle('maj-connue', () => derniereRecherche);
+
 ipcMain.handle('update-app', async () => {
     return await new Promise(async (resolve, reject) => {
         autoUpdater.checkForUpdates().then(res => {
