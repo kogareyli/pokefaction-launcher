@@ -7,6 +7,8 @@ const { ipcRenderer, shell } = require('electron');
 const pkg = require('../package.json');
 const os = require('os');
 import { config, database, enMaintenance, texteMaintenance } from './utils.js';
+import { estNoel, neigeActive, Neige } from './utils/noel.js';
+import { neigerLogos } from './utils/neige-logo.js';
 const nodeFetch = require("node-fetch");
 
 
@@ -23,6 +25,12 @@ class Splash {
             let theme = "dark" // 3.0.3 : toujours sombre
             let isDarkTheme = await ipcRenderer.invoke('is-dark-theme', theme).then(res => res)
             document.body.className = isDarkTheme ? 'dark global' : 'light global';
+            this.noel = estNoel();
+            if (this.noel) { // Noël 2026 : neige qui tombe et neige posée sur le logo (coupable comme dans le launcher)
+                document.body.classList.add('noel');
+                document.body.classList.toggle('sans-neige', !neigeActive());
+                try { new Neige(document.querySelector('.neige-splash'), () => true, { densite: 1.4 }).relancer(); } catch (e) { console.error(e); }
+            }
             if (process.platform == 'win32') ipcRenderer.send('update-window-progress-load')
             this.startAnimation()
         });
@@ -34,6 +42,12 @@ class Splash {
             { "message": "Ta faction t'attend.", "author": "PokéFaction" },
             { "message": "Un Pokémon sauvage apparaît !", "author": "PokéFaction" },
             { "message": "Bonne chasse, dresseur !", "author": "PokéFaction" }
+        ];
+        if (this.noel) splashes = [
+            { "message": "Joyeux Noël, dresseur !", "author": "PokéFaction" },
+            { "message": "Il neige sur PokéFaction !", "author": "PokéFaction" },
+            { "message": "Ta case de l'Avent t'attend !", "author": "PokéFaction" },
+            { "message": "Bonnes fêtes ! Ta faction t'attend.", "author": "PokéFaction" }
         ];
         let splash = splashes[Math.floor(Math.random() * splashes.length)];
         this.splashMessage.textContent = splash.message;
@@ -50,6 +64,7 @@ class Splash {
             document.querySelector("#splash").style.display = "flex";
             await sleep(150);
             this.splash.classList.add("opacity");
+            if (this.noel) setTimeout(() => neigerLogos(document), 500); // une fois le logo posé (sa taille finale)
             await sleep(650);
             this.splashMessage.classList.add("opacity");
             this.splashAuthor.classList.add("opacity");

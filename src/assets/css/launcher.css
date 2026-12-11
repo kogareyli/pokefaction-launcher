@@ -5,6 +5,7 @@
 @import 'panels/settings.css';
 @import 'rayquaza.css';
 @import 'noel.css';
+@import 'noel-da.css'; /* Noël 2026 : la nouvelle DA, en dernier */
 
 * {
     outline: none;

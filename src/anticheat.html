@@ -7,24 +7,36 @@
 <link rel="stylesheet" href="assets/css/font.css">
 <style>
   /* Fenêtre « PokéFaction Anti-Cheat » : s'ouvre au clic sur Jouer, analyse le jeu, puis laisse la place au jeu.
-     30/11 (Eddy : « refais-le mais plus simple ») : fond noir uni, le logo, le nom, une barre fine et un seul message neutre.
-     Rien d'autre (plus de grille, de cadre, de coins dorés, de halo, de bouclier ni de ligne en bas). */
+     30/11 (Eddy : « refais-le mais plus simple ») : le logo, le nom, une barre fine et un seul message neutre.
+     Noël 2026 (Eddy : « change tous les affichages ») : toujours aussi simple, mais en nuit d'hiver : neige qui tombe,
+     neige posée sur le logo, un peu de neige au sol. La barre reste fine et dorée. */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; user-select: none; }
   body {
+    position: relative;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: #0b0b0d; color: #f2f2f0; font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: radial-gradient(90% 50% at 50% 110%, rgba(255, 196, 128, .18), transparent 70%), linear-gradient(180deg, #08121f, #12253d 70%, #1c3654);
+    color: #f4f7fc; font-family: 'Inter', 'Segoe UI', sans-serif;
     -webkit-app-region: drag;
   }
-  .logo { width: 64px; height: 64px; object-fit: contain; margin-bottom: 14px; }
-  .nom { font-size: 13px; font-weight: 700; letter-spacing: .28em; text-indent: .28em; }
-  .barre { width: 220px; height: 3px; margin: 16px 0 10px; background: rgba(255, 255, 255, .08); border-radius: 3px; overflow: hidden; }
-  .plein { width: 0; height: 100%; background: #f5b50c; border-radius: 3px; transition: width .4s ease; }
-  .etat { font-size: 11.5px; color: rgba(242, 242, 240, .6); min-height: 15px; }
+  canvas.neige { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+  body.noel canvas.neige { display: block; }
+  body.sans-neige canvas.neige { display: none; }
+  .sol { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; pointer-events: none;
+    background: radial-gradient(70% 100% at 25% 100%, rgba(223, 233, 247, .85) 0 45%, transparent 46%), radial-gradient(80% 90% at 85% 108%, rgba(207, 220, 238, .8) 0 48%, transparent 49%); }
+  .logo-zone { position: relative; z-index: 1; width: 64px; height: 64px; margin-bottom: 14px; }
+  .logo { width: 64px; height: 64px; object-fit: contain; display: block; }
+  .neige-logo { position: absolute; pointer-events: none; }
+  .nom { position: relative; z-index: 1; font: 700 13px/1 'Poppins', 'Inter', sans-serif; letter-spacing: .2em; text-indent: .2em; }
+  .barre { position: relative; z-index: 1; width: 220px; height: 4px; margin: 16px 0 10px; background: rgba(255, 255, 255, .1); border-radius: 4px; overflow: hidden; }
+  .plein { width: 0; height: 100%; background: linear-gradient(90deg, #d99a06, #f5b50c); border-radius: 4px; transition: width .4s ease; }
+  .etat { position: relative; z-index: 1; font-size: 11.5px; color: rgba(232, 240, 252, .7); min-height: 15px; }
 </style>
 </head>
 <body>
-  <img class="logo" src="assets/images/logo/icone-200.png" alt="">
+  <canvas class="neige"></canvas>
+  <div class="sol"></div>
+  <div class="logo-zone neige-sur"><img class="logo" src="assets/images/logo/icone-200.png" alt=""></div>
   <div class="nom">POKÉFACTION ANTI-CHEAT</div>
   <div class="barre"><div class="plein" id="plein"></div></div>
   <div class="etat" id="etat">Analyse du jeu…</div>
@@ -38,6 +50,17 @@
       $('etat').textContent = 'Analyse terminée';
     }
   });
+</script>
+<script type="module">
+  // Noël 2026 : neige (mêmes réglages que le launcher : coupée si le joueur l'a coupée)
+  import { estNoel, neigeActive, Neige } from './assets/js/utils/noel.js';
+  import { neigerLogos } from './assets/js/utils/neige-logo.js';
+  if (estNoel()) {
+    document.body.classList.add('noel');
+    document.body.classList.toggle('sans-neige', !neigeActive());
+    try { new Neige(document.querySelector('canvas.neige'), () => true, { densite: 1 }).relancer(); } catch (e) { }
+    neigerLogos(document);
+  }
 </script>
 </body>
 </html>

@@ -31,7 +31,7 @@ function ouvrir() {
             frame: false,
             show: false,
             skipTaskbar: false,
-            backgroundColor: "#0a0a0b",
+            backgroundColor: "#0a1423", // Noël 2026 : nuit d'hiver (anticheat.html)
             icon: cheminIcone(),
             webPreferences: { contextIsolation: false, nodeIntegration: true },
         });

@@ -1,0 +1,38 @@
+<div class="container page-noel page-boutique">
+    <header class="pb-entete">
+        <div>
+            <h1 class="page-titre">Boutique</h1>
+            <p class="page-sous">Les grades, le passe et les Écailles du serveur. Le paiement se fait sur le site, en toute sécurité.</p>
+        </div>
+        <nav class="pb-onglets" aria-label="Rayons de la boutique">
+            <button class="pb-onglet actif" data-rayon="tout">Tout</button>
+            <button class="pb-onglet" data-rayon="grade">Grades</button>
+            <button class="pb-onglet" data-rayon="passe">Passe</button>
+            <button class="pb-onglet" data-rayon="ecailles">Écailles</button>
+            <button class="pb-onglet" data-rayon="jeu">Dans le jeu</button>
+        </nav>
+    </header>
+    <div class="pb-bandeau-promo" hidden></div>
+    <div class="pb-defile">
+        <section class="pb-vedette" data-rayon="passe"></section>
+        <section class="pb-rayon" data-rayon="grade">
+            <h2>Grades</h2>
+            <p class="pb-rayon-sous">Paiement unique, sans abonnement. Ton badge suit ton pseudo partout.</p>
+            <div class="pb-grille pb-grades"></div>
+        </section>
+        <section class="pb-rayon" data-rayon="ecailles">
+            <h2>Écailles</h2>
+            <p class="pb-rayon-sous pb-monnaie"></p>
+            <div class="pb-grille pb-ecailles"></div>
+        </section>
+        <section class="pb-rayon" data-rayon="jeu">
+            <h2>Dans le jeu, avec tes Écailles</h2>
+            <p class="pb-rayon-sous">Ouvre le <code>/menu</code> en jeu, puis la boutique premium. Tu vois exactement ce que tu achètes : aucune boîte au hasard.</p>
+            <h3>Apparences d’armure</h3>
+            <div class="pb-apparences"></div>
+            <h3>Avantages Pokémon</h3>
+            <div class="pb-avantages"></div>
+            <p class="pb-note"></p>
+        </section>
+    </div>
+</div>

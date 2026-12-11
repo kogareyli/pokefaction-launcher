@@ -1,10 +1,13 @@
 /**
- * Saison de Noël (v51, Eddy : « tout en mode Noël »), sobre : neige fine et lente, une petite ligne de saison sous Jouer,
- * une fine guirlande dorée en haut de l'accueil. S'allume seule du 1er décembre au 6 janvier (date du PC)
- * et s'éteint seule ensuite, sans nouvelle version (vérifié aussi pendant que le launcher reste ouvert).
- * La neige s'arrête quand la fenêtre est cachée, pendant une partie (body.en-jeu) ou si le joueur la coupe
- * (Paramètres > Launcher > Neige, activée par défaut). Volontairement animée même si Windows a ses animations coupées.
+ * Noël 2026 (Eddy : « change le launcher complètement exprès pour Noël », « mets de la neige sur le logo et même sur le launcher »).
+ * - Neige en deux couches de canvas : fine et nombreuse derrière les cartes (dans le fond), quelques gros flocons flous devant.
+ *   Flocons pré-dessinés une fois (drawImage d'une petite image) : léger même sur un PC faible, environ 30 images par seconde.
+ * - Neige posée sur les logos (utils/neige-logo.js), calculée à partir du dessin du logo, pas dessinée à la main.
+ * - S'allume seule du 1er décembre au 6 janvier (date du PC) et s'éteint ensuite sans nouvelle version.
+ * - S'arrête quand la fenêtre est cachée, pendant une partie (body.en-jeu) ou si le joueur la coupe (Paramètres > Launcher).
+ *   Volontairement animée même si Windows a ses animations coupées (Eddy les a coupées, il veut quand même la neige).
  */
+import { neigerLogos } from './neige-logo.js';
 
 const CLE_NEIGE = 'pf-neige';
 
@@ -14,7 +17,7 @@ export function estNoel(date = new Date()) {
     return mois === 11 || (mois === 0 && date.getDate() <= 6);
 }
 
-/** Petite ligne de saison selon le jour. */
+/** Petite phrase de saison selon le jour. */
 export function ligneDeSaison(date = new Date()) {
     if (date.getMonth() === 0) return `Bonne année ${date.getFullYear()}`;
     if (date.getDate() >= 26) return 'Bonnes fêtes de fin d’année';
@@ -26,7 +29,7 @@ export function neigeActive() {
 }
 
 function choisirNeige(oui) {
-    try { localStorage.setItem(CLE_NEIGE, oui ? 'oui' : 'non'); } catch (e) { /* stockage indisponible : réglage pour cette session seulement */ }
+    try { localStorage.setItem(CLE_NEIGE, oui ? 'oui' : 'non'); } catch (e) { /* réglage pour cette session seulement */ }
     document.body.classList.toggle('sans-neige', !oui);
 }
 
@@ -34,17 +37,34 @@ function hasard(min, max) {
     return min + Math.random() * (max - min);
 }
 
-/** Neige en canvas : de petits ronds blancs semi-transparents, peu nombreux, environ 30 images par seconde. */
-class Neige {
-    constructor(canvas, visible, guirlande = false) {
+/** Un flocon pré-dessiné : rond blanc au bord doux (une seule fois, puis drawImage). */
+function sprite(rayon, flou) {
+    const t = Math.ceil((rayon + flou) * 2) + 2;
+    const c = document.createElement('canvas');
+    c.width = c.height = t;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(t / 2, t / 2, 0, t / 2, t / 2, t / 2);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(Math.max(.05, rayon / (rayon + flou) * .7), 'rgba(250,252,255,.9)');
+    g.addColorStop(1, 'rgba(240,246,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, t, t);
+    return c;
+}
+
+/** Neige en canvas. avant = gros flocons flous peu nombreux (devant les cartes), sinon neige fine (derrière). */
+export class Neige {
+    constructor(canvas, visible, { avant = false, densite = 1 } = {}) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.visible = visible;
-        this.guirlande = guirlande;
+        this.avant = avant;
+        this.densite = densite;
         this.flocons = [];
         this.tourne = false;
         this.dernier = 0;
         this.dessine = 0;
+        this.sprites = avant ? [sprite(2.6, 3.2), sprite(3.4, 4.2), sprite(4.2, 5.5)] : [sprite(.9, 1), sprite(1.4, 1.2), sprite(2, 1.6), sprite(2.6, 2)];
         this.boucle = this.boucle.bind(this);
         window.addEventListener('resize', () => { this.mesure = false; });
     }
@@ -60,29 +80,33 @@ class Neige {
     taille() {
         const l = this.canvas.clientWidth || window.innerWidth;
         const h = this.canvas.clientHeight || window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         this.l = l;
         this.h = h;
         this.canvas.width = Math.round(l * dpr);
         this.canvas.height = Math.round(h * dpr);
         this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const voulu = Math.round(Math.min(80, Math.max(30, l * h / 15000)));
+        const voulu = this.avant
+            ? Math.round(Math.min(18, Math.max(8, l * h / 70000)) * this.densite)
+            : Math.round(Math.min(110, Math.max(40, l * h / 10000)) * this.densite);
         while (this.flocons.length < voulu) this.flocons.push(this.nouveau(true));
         this.flocons.length = voulu;
         this.mesure = true;
     }
 
     nouveau(partout) {
-        const z = hasard(.3, 1);
+        const z = hasard(.25, 1);
+        const n = this.sprites.length;
         return {
-            x: hasard(0, this.l || 1280),
-            y: partout ? hasard(-10, this.h || 720) : hasard(-30, -6),
-            r: .7 + 1.7 * z,
-            vitesse: hasard(10, 22) * (.5 + z),     // pixels par seconde : lent
-            derive: hasard(.25, .7),
-            ampleur: hasard(6, 18) * z,
+            x: hasard(-20, (this.l || 1280) + 20),
+            y: partout ? hasard(-10, this.h || 720) : hasard(-40, -8),
+            s: this.sprites[Math.min(n - 1, Math.floor(z * n))],
+            vitesse: (this.avant ? hasard(26, 44) : hasard(12, 26)) * (.55 + z * .6),
+            derive: hasard(.2, .6),
+            ampleur: hasard(6, 22) * z,
+            vent: hasard(4, 12),
             phase: hasard(0, Math.PI * 2),
-            alpha: hasard(.3, .7) * (.6 + .4 * z)
+            alpha: this.avant ? hasard(.35, .6) : hasard(.35, .85) * (.55 + .45 * z)
         };
     }
 
@@ -101,8 +125,7 @@ class Neige {
     boucle(maintenant) {
         if (!this.tourne) return;
         if (!this.peutTourner()) { this.arreter(); return; }
-        // ~30 images par seconde suffisent pour une neige lente
-        if (maintenant - this.dessine < 32) { requestAnimationFrame(this.boucle); return; }
+        if (maintenant - this.dessine < 32) { requestAnimationFrame(this.boucle); return; } // ~30 images par seconde
         this.dessine = maintenant;
         if (!this.mesure) this.taille();
         const dt = Math.min((maintenant - this.dernier) / 1000, .1);
@@ -114,49 +137,19 @@ class Neige {
     dessiner(dt, t) {
         const ctx = this.ctx;
         ctx.clearRect(0, 0, this.l, this.h);
-        if (this.guirlande) this.dessinerGuirlande(ctx);
-
         for (let i = 0; i < this.flocons.length; i++) {
             const f = this.flocons[i];
             f.y += f.vitesse * dt;
-            if (f.y > this.h + 8) { this.flocons[i] = this.nouveau(false); continue; }
+            f.x += f.vent * dt;
+            if (f.y > this.h + 10 || f.x > this.l + 30) { this.flocons[i] = this.nouveau(false); continue; }
             const x = f.x + Math.sin(t * f.derive + f.phase) * f.ampleur;
-            // apparition douce en haut, disparition douce en bas
-            const bord = Math.min(1, (f.y + 10) / 80, (this.h - f.y) / 90);
+            const bord = Math.min(1, (f.y + 12) / 70);
             const a = f.alpha * Math.max(0, bord);
             if (a <= .02) continue;
-            ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.globalAlpha = a;
+            ctx.drawImage(f.s, x - f.s.width / 2, f.y - f.s.height / 2);
         }
-    }
-
-    /** Fine guirlande en haut : un fil doré qui pend en arcs, de petites perles or et blanches, fixe (pas de clignotement). */
-    dessinerGuirlande(ctx) {
-        const pas = 170;
-        const creux = 13;
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = 'rgba(245,181,12,.30)';
-        ctx.beginPath();
-        for (let x0 = -pas / 2; x0 < this.l + pas; x0 += pas) {
-            ctx.moveTo(x0, 2);
-            ctx.quadraticCurveTo(x0 + pas / 2, 2 + creux * 2, x0 + pas, 2);
-        }
-        ctx.stroke();
-        // perles le long de chaque arc
-        let n = 0;
-        for (let x0 = -pas / 2; x0 < this.l + pas; x0 += pas) {
-            for (let k = 1; k < 6; k++) {
-                const u = k / 6;
-                const x = x0 + pas * u;
-                const y = 2 + creux * 2 * 2 * u * (1 - u) + 2.2;
-                ctx.fillStyle = (n++ % 2) ? 'rgba(242,242,240,.42)' : 'rgba(245,181,12,.55)';
-                ctx.beginPath();
-                ctx.arc(x, y, 1.6, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
+        ctx.globalAlpha = 1;
     }
 }
 
@@ -180,70 +173,43 @@ function brancherReglage() {
     });
 }
 
-/** À appeler une fois les panneaux créés. Sans effet hors saison. */
+function canvas(classe, parent, avant = null) {
+    const c = document.createElement('canvas');
+    c.className = 'neige ' + classe;
+    c.setAttribute('aria-hidden', 'true');
+    if (avant) parent.insertBefore(c, avant); else parent.appendChild(c);
+    return c;
+}
+
+/** À appeler une fois les panneaux créés. Sans effet hors saison (sauf la neige sur les logos, seulement en saison aussi). */
 export function initNoel() {
     try {
         const neiges = [];
         brancherReglage();
         document.body.classList.toggle('sans-neige', !neigeActive());
 
-        // 1) derrière le panneau Paramètres (le fond du launcher)
+        // 1) derrière les cartes, sur le ciel (toutes les pages, connexion comprise : elle est maintenant sous le même ciel)
         const fond = document.querySelector('.fond');
-        if (fond) {
-            const c = document.createElement('canvas');
-            c.className = 'neige neige-fond';
-            c.setAttribute('aria-hidden', 'true');
-            fond.appendChild(c);
-            neiges.push(new Neige(c, () => !document.querySelector('.panel.home.active, .panel.login.active')));
-        }
+        if (fond) neiges.push(new Neige(canvas('neige-fond', fond, fond.querySelector('.fond-sol')), () => true));
 
-        // 2) sur la connexion : par-dessus la photo, sous le logo et la carte de connexion
-        const photo = document.querySelector('.panel.login .connexion-fond');
-        if (photo) {
-            const c = document.createElement('canvas');
-            c.className = 'neige neige-connexion';
-            c.setAttribute('aria-hidden', 'true');
-            photo.after(c);
-            neiges.push(new Neige(c, () => !!document.querySelector('.panel.login.active')));
-        }
+        // 2) quelques gros flocons devant tout (sans bloquer les clics)
+        neiges.push(new Neige(canvas('neige-avant', document.body), () => true, { avant: true }));
 
-        // 3) sur l'accueil : par-dessus les images du diaporama, sous le logo, Jouer et les vignettes
-        const accueil = document.querySelector('.panel.home .accueil');
-        if (accueil) {
-            const c = document.createElement('canvas');
-            c.className = 'neige neige-accueil';
-            c.setAttribute('aria-hidden', 'true');
-            accueil.appendChild(c);
-            neiges.push(new Neige(c, () => !!document.querySelector('.panel.home.active'), true));
-
-            const haut = accueil.querySelector('.accueil-haut');
-            const jouer = haut?.querySelector('.play-elements');
-            if (haut && jouer) {
-                const ligne = document.createElement('div');
-                ligne.className = 'noel-ligne';
-                haut.insertBefore(ligne, jouer.nextSibling);
-            }
-        }
-
+        const titre = document.querySelector('.connexion-titre'); // « Joyeux Noël », puis « Bonnes fêtes… », puis « Bonne année… »
         const verifier = () => {
             const saison = estNoel();
+            if (titre && saison) titre.textContent = `${ligneDeSaison()}, dresseur !`;
             document.body.classList.toggle('noel', saison);
             document.body.classList.toggle('sans-neige', !neigeActive());
-            const ligne = document.querySelector('.noel-ligne');
-            if (ligne && saison) {
-                const texte = ligneDeSaison();
-                if (ligne.textContent !== texte) ligne.textContent = texte;
-            }
             for (const n of neiges) {
                 if (n.peutTourner()) n.relancer();
                 else if (n.tourne) n.arreter();
             }
         };
         verifier();
+        if (estNoel()) neigerLogos();
         document.addEventListener('visibilitychange', verifier);
-        // après un clic (changement de panneau, réglage « Neige »), sans attendre la vérification suivante
         document.addEventListener('click', () => setTimeout(verifier, 60));
-        // reprise après une partie, changement de panneau, réglage, et fin de saison si le launcher reste ouvert
         setInterval(verifier, 1500);
     } catch (err) {
         console.warn('Noël : décor non chargé', err);

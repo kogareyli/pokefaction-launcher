@@ -5,21 +5,22 @@
         <link rel="stylesheet" href="assets/css/index.css">
     </head>
     <body class="dark global">
-        <div class="fond" aria-hidden="true">
-            <div class="fond-lueur fond-lueur-1"></div>
-            <div class="fond-lueur fond-lueur-2"></div>
+        <!-- Noël 2026 (Eddy : « pareil le truc mise à jour, mets-le en mode Noël, change tout ») : nuit d'hiver, neige qui tombe,
+             logo enneigé, cadeaux sur la neige. Le système (recherche et téléchargement de la mise à jour) ne change pas. -->
+        <div class="fond fond-noel" aria-hidden="true">
+            <div class="fond-aurore"></div>
+            <canvas class="neige neige-splash"></canvas>
+            <div class="fond-sol"></div>
         </div>
         <div class="dragbar"></div>
 
         <div id="splash" style="display:none">
-            <div class="splash-logo">
-                <div class="splash-halo"></div>
-                <div class="splash-anneau"></div>
-                <img class="splash" src="assets/images/logo/logo-400.png" srcset="assets/images/logo/logo-48.png 48w, assets/images/logo/logo-96.png 96w, assets/images/logo/logo-144.png 144w, assets/images/logo/logo-200.png 200w, assets/images/logo/logo-400.png 400w, assets/images/logo/logo.png 800w" sizes="190px" alt="" />
+            <div class="splash-logo neige-sur">
+                <img class="splash" src="assets/images/logo/logo-400.png" srcset="assets/images/logo/logo-200.png 200w, assets/images/logo/logo-400.png 400w, assets/images/logo/logo.png 800w" sizes="230px" alt="PokéFaction" />
             </div>
-            <div class="splash-titre">PokéFaction</div>
             <p class="splash-message"></p>
             <p class="splash-author"><span class="author"></span></p>
+
             <div class="splash-bas">
                 <p class="message">Recherche de mise à jour...</p>
                 <div class="splash-barre">
@@ -27,8 +28,17 @@
                     <div class="attente"></div>
                 </div>
             </div>
-            <div class="splash-version etiquette"></div>
-            <p class="splash-credit">PokéFaction par <b>koga</b> · basé sur Selvania de Luuxis</p>
+
+            <div class="splash-cadeaux" aria-hidden="true">
+                <img class="sc-1" src="assets/images/noel/present-a-cube.webp" alt="" />
+                <img class="sc-2" src="assets/images/noel/tree-decorated-snow.webp" alt="" />
+                <img class="sc-3" src="assets/images/noel/present-b-round.webp" alt="" />
+                <img class="sc-4" src="assets/images/noel/present-a-rectangle.webp" alt="" />
+            </div>
+            <div class="splash-pied">
+                <span class="splash-version"></span>
+                <span class="splash-credit">PokéFaction par <b>koga</b> · basé sur Selvania de Luuxis</span>
+            </div>
         </div>
         <script src="assets/js/index.js" type="module"></script>
     </body>

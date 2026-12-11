@@ -1,357 +1,190 @@
+/* Écran de mise à jour (400 × 500), Noël 2026 : nuit d'hiver, neige, logo enneigé, cadeaux. Or #f5b50c en petites touches seulement. */
 @import "font.css";
 @import 'theme.css';
 
-* {
-    box-sizing: border-box;
-}
-
-html,
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
 body {
-    height: 100%;
-    margin: 0;
-    overflow: hidden;
-}
-
-body {
-    background: var(--fond-0);
-    color: var(--color);
-    font-family: var(--police);
+    --neige: #f4f7fc;
+    --neige-2: rgba(232, 240, 252, .74);
+    --neige-3: rgba(222, 232, 248, .5);
+    --houx: #c9303e;
+    --or: #f5b50c;
+    --doux: cubic-bezier(.22, 1, .36, 1);
+    background: #0a1423;
+    color: var(--neige);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
     user-select: none;
     -webkit-font-smoothing: antialiased;
 }
-
-img {
-    -webkit-user-drag: none;
-    user-select: none;
-}
-
-.dragbar {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 40px;
-    -webkit-app-region: drag;
-    z-index: 5;
-}
-
-.etiquette {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: var(--texte-3);
-}
+img { -webkit-user-drag: none; user-select: none; }
+.dragbar { position: fixed; inset: 0 0 auto 0; height: 40px; -webkit-app-region: drag; z-index: 5; }
 
 /* ------------------------------------------------------------------ fond */
-
 .fond {
     position: fixed;
     inset: 0;
     overflow: hidden;
+    border-radius: 0;
     background:
-        radial-gradient(420px 320px at 50% 30%, rgba(156, 114, 8, .28), transparent 70%),
-        linear-gradient(180deg, var(--fond-1), var(--fond-0));
-    border: 1px solid var(--bord);
+        radial-gradient(90% 40% at 50% 104%, rgba(255, 196, 128, .22), transparent 70%),
+        linear-gradient(180deg, #08121f 0%, #0f1f35 45%, #1c3654 78%, #284866 100%);
+    box-shadow: inset 0 0 0 1px rgba(214, 228, 255, .1);
 }
-
-.fond-lueur {
+.fond::before { /* étoiles */
+    content: "";
     position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    filter: blur(70px);
-    opacity: .55;
+    inset: 0 0 45% 0;
+    background:
+        radial-gradient(1px 1px at 14% 16%, rgba(255,255,255,.8), transparent 60%),
+        radial-gradient(1px 1px at 30% 7%, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(1.2px 1.2px at 78% 12%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1px 1px at 88% 30%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(1px 1px at 8% 38%, rgba(255,255,255,.45), transparent 60%),
+        radial-gradient(1.2px 1.2px at 62% 5%, rgba(255,255,255,.6), transparent 60%);
 }
-
-.fond-lueur-1 {
-    left: -120px;
-    top: 60px;
-    background: #d8c070;
-    animation: derive 9s ease-in-out infinite alternate;
+.fond-aurore {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(70% 18% at 30% 18%, rgba(120, 222, 190, .18), transparent 70%),
+        radial-gradient(60% 16% at 72% 12%, rgba(150, 170, 255, .13), transparent 70%);
+    filter: blur(6px);
+    animation: aurore 24s ease-in-out infinite alternate;
 }
-
-.fond-lueur-2 {
-    right: -130px;
-    bottom: -40px;
-    background: #785818;
-    animation: derive 11s ease-in-out infinite alternate-reverse;
+@keyframes aurore { from { transform: translateX(-4%) skewX(-5deg); } to { transform: translateX(4%) skewX(5deg); } }
+.neige-splash { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+body.noel .neige-splash { display: block; }
+body.sans-neige .neige-splash { display: none; }
+.fond-sol {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 120px;
+    background:
+        radial-gradient(80% 90% at 20% 100%, #dfe9f7 0 48%, transparent 49%),
+        radial-gradient(90% 80% at 85% 104%, #cfdcee 0 50%, transparent 51%);
+    opacity: .9;
 }
-
-.light .fond-lueur {
-    opacity: .25;
-}
-
-@keyframes derive {
-    to { transform: translate(60px, -40px) scale(1.15); }
+.fond-sol::after { /* ombre bleutée de la neige */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(40, 72, 110, .35));
 }
 
 /* ------------------------------------------------------------------ contenu */
-
 #splash {
     position: relative;
+    z-index: 2;
     height: 100%;
-    display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 64px;
+    padding: 26px 30px 0;
     text-align: center;
 }
-
-.splash-logo {
-    position: relative;
-    width: 190px;
-    aspect-ratio: 800 / 597;
-}
-
+.splash-logo { position: relative; width: 200px; }
+.splash-logo .neige-logo { position: absolute; pointer-events: none; z-index: 2; }
 .splash {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
+    display: block;
+    width: 200px;
+    height: auto;
     opacity: 0;
-    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(0, 0, 0, 0));
+    transform: translateY(8px) scale(.96);
+    transition: opacity .7s var(--doux), transform .9s var(--doux);
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .45));
 }
-
-.splash.opacity {
-    animation: logo-entree 1s var(--ressort) forwards, flotte 5s 1s ease-in-out infinite;
-}
-
-.splash-halo {
-    position: absolute;
-    inset: -30%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(216, 192, 112, .55), rgba(156, 114, 8, .25) 40%, transparent 70%);
-    filter: blur(22px);
-    opacity: 0;
-    animation: apparait .8s .2s forwards, respire 4s 1s ease-in-out infinite;
-}
-
-.splash-anneau {
-    position: absolute;
-    inset: -7% -11%;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent 0 14%, rgba(216, 192, 112, .9) 26%, transparent 38% 58%, rgba(217, 158, 10, .9) 72%, transparent 84%);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
-    opacity: 0;
-    animation: apparait .8s .5s forwards, tourne 3.2s linear infinite;
-}
-
-.splash-titre {
-    margin-top: 24px;
-    font-size: 30px;
-    font-weight: 850;
-    letter-spacing: -.035em;
-    background: linear-gradient(100deg, #ffffff 0%, #fdf0cc 22%, #d8c070 42%, #6fe3c0 58%, #ffffff 78%, #ffffff 100%);
-    background-size: 260% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    opacity: 0;
-    animation: monte .7s .35s var(--doux) forwards, reflet 4s 1s linear infinite;
-}
-
-.light .splash-titre {
-    background-image: linear-gradient(100deg, #0f0f10 0%, #2e2306 22%, #d8c070 42%, #785818 58%, #0f0f10 78%, #0f0f10 100%);
-}
+.splash.opacity { opacity: 1; transform: none; }
 
 .splash-message {
-    margin: 8px 30px 0;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--texte-2);
+    margin: 14px 0 0;
+    font: 600 16.5px/1.35 'Poppins', 'Inter', sans-serif;
+    color: var(--neige);
     opacity: 0;
-    transition: opacity .8s, translate .8s var(--doux);
-    translate: 0 8px;
+    transition: opacity .8s, transform .8s var(--doux);
+    transform: translateY(6px);
 }
-
-.splash-author {
-    margin: 4px 0 0;
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--texte-3);
-    opacity: 0;
-    transition: opacity .8s .1s;
-}
-
-.splash-message.opacity,
-.splash-author.opacity {
-    opacity: 1;
-    translate: 0 0;
-}
+.splash-author { margin: 4px 0 0; font-size: 11.5px; color: var(--neige-3); opacity: 0; transition: opacity .8s .1s; }
+.splash-message.opacity, .splash-author.opacity { opacity: 1; transform: none; }
 
 .splash-bas {
-    position: absolute;
-    left: 50px;
-    right: 50px;
-    bottom: 58px;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 16px;
+    padding: 12px 14px 14px;
+    border-radius: 14px;
+    background: rgba(12, 23, 40, .62);
+    border: 1px solid rgba(214, 228, 255, .12);
+    backdrop-filter: blur(10px);
+    position: relative;
 }
-
+.splash-bas::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(245, 181, 12, .55), transparent); }
 .message {
-    margin: 0 0 12px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color);
+    margin: 0 0 10px;
+    min-height: 18px;
+    font: 500 13px/1.45 'Inter', sans-serif;
+    color: var(--neige);
     opacity: 0;
     transition: opacity .8s;
 }
-
-.message.opacity {
-    opacity: 1;
-}
-
-.splash-barre {
-    position: relative;
-    height: 6px;
-    border-radius: 6px;
-    background: var(--surface-2);
-    overflow: hidden;
-}
-
+.message.opacity { opacity: 1; }
+.message .detail { display: inline-block; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: var(--neige-2); }
+.splash-barre { position: relative; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .1); overflow: hidden; }
 .progress {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    -webkit-appearance: none;
     appearance: none;
+    border: 0;
+    background: transparent;
     opacity: 0;
     transition: opacity .2s;
 }
-
-.progress::-webkit-progress-bar {
-    background: transparent;
-}
-
-.progress::-webkit-progress-value {
-    background: var(--degrade);
-    border-radius: 6px;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0);
-    transition: width .3s;
-}
-
-.progress.show {
-    opacity: 1;
-}
-
-/* Barre d'attente tant qu'aucun téléchargement n'a commencé */
+.progress::-webkit-progress-bar { background: transparent; }
+.progress::-webkit-progress-value { background: linear-gradient(90deg, #d99a06, var(--or)); border-radius: 6px; transition: width .3s; }
+.progress.show { opacity: 1; }
 .attente {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 34%;
+    top: 0; bottom: 0;
+    width: 32%;
     border-radius: 6px;
-    background: var(--degrade);
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0);
-    animation: va-et-vient 1.4s ease-in-out infinite;
+    background: linear-gradient(90deg, transparent, rgba(244, 247, 252, .8), transparent);
+    animation: attente 1.4s ease-in-out infinite;
 }
-
-.progress.show + .attente {
-    display: none;
-}
-
-.splash-version {
-    position: absolute;
-    bottom: 40px;
-    left: 0;
-    right: 0;
-}
-
+.progress.show + .attente { display: none; }
+@keyframes attente { from { left: -32%; } to { left: 100%; } }
 .download-update {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 8px 28px;
-    border-radius: 12px;
-    background: var(--degrade);
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    margin-top: 10px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #e04452, var(--houx));
+    box-shadow: inset 0 0 0 1px rgba(245, 181, 12, .4);
     color: #fff;
-    font-weight: 700;
+    font: 600 13px/1 'Poppins', sans-serif;
     cursor: pointer;
+    -webkit-app-region: no-drag;
 }
 
-/* ------------------------------------------------------------------ animations */
-
-@keyframes logo-entree {
-    0% { opacity: 0; scale: .55; filter: blur(14px); }
-    70% { opacity: 1; scale: 1.05; filter: blur(0) drop-shadow(0 16px 24px rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(0, 0, 0, 0)); }
-    100% { opacity: 1; scale: 1; filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(0, 0, 0, 0)); }
-}
-
-@keyframes flotte {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -7px; }
-}
-
-@keyframes apparait {
-    to { opacity: .8; }
-}
-
-@keyframes respire {
-    0%, 100% { scale: .94; }
-    50% { scale: 1.06; }
-}
-
-@keyframes tourne {
-    to { rotate: 360deg; }
-}
-
-@keyframes monte {
-    from { opacity: 0; translate: 0 10px; }
-    to { opacity: 1; translate: 0 0; }
-}
-
-@keyframes reflet {
-    from { background-position: 100% 0; }
-    to { background-position: -160% 0; }
-}
-
-@keyframes va-et-vient {
-    0% { left: -34%; }
-    100% { left: 100%; }
-}
-
-.message .detail {
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--texte-2);
-}
-
-/* Crédit en bas de l'écran de démarrage */
-.splash-credit {
+/* cadeaux posés sur la neige (rendus des modèles libres Kenney Holiday Kit, CC0) */
+.splash-cadeaux { position: absolute; left: 0; right: 0; bottom: 28px; height: 100px; pointer-events: none; }
+.splash-cadeaux img { position: absolute; bottom: 0; filter: drop-shadow(0 6px 8px rgba(10, 20, 40, .45)); opacity: 0; animation: pose .7s var(--doux) forwards; }
+.sc-1 { width: 58px; left: 30px; animation-delay: .5s !important; }
+.sc-2 { width: 96px; left: 84px; bottom: 4px !important; animation-delay: .35s !important; }
+.sc-3 { width: 50px; right: 92px; animation-delay: .65s !important; }
+.sc-4 { width: 64px; right: 26px; animation-delay: .8s !important; }
+@keyframes pose { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.splash-pied {
     position: absolute;
-    bottom: 14px;
-    left: 0;
-    right: 0;
-    margin: 0;
-    text-align: center;
-    font-size: 11px;
-    color: rgba(238, 238, 236, .55);
+    left: 0; right: 0; bottom: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 10.5px;
+    color: rgba(30, 50, 78, .85);
 }
-.splash-credit b { color: #e8d898; font-weight: 700; }
-
-/* ------------------------------------------------------------------ thème Rayquaza shiny (sobre) */
-/* Ciel sombre comme le launcher, pas de lueurs ni de reflet : le logo, le nom, la barre. */
-.fond {
-    background:
-        radial-gradient(90% 70% at 78% -14%, #1b1a17 0%, rgba(27, 26, 23, 0) 70%),
-        radial-gradient(70% 60% at 0% 115%, rgba(216, 192, 112, .07) 0%, rgba(216, 192, 112, 0) 70%),
-        #0a0a0b;
-}
-.fond-lueur, .splash-halo { display: none; }
-.splash-logo { aspect-ratio: 800 / 597; width: 240px; }
-.splash { filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
-@keyframes logo-entree {
-    0% { opacity: 0; scale: .6; filter: blur(10px); }
-    70% { opacity: 1; scale: 1.04; filter: blur(0) drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
-    100% { opacity: 1; scale: 1; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
-}
-/* L'anneau qui tourne pendant le chargement : l'or des anneaux de Rayquaza */
-.splash-anneau {
-    background: conic-gradient(from 0deg, transparent 0 18%, rgba(216, 192, 112, .7) 30%, transparent 42% 100%);
-}
-@keyframes apparait { to { opacity: .55; } }
-.splash-titre {
-    background: none;
-    color: #f2f2f0;
-    -webkit-background-clip: border-box;
-    background-clip: border-box;
-    animation: monte .7s .35s var(--doux) forwards;
-}
-.progress::-webkit-progress-value, .attente { background: #b8944a; box-shadow: none; }
+.splash-pied b { font-weight: 700; }
+.splash-version { font-weight: 600; }

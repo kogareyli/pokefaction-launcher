@@ -3,14 +3,14 @@
         <p>Paramètres</p>
         <div class="nav-box">
             <div id="account" class="nav-settings-btn active-settings-BTN">Comptes</div>
-            <div id="profil" class="nav-settings-btn">Mon profil</div>
+            <div id="profil" class="nav-settings-btn" hidden>Mon profil</div><!-- Noël 2026 : remplacé par la page Profil (barre du haut) ; l'onglet reste pour le système -->
             <div id="skin" class="nav-settings-btn">Mon skin</div>
             <div id="java" class="nav-settings-btn">Java et RAM</div>
             <div id="resolution" class="nav-settings-btn">Résolution</div>
             <div id="graphismes" class="nav-settings-btn">Graphismes</div>
             <div id="launcher" class="nav-settings-btn">Launcher</div>
             <div id="bug" class="nav-settings-btn">Signaler un bug</div>
-            <div id="save" class="nav-settings-btn">← Retour à l'accueil</div>
+            <div id="save" class="nav-settings-btn">Retour à l’accueil</div>
         </div>
     </div>
 
@@ -70,17 +70,12 @@
     </div>
 
     <div id="java-tab" class="container-settings content-scroll">
-        <div class="titre-tab">Paramètre de votre RAM</div>
+        <div class="titre-tab">Mémoire (RAM) du jeu</div>
         <div class="settings-elements-box">
             <div class="setting-text">
-                Définition de la RAM alloué à votre jeu, une quantité plus important augmenteras les performances de
-                votre jeu.<br>
-                A noter qu'il faut éviter de mettre une trop grande quantité sinon cela peut provoquer des pertes de
-                performances sur vos autres applications.<br><br>
-                <b>-RAM Maximale:</b> Indique la quantité totale de RAM allouée à votre jeu. Il est recommandé de ne pas
-                dépasser 50% de la quantité totale de RAM présente sur votre PC.<br><br>
-                <b>-RAM Minimale:</b> Indique la quantité minimale de RAM allouée au démarrage de votre jeu. Il est
-                recommandé de ne pas mettre plus de 4Go pour cette valeur.
+                Plus de mémoire rend le jeu plus fluide, mais trop en donner ralentit le reste du PC.<br><br>
+                <b>Maximum :</b> pas plus de la moitié de la mémoire de ton PC.<br>
+                <b>Minimum :</b> pas plus de 4 Go.
             </div>
             <div class="settings-elements content-evenly">
                 <div class="memory-slider" min="0.5" max="8" step="0.5">
@@ -95,38 +90,36 @@
                     </div>
                 </div>
                 <div class="ram-info-block">
-                    <b>Vous possédez un total de <span id="total-ram">0 Go</span> RAM.</b><br>
-                    <b>Vous possédez un total de <span id="free-ram">0 Go</span> RAM disponible.</b>
+                    <b>Ton PC a <span id="total-ram">0 Go</span> de mémoire</b><br>
+                    <b><span id="free-ram">0 Go</span> libres en ce moment</b>
                 </div>
             </div>
         </div>
 
-        <div class="titre-tab">Emplacement de Java</div>
+        <div class="titre-tab">Java</div>
         <div class="settings-elements-box">
             <div class="setting-text">
-                Le launcher utilise une version embarquée de Java.<br>
-                Cette version est disponible dans le répertoire :<br><span class="java-path-txt"></span><br>
-                Toutefois, vous pouvez spécifier votre propre exécutable si votre jeu requiert une version de java plus
-                recente.
+                Le launcher installe et utilise son propre Java, rien à faire de ton côté.<br>
+                Il se trouve ici : <span class="java-path-txt"></span><br>
+                Change-le seulement si on te le demande sur le Discord.
             </div>
             <div class="settings-elements content-evenly">
                 <input type="text" class="java-path-input-text" disabled>
                 <input type="file" class="java-path-input-file" accept="application/octet-stream" />
                 <div class="java-path-box">
                     <div class="java-path-set java-path-btn">Changer</div>
-                    <div class="java-path-reset java-path-btn">Par defaut</div>
+                    <div class="java-path-reset java-path-btn">Par défaut</div>
                 </div>
             </div>
         </div>
     </div>
 
     <div id="resolution-tab" class="container-settings">
-        <div class="titre-tab">Paramètres de resolution Minecraft</div>
+        <div class="titre-tab">Taille de la fenêtre du jeu</div>
         <div class="settings-elements-box">
             <div class="setting-text">
-                Définissez une résolution personnalisée afin d'avoir un jeu adapté à votre écran.<br>
-                Par défaut le jeu démarre en 854 X 480,<br>vous pouvez modifier cette valeur pour un confort de jeu
-                optimal. La résolution idéale est de 1280 X 720.
+                La taille de la fenêtre de Minecraft à l’ouverture (largeur × hauteur).<br>
+                1280 × 720 convient à la plupart des écrans.
             </div>
             <div class="settings-elements content-center">
                 <div class="input-size-element">
@@ -134,7 +127,7 @@
                     <div class="size-cross"></div>
                     <input type="number" class="height-size input-resolution">
                 </div>
-                <div class="size-reset size-btn">Par defaut</div>
+                <div class="size-reset size-btn">Par défaut</div>
             </div>
         </div>
     </div>
@@ -179,28 +172,23 @@
     </div>
 
     <div id="launcher-tab" class="container-settings content-scroll">
-        <div class="titre-tab">Paramètre de téléchargement</div>
+        <div class="titre-tab">Téléchargements</div>
         <div class="settings-elements-box">
             <div class="setting-text">
-                Ce paramètre détermine le nombre maximum de fichiers pouvant être téléchargés simultanément lors de la
-                mise à jour ou du téléchargement de ressources.<br><br>
-
-                Veuillez noter que la modification de ce paramètre peut affecter les performances de
-                téléchargement.<br>
-                Il est recommandé de ne pas dépasser les limites recommandées par défaut,<br>
-                sauf si vous rencontrez des problèmes spécifiques de connectivité.
+                Le nombre de fichiers téléchargés en même temps pendant les mises à jour.<br>
+                Garde 5, sauf si ta connexion pose problème.
             </div>
             <div class="settings-elements content-center">
                 <input type="number" class="max-files input-max-files">
                 <p>Fichiers</p>
-                <div class="max-files-reset max-files-btn">Par defaut</div>
+                <div class="max-files-reset max-files-btn">Par défaut</div>
             </div>
         </div>
 
-        <div class="titre-tab">Comportement du launcher au démarrage</div>
+        <div class="titre-tab">Quand le jeu démarre</div>
         <div class="settings-elements-box">
             <div class="setting-text">
-                Vous pouvez choisir si le launcher se ferme automatiquement ou reste ouvert lorsque vous lancez le jeu.
+                Ce que fait le launcher une fois Minecraft lancé.
             </div>
 
             <div class="settings-elements content-evenly close-box">
@@ -219,6 +207,33 @@
                 <div class="neige-oui close-btn">Neige activée</div>
                 <div class="neige-non close-btn">Neige désactivée</div>
             </div>
+        </div>
+
+        <div class="titre-tab">Sons du launcher</div>
+        <div class="settings-elements-box">
+            <div class="setting-text">
+                De petits sons doux quand tu survoles ou cliques les boutons. Jamais pendant une partie.
+            </div>
+            <div class="settings-elements content-evenly sons-box">
+                <div class="sons-oui close-btn">Sons activés</div>
+                <div class="sons-non close-btn">Sons coupés</div>
+            </div>
+        </div>
+
+        <div class="titre-tab">Notifications</div>
+        <div class="settings-elements-box notif-box">
+            <div class="setting-text">
+                Quand le launcher est ouvert ou près de l’horloge, il peut te prévenir sur Windows. Au plus 2 rappels par jour, jamais si tu as déjà joué aujourd’hui.
+            </div>
+            <div class="notif-ligne">
+                <span><b>Événements du serveur</b><small>10 minutes avant et au début (raids, largages, PvP…)</small></span>
+                <div class="settings-elements content-evenly"><div class="close-btn notif-choix" data-notif="evenements" data-valeur="oui">Activés</div><div class="close-btn notif-choix" data-notif="evenements" data-valeur="non">Coupés</div></div>
+            </div>
+            <div class="notif-ligne">
+                <span><b>Rappels</b><small>Ta case du calendrier de l’Avent, « tu reviens ce soir ? » avec tes badges</small></span>
+                <div class="settings-elements content-evenly"><div class="close-btn notif-choix" data-notif="rappels" data-valeur="oui">Activés</div><div class="close-btn notif-choix" data-notif="rappels" data-valeur="non">Coupés</div></div>
+            </div>
+            <div class="notif-etat"></div>
         </div>
 
         <!-- <div class="titre-tab">Environnement INTEL</div>

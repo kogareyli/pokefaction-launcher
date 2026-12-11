@@ -1,0 +1,12 @@
+Sons de l'interface du launcher (Noël 2026)
+
+Source : « Interface Sounds » 1.0 de Kenney (www.kenney.nl), https://kenney.nl/assets/interface-sounds
+Licence : Creative Commons Zero (CC0), domaine public — https://creativecommons.org/publicdomain/zero/1.0/
+(utilisation libre, y compris commerciale ; crédit non obligatoire, donné ici par politesse)
+
+survol.ogg = tick_001.ogg
+clic.ogg   = click_002.ogg
+page.ogg   = switch_002.ogg
+jouer.ogg  = confirmation_001.ogg
+ouvrir.ogg = open_001.ogg
+cadeau.ogg = glass_002.ogg

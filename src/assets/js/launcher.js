@@ -6,12 +6,19 @@
 import Login from './panels/login.js';
 import Home from './panels/home.js';
 import Settings from './panels/settings.js';
+import Boutique from './panels/boutique.js';
+import Avent from './panels/avent.js';
+import Profil from './panels/profil.js';
 
 // import modules
 import { logger, config, changePanel, database, popup, setBackground, accountSelect, addAccount, pkg } from './utils.js';
-import Fond from './utils/fond.js';
 import { initNoel } from './utils/noel.js';
 import { initMusique } from './utils/musique.js';
+import { initAvent } from './utils/avent.js';
+import { initSons } from './utils/sons.js';
+import { initRappels } from './utils/rappels.js';
+import { initChiffres } from './utils/profil-joueur.js';
+import { initAccueilNoel, poserFond } from './utils/accueil-noel.js';
 import { memoireConseillee } from './utils/memoire-jeu.js';
 const { AZauth, Microsoft, Mojang } = require('minecraft-java-core');
 
@@ -41,15 +48,19 @@ class Launcher {
         // redemandée à GitHub ; sinon on la demande tout de suite, pendant que la fenêtre se prépare
         const configPrete = configDuDemarrage() || config.GetConfig().then(res => res).catch(err => err);
         await setBackground()
-        new Fond(document.querySelector('.fond-particules'));
+        poserFond(); // Noël 2026 : fond calculé sous Blender s'il est livré, sinon ciel provisoire (CSS)
         this.initFrame();
         this.initRail();
         this.config = await configPrete;
         if (await this.config.error) return this.errorConnect()
         this.db = new database();
         await this.initConfigClient();
-        this.createPanels(Login, Home, Settings);
-        initNoel(); initMusique(); // 3.7.18 : musique de Noël (lecteur YouTube officiel) ; v51 : neige et ligne de saison du 1er décembre au 6 janvier, rien le reste de l’année
+        this.createPanels(Login, Home, Settings, Boutique, Avent, Profil);
+        initNoel(); initMusique(); // 3.7.18 : musique de Noël (lecteur YouTube officiel) ; v51 : neige du 1er décembre au 6 janvier, rien le reste de l’année
+        // Noël 2026 : calendrier de l'Avent, sons d'interface, rappels (notifications), niveau et argent en haut, accueil
+        for (const f of [initAvent, initSons, initRappels, () => initChiffres(this.config), initAccueilNoel]) {
+            try { f(); } catch (err) { console.error('[Noël]', err); }
+        }
         this.startLauncher();
     }
 
@@ -73,9 +84,12 @@ class Launcher {
 
 
     errorConnect() {
+        // Noël 2026 (Eddy : « les erreurs expliquées en clair ») : avant, le titre était le code brut (« undefined »)
+        const detail = this.config.error?.message || this.config.error?.code || '';
         new popup().openPopup({
-            title: this.config.error.code,
-            content: this.config.error.message,
+            title: 'Le launcher n’arrive pas à joindre PokéFaction',
+            content: 'Vérifie ta connexion internet (un antivirus ou un pare-feu peut aussi bloquer le launcher), puis relance-le.' +
+                (detail ? `<br><span class="popup-detail">Détail : ${String(detail).replace(/[<>&]/g, '')}</span>` : ''),
             color: 'red',
             exit: true,
             options: true

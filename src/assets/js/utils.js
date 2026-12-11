@@ -86,6 +86,8 @@ async function accountSelect(data) {
     account.classList.add('account-select');
     let joueur = document.querySelector('.rail-joueur');
     if (joueur) joueur.dataset.bulle = data.name;
+    const pseudo = document.querySelector('.tb-pseudo'); // Noël 2026 : le pseudo écrit dans la barre du haut
+    if (pseudo) pseudo.textContent = data.name;
     if (data?.profile?.skins[0]?.base64) await headplayer(data.profile.skins[0].base64);
     else document.querySelector(".player-head").style.backgroundImage = '';
     // Skin choisi dans « Mon skin » : la tête de la barre latérale le suit

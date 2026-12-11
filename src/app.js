@@ -31,6 +31,12 @@ if (dev) {
 
 Store.initRenderer();
 
+// Noël 2026 (Eddy : « remets les notifs du launcher ») : sans cet identifiant, Windows n'affiche pas les notifications de
+// l'appli installée (elles partaient sans erreur mais n'apparaissaient jamais). Il doit être celui de l'installeur (build.js : appId).
+if (process.platform === 'win32' && app.isPackaged) {
+    try { app.setAppUserModelId(require('../package.json').preductname || 'PokeFaction'); } catch (e) { console.error(e); }
+}
+
 // 3.0.2 : relancer le launcher pendant une partie le rouvre. S'il était caché (jeu en cours), il redémarre pour
 // prendre sa dernière version ; le jeu, lancé à part (detached), continue de tourner.
 app.on('second-instance', () => {

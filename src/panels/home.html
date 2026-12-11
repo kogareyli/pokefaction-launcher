@@ -1,12 +1,52 @@
-<div class="container accueil">
-    <section class="accueil-haut">
-        <div class="accueil-logo">
-            <img class="accueil-logo-img" src="assets/images/logo/logo-400.png" srcset="assets/images/logo/logo-48.png 48w, assets/images/logo/logo-96.png 96w, assets/images/logo/logo-144.png 144w, assets/images/logo/logo-200.png 200w, assets/images/logo/logo-400.png 400w, assets/images/logo/logo.png 800w" sizes="208px" alt="PokéFaction" />
+<div class="container accueil-noel">
+    <!-- En haut à gauche : le calendrier de l'Avent (remplie par utils/avent.js selon la date de Paris) -->
+    <section class="hn-avent" hidden>
+        <img class="hn-avent-cadeau" src="assets/images/noel/present-a-cube.webp" alt="" />
+        <div class="hn-avent-texte">
+            <h2>Calendrier de l’Avent</h2>
+            <p class="hn-avent-phrase">La case du jour t’attend</p>
         </div>
+        <button class="hn-avent-ouvrir" data-aller="avent">Ouvrir</button>
+    </section>
 
-        <div class="accueil-instance"></div>
+    <!-- Sous le calendrier : les événements de ce soir (vrai planning du serveur, web/evenements.json) -->
+    <section class="hn-ce-soir" hidden>
+        <h3>Ce soir sur le serveur</h3>
+        <ul></ul>
+    </section>
 
-        <div class="play-elements">
+    <!-- Au centre : le logo sous la neige et ton personnage -->
+    <section class="hn-scene">
+        <img class="hn-sapin" src="assets/images/noel/tree-decorated-snow.webp" alt="" />
+        <img class="hn-lanterne hn-lanterne-1" src="assets/images/noel/lantern.webp" alt="" />
+        <img class="hn-lanterne hn-lanterne-2" src="assets/images/noel/lantern.webp" alt="" />
+        <div class="hn-logo neige-sur">
+            <img class="hn-logo-img" src="assets/images/logo/logo-400.png" srcset="assets/images/logo/logo-200.png 200w, assets/images/logo/logo-400.png 400w, assets/images/logo/logo.png 800w" sizes="300px" alt="PokéFaction" />
+        </div>
+        <div class="hn-perso" aria-hidden="true"></div>
+        <img class="hn-deco hn-deco-1" src="assets/images/noel/present-b-cube.webp" alt="" />
+        <img class="hn-deco hn-deco-2" src="assets/images/noel/present-a-rectangle.webp" alt="" />
+        <img class="hn-deco hn-deco-3" src="assets/images/noel/present-b-round.webp" alt="" />
+    </section>
+
+    <!-- À droite : les nouveautés (vraies offres et nouveautés du serveur) et les photos du serveur -->
+    <aside class="hn-colonne">
+        <h3 class="hn-titre"><span aria-hidden="true">★</span> Nouveau</h3>
+        <div class="hn-nouveautes"></div>
+        <h3 class="hn-titre hn-titre-photos"><span aria-hidden="true">★</span> Sur le serveur</h3>
+        <section class="actus news-list"></section>
+    </aside>
+
+    <!-- En bas : la barre de jeu -->
+    <div class="hn-barre play-elements">
+        <div class="hn-pack">
+            <img src="assets/images/logo/icone-96.png" alt="" />
+            <div>
+                <b>PokéFaction <span class="accueil-instance"></span></b>
+                <span class="hero-version">1.21.1 · Cobbleverse</span>
+            </div>
+        </div>
+        <div class="hn-centre">
             <div class="play-cadre">
                 <div class="play-instance">
                     <button class="play-btn">
@@ -19,7 +59,6 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.66 5.66"/><path d="M4 12a8 8 0 0 1 13.66-5.66"/><path d="M17.5 2.5v4.2h-4.2"/><path d="M6.5 21.5v-4.2h4.2"/></svg>
                 </button>
             </div>
-            <div class="maj-etat" aria-live="polite"></div>
             <div class="info-starting-game">
                 <div class="info-ligne">
                     <span class="info-starting-game-text">Connexion...</span>
@@ -28,10 +67,28 @@
                 <div class="barre"><progress value="0" max="0" class="progress-bar"></progress><div class="barre-remplie"></div></div>
             </div>
         </div>
-    </section>
+        <div class="hn-actions">
+            <button class="hn-action" data-aller="boutique">
+                <img src="assets/images/noel/present-b-round.webp" alt="" />
+                <span>Boutique</span>
+            </button>
+            <button class="hn-action" data-aller="avent">
+                <img src="assets/images/noel/sock-red-cane.webp" alt="" />
+                <span>Calendrier</span>
+                <i class="tb-pastille avent-pastille" hidden>1</i>
+            </button>
+        </div>
+        <div class="maj-etat" aria-live="polite"></div>
+    </div>
 
-    <!-- Actualités : une grande carte « À la une » et les suivantes en petit -->
-    <section class="actus news-list"></section>
+    <!-- En bas à droite : version et liens -->
+    <nav class="hn-pied">
+        <span class="hn-version"></span>
+        <button class="social-block" data-url="https://xn--pokfaction-d7a.com">Site</button>
+        <button class="social-block" data-url="https://discord.gg/EdkN4kS6AG">Discord</button>
+        <button class="social-block" data-url="https://www.tiktok.com/@pokefaction">TikTok</button>
+        <button class="social-block" data-url="https://xn--pokfaction-d7a.com/wiki">Wiki</button>
+    </nav>
 
     <div class="article-ouvert">
         <article class="article-carte">

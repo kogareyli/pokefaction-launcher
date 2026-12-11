@@ -1,0 +1,13 @@
+Objets de Noël du launcher (Noël 2026)
+
+Modèles : « Holiday Kit » 2.0 de Kenney (www.kenney.nl), https://kenney.nl/assets/holiday-kit
+Licence : Creative Commons Zero (CC0), domaine public — https://creativecommons.org/publicdomain/zero/1.0/
+Images calculées dans Blender 5.2 (Cycles) à partir des modèles .glb du pack, fond transparent, puis réduites en 256 × 256 (WebP).
+Rien n'est dessiné à la main.
+
+present-a-cube, present-a-rectangle, present-b-cube, present-b-round, tree-decorated-snow, lantern, sock-red-cane,
+wreath-decorated, snowman-hat, candy-cane-red
+
+fond-launcher.jpg : fond calculé sous Blender pour PokéFaction (chantier Noël 2026, agent D) : le village enneigé de la map,
+le sapin, les cadeaux et les lanternes, rendus à partir de modèles libres (voir son rapport dans sauvegardes-maj\noel-2026-12-11\D).
+Si une version améliorée est livrée sous le même nom, la recopier ici : le launcher la prend toute seule (utils/accueil-noel.js).
