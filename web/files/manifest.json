@@ -661,8 +661,8 @@
     },
     {
         "path": "mods/pokefaction-core-6.18.0.jar",
-        "size": 39483233,
-        "hash": "d01efc7960d6fe1b57ab16bc9210e2fcdbd12345",
+        "size": 39655260,
+        "hash": "2dbb4cf8d8572ff586b1ee1db2cfb34833f000b8",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-core-6.18.0.jar"
     },
     {
@@ -2329,8 +2329,8 @@
     },
     {
         "path": "resourcepacks/PokeFaction Interface.zip",
-        "size": 326858,
-        "hash": "11bbc0b49c5de64304e56563408493d397564c3f",
+        "size": 326982,
+        "hash": "d59686b5fe5a939a583ef4e6014b309a3d5720a0",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/resourcepacks/PokeFaction%20Interface.zip"
     },
     {
