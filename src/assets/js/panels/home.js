@@ -709,7 +709,9 @@ class Home {
 
             // 3.7.23 : sans le doublon MaxGCPauseMillis=200 (voir utils/memoire-jeu.js)
             // 11/12 : + archive CDS de Java (utils/cds-java.js), seulement avec le Java du launcher et si son archive de base existe
-            JVM_ARGS: [...argumentsJvm(options.jvm_args),
+            // 11/12 (optimisation, aide A) : « dynamic resources » de ModernFix. Sa ligne dans config/modernfix-mixins.properties
+            // n’était jamais lue (le jeu part du dossier du launcher, pas de celui de l’instance) : forcée ici. Mesuré : −7 s au chargement.
+            JVM_ARGS: [...argumentsJvm([...(options.jvm_args || []), '-Dmodernfix.config.mixin.perf.dynamic_resources=true']),
                 ...(configClient.java_config?.java_path ? [] : argumentsCds(chemin, options.name, javaDuJeu()))],
             GAME_ARGS: options.game_args ? options.game_args : [],
 

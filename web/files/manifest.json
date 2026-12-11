@@ -1286,7 +1286,7 @@
     {
         "path": "config/defaultoptions/options.txt",
         "size": 4379,
-        "hash": "1b23269720709bc2e538807b840979aa8cef94d1",
+        "hash": "52dbdcbb58551e5255a13284682dd5a3e755ed04",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/defaultoptions/options.txt"
     },
     {
@@ -1333,8 +1333,8 @@
     },
     {
         "path": "config/euphoria_patcher/settings.toml",
-        "size": 2641,
-        "hash": "34f1643715640bbf02157afa9fef88f5a9f367c9",
+        "size": 2636,
+        "hash": "5c62df68cdb3e8939ce20ec756216648fc9a7681",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/euphoria_patcher/settings.toml"
     },
     {
@@ -1675,8 +1675,8 @@
     },
     {
         "path": "config/modmenu.json",
-        "size": 840,
-        "hash": "d1f10fbacb91be7ec9b84ad261059c9fb4e5d62f",
+        "size": 842,
+        "hash": "3c52184061329a7d8de8a612fb9fc5c6ee6783cc",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/modmenu.json"
     },
     {
@@ -2329,8 +2329,8 @@
     },
     {
         "path": "resourcepacks/PokeFaction Interface.zip",
-        "size": 326982,
-        "hash": "d59686b5fe5a939a583ef4e6014b309a3d5720a0",
+        "size": 331736,
+        "hash": "d5b3b62ac7d4cbace19f46d454af206301b26217",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/resourcepacks/PokeFaction%20Interface.zip"
     },
     {
@@ -2398,5 +2398,11 @@
         "size": 3148542,
         "hash": "b683791ddfbbde25c0450133f789ebc6fa9f2c7d",
         "url": "https://cdn.modrinth.com/data/lIDAJAby/versions/sPztKDIi/Cobblemotion_v1.5.1.zip"
+    },
+    {
+        "path": "config/soundsbegone.json",
+        "size": 121,
+        "hash": "1a7b32ab7f9ea3217e065d7aad6222f72da74673",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/soundsbegone.json"
     }
 ]

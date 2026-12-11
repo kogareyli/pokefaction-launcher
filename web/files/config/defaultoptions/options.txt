@@ -17,7 +17,7 @@ gamma:1.0
 graphicsMode:1
 guiScale:3
 maxFps:260
-mipmapLevels:4
+mipmapLevels:3
 narrator:0
 particles:0
 reducedDebugInfo:false
