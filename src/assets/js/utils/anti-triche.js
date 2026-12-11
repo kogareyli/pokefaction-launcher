@@ -14,15 +14,31 @@ const BLOCS = ['stone', 'deepslate', 'netherrack', 'tuff', 'andesite', 'diorite'
 const NOMS = /x[\s_-]?ray|ore[\s_-]?finder|xray/i;
 
 // --- lecture .zip minimale (comme tools/lib/zip.js, sans dépendance)
-function entreesZip(buf) {
-    const min = Math.max(0, buf.length - 22 - 0xffff);
-    let fin = -1;
-    for (let i = buf.length - 22; i >= min; i--) if (buf.readUInt32LE(i) === 0x06054b50) { fin = i; break; }
-    if (fin < 0) return [];
-    const nb = buf.readUInt16LE(fin + 10);
-    let pos = buf.readUInt32LE(fin + 16);
+// 11/12 (optimisation du lancement) : le pack n’est plus lu en entier (31 packs = 251 Mo relus à chaque Jouer, plusieurs
+// secondes sur un disque dur) : seulement la fin du fichier (le sommaire du zip) puis les quelques modèles de blocs regardés.
+function lirePlage(fd, debut, longueur) {
+    const b = Buffer.alloc(Math.max(0, longueur));
+    let lu = 0;
+    while (lu < b.length) {
+        const n = fs.readSync(fd, b, lu, b.length - lu, debut + lu);
+        if (!n) break;
+        lu += n;
+    }
+    return lu === b.length ? b : b.subarray(0, lu);
+}
+function entreesZip(fd, taille) {
+    const queue = Math.min(taille, 22 + 0xffff);
+    if (queue < 22) return [];
+    const fin = lirePlage(fd, taille - queue, queue);
+    let i = -1;
+    for (let k = fin.length - 22; k >= 0; k--) if (fin.readUInt32LE(k) === 0x06054b50) { i = k; break; }
+    if (i < 0) return [];
+    const nb = fin.readUInt16LE(i + 10), tailleSommaire = fin.readUInt32LE(i + 12), debutSommaire = fin.readUInt32LE(i + 16);
+    if (debutSommaire + tailleSommaire > taille) return [];
+    const buf = lirePlage(fd, debutSommaire, tailleSommaire);
+    let pos = 0;
     const entrees = [];
-    for (let i = 0; i < nb && buf.readUInt32LE(pos) === 0x02014b50; i++) {
+    for (let j = 0; j < nb && pos + 46 <= buf.length && buf.readUInt32LE(pos) === 0x02014b50; j++) {
         const lgNom = buf.readUInt16LE(pos + 28);
         entrees.push({
             // certains outils (PowerShell 5) écrivent les chemins avec « \ »
@@ -33,10 +49,10 @@ function entreesZip(buf) {
     }
     return entrees;
 }
-function lireZip(buf, e) {
-    const p = e.offset;
-    const debut = p + 30 + buf.readUInt16LE(p + 26) + buf.readUInt16LE(p + 28);
-    const d = buf.subarray(debut, debut + e.taille);
+function lireZip(fd, e) {
+    const entete = lirePlage(fd, e.offset, 30);
+    if (entete.length < 30) return Buffer.alloc(0);
+    const d = lirePlage(fd, e.offset + 30 + entete.readUInt16LE(26) + entete.readUInt16LE(28), e.taille);
     return e.methode === 8 ? zlib.inflateRawSync(d) : Buffer.from(d);
 }
 
@@ -62,10 +78,12 @@ function packXray(chemin, nom) {
                 if (fs.existsSync(p) && modeleVide(fs.readFileSync(p, 'utf8'))) return 'bloc invisible (' + path.basename(f) + ')';
             }
         } else if (/\.zip$/i.test(nom)) {
-            const buf = fs.readFileSync(chemin);
-            for (const e of entreesZip(buf)) {
-                if (fichiers.includes(e.nom) && modeleVide(lireZip(buf, e).toString('utf8'))) return 'bloc invisible (' + path.basename(e.nom) + ')';
-            }
+            const fd = fs.openSync(chemin, 'r');
+            try {
+                for (const e of entreesZip(fd, fs.fstatSync(fd).size)) {
+                    if (fichiers.includes(e.nom) && modeleVide(lireZip(fd, e).toString('utf8'))) return 'bloc invisible (' + path.basename(e.nom) + ')';
+                }
+            } finally { fs.closeSync(fd); }
         }
     } catch { /* pack illisible : ignoré */ }
     return null;
