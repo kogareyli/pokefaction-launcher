@@ -1,6 +1,6 @@
 /**
  * 3.7.18 : musique de Noël sur l'accueil (Eddy, 5/12 : « mets le lecteur, il se lance tout seul sur la musique »).
- * Lecteur YouTube OFFICIEL (chaîne LISAOfficialVEVO, intégration autorisée) : rien n'est téléchargé ni hébergé chez nous.
+ * Lecteur YouTube OFFICIEL (vidéo choisie par Eddy, intégration autorisée) : rien n'est téléchargé ni hébergé chez nous.
  * Règles YouTube respectées : le lecteur reste visible (356 × 200), un seul lecteur, lecture automatique seulement
  * quand l'accueil est affiché, pause quand il ne l'est plus (autre page, fenêtre réduite, partie lancée) : pas de lecture en fond.
  * Seulement pendant la saison de Noël (1er décembre → 6 janvier), comme la neige. 3.7.21 (Eddy) : lecture automatique à chaque
@@ -11,7 +11,7 @@
 
 import { estNoel } from './noel.js';
 
-const VIDEO = 'DJ4v8fUcTvA'; // LISA - Christmas Came Early (Visualizer), LISAOfficialVEVO
+const VIDEO = 'N7EVAPELncc'; // 11/12 (Eddy : « change la musique, mets cette musique ») : Pokemon Music for Relaxing/Studying (Winter Edition), Sleepy Snorlax — intégration autorisée (oEmbed 200)
 const CLE = 'pf-musique';
 const VOLUME = 17;
 
@@ -39,7 +39,7 @@ export function initMusique() {
             const auto = 1;
             cadre = document.createElement('iframe');
             cadre.className = 'musique-noel-lecteur';
-            cadre.title = 'LISA - Christmas Came Early';
+            cadre.title = 'Musique Pokémon d’hiver';
             cadre.width = '356';
             cadre.height = '200';
             cadre.allow = 'autoplay; encrypted-media; picture-in-picture';
