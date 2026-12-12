@@ -13,11 +13,11 @@ Textures d'origine et textes des licences : tools/textures-minecraft/ (LICENCES.
   licence MIT — https://modrinth.com/mod/christmas-delight ; étoile de Festive Frenzy.
 - chaussettes (christmas_socks) : mod Rock Your Socks Off (Oliver Jones), licence MIT — https://modrinth.com/mod/rock-your-socks-off
 
-2) Kenney (encore utilisés : lanterne, bonhomme de neige)
+2) Kenney (encore utilisés : lanterne, bonhomme de neige ; 3.7.26 : cadeau rond et chaussette de la barre du bas, remis comme avant)
 Modèles : « Holiday Kit » 2.0 de Kenney (www.kenney.nl), https://kenney.nl/assets/holiday-kit
 Licence : Creative Commons Zero (CC0), domaine public — https://creativecommons.org/publicdomain/zero/1.0/
 Images calculées dans Blender 5.2 (Cycles) à partir des modèles .glb du pack, fond transparent, puis réduites en 256 × 256 (WebP).
-lantern, snowman-hat
+lantern, snowman-hat, present-b-round, sock-red-cane
 
 3) fond-launcher.jpg : fond calculé sous Blender pour PokéFaction (chantier Noël 2026, agent D) : nuit sur le village enneigé
 de la map, sapin, cadeaux, lanternes, Père Noël, Pikachu et Évoli en tenue de Noël. Sources et licences : rapport de l'agent D

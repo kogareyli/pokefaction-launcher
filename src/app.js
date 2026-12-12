@@ -97,6 +97,7 @@ ipcMain.handle('path-user-data', () => app.getPath('userData'))
 ipcMain.handle('appData', e => app.getPath('appData'))
 
 ipcMain.on('main-window-maximize', () => {
+    if (!MainWindow.getWindow()?.isMaximizable()) return; // 3.7.26 : fenêtre de taille fixe, le bouton agrandir est caché
     if (MainWindow.getWindow().isMaximized()) {
         MainWindow.getWindow().unmaximize();
     } else {

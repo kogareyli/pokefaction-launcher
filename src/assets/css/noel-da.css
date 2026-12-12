@@ -719,7 +719,7 @@ body.instance-fermee .home .hn-barre .play-btn { background: linear-gradient(180
 
 /* lecteur de musique (règles YouTube : visible) : à gauche, au-dessus de la barre de jeu */
 /* (règles YouTube : lecteur visible, au moins 200 px de haut ; 356 × 200 comme avant) */
-body.noel .musique-noel.prete { left: 24px; right: auto; bottom: 122px; z-index: 5; }
+body.noel .musique-noel.prete { left: 24px; right: auto; bottom: 122px; z-index: 5; } /* (3.7.26 : remonté, voir plus bas) */
 .musique-noel-lecteur { border-radius: 14px !important; box-shadow: 0 0 0 1px var(--verre-bord), 0 12px 28px rgba(2, 8, 18, .4); }
 @media (max-height: 660px) { .hn-ce-soir { display: none !important; } }
 @media (max-height: 640px) { .hn-logo { width: 230px; } }
@@ -1134,66 +1134,37 @@ body.fond-calcule .connexion-titre { margin: 0 0 4px; font-size: 24px; }
 
 /* ------------------------------------------------------------------ 3.7.25 */
 /* Réseaux à la place des photos (Eddy : « enlève "Sur le serveur" et les images, mets les Discord, TikTok et tout ici »).
-   Gros boutons aux couleurs de chaque réseau, un peu de neige posée sur le haut, comme les cartes de l'accueil. */
-.hn-titre-reseaux { margin-top: 8px; }
-.hn-reseaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; padding-top: 3px; }
+   3.7.26 (Eddy : « mets juste le logo et le nom sans rien car c'est moche ») : le logo et le nom, sans fond, sans sous-titre,
+   sans neige ; deux par ligne, bien alignés. */
+.hn-titre-reseaux { margin-top: 10px; }
+.hn-reseaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
 .hn-reseau {
-    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-width: 0;
-    min-height: 70px;
-    padding: 12px 12px 10px;
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 14px;
-    background: var(--teinte);
-    color: #fff;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--neige);
     text-align: left;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 8px 18px rgba(2, 8, 18, .35);
-    transition: transform .2s var(--doux), filter .2s var(--doux), box-shadow .2s var(--doux);
+    transition: background-color .2s var(--doux), color .2s var(--doux);
 }
-.hn-reseau::before { /* neige posée sur le bouton */
-    content: "";
-    position: absolute;
-    left: 8px; right: 8px; top: -4px;
-    height: 8px;
-    border-radius: 8px 8px 5px 5px;
-    background: linear-gradient(180deg, #ffffff, #dfe9f6);
-    box-shadow: 0 1px 2px rgba(2, 8, 18, .25);
-    pointer-events: none;
-}
-.hn-reseau::after { /* deux petites coulures de neige */
-    content: "";
-    position: absolute;
-    top: 2px; left: 22%;
-    width: 52%; height: 6px;
-    background: radial-gradient(circle at 4px 1px, #e9f0fa 3px, transparent 3.5px) 0 0 / 50% 6px repeat-x;
-    pointer-events: none;
-}
-.hn-reseau:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 12px 22px rgba(2, 8, 18, .42); }
-.hn-reseau:active { transform: translateY(0); }
+.hn-reseau:hover { background: rgba(255, 255, 255, .06); color: var(--or); }
 .hn-reseau:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
-.hn-reseau-logo { flex: none; width: 34px; height: 34px; display: grid; place-items: center; }
-.hn-reseau-logo svg { width: 30px; height: 30px; fill: #fff; overflow: visible; }
-.hn-reseau-logo img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
-.hn-reseau span { display: flex; flex-direction: column; min-width: 0; }
-.hn-reseau b { font: 700 14.5px/1.15 var(--titre); letter-spacing: .01em; }
-.hn-reseau small { margin-top: 2px; font: 500 11px/1.25 'Inter', sans-serif; color: rgba(255, 255, 255, .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hn-discord { --teinte: linear-gradient(180deg, #6872f5, #4f5ae6); }
-.hn-tiktok { --teinte: linear-gradient(180deg, #1b1b22, #0b0b0f); }
+.hn-reseau-logo { flex: none; display: grid; place-items: center; width: 28px; height: 28px; }
+.hn-reseau-logo svg { width: 26px; height: 26px; fill: currentColor; overflow: visible; }
+.hn-reseau-logo img { width: 28px; height: 28px; object-fit: contain; }
+.hn-reseau b { font: 600 14.5px/1.2 var(--titre); letter-spacing: .01em; text-shadow: 0 1px 3px rgba(2, 8, 18, .75); } /* lisible sur le décor */
+.hn-reseau-logo { filter: drop-shadow(0 1px 2px rgba(2, 8, 18, .6)); }
+.hn-discord .hn-reseau-logo svg { fill: #5865f2; }
+.hn-tiktok .hn-reseau-logo svg { fill: #fff; }
 .hn-tiktok .tt-bleu { fill: #25f4ee; transform: translate(-1.2px, -1px); }
 .hn-tiktok .tt-rose { fill: #fe2c55; transform: translate(1.2px, 1px); }
-.hn-site { --teinte: linear-gradient(180deg, var(--houx-clair), var(--houx-fonce)); }
-.hn-wiki { --teinte: linear-gradient(180deg, #3a9a70, #23704e); }
-.hn-wiki .hn-reseau-logo svg { fill: none; stroke: #fff; }
-@media (max-height: 700px) { /* petite fenêtre : une rangée de quatre logos (bulle = le nom) */
-    .hn-titre-reseaux { display: none; }
-    .hn-reseaux { grid-template-columns: repeat(4, 1fr); padding-top: 6px; }
-    .hn-reseau { min-height: 46px; padding: 8px; justify-content: center; }
-    .hn-reseau span { display: none; }
-}
+.hn-wiki .hn-reseau-logo svg { fill: none; stroke: #4fbf8b; }
+@media (max-height: 700px) { .hn-titre-reseaux { display: none; } }
 
 /* Le « petit bug noir » en allant sur la Boutique (Eddy) : le lecteur YouTube est une fenêtre à part (iframe d'un autre processus) ;
    il ne suit pas le fondu de la page d'accueil et restait en noir juste sous « Ce soir sur le serveur » pendant le changement de page.
@@ -1216,3 +1187,31 @@ img[src*="noel/mc/"] { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .38)); }
     font: 500 10.5px/1.3 'Inter', sans-serif; white-space: nowrap; pointer-events: none;
 }
 .pp-scene:not(:has(.pp-skin-3d))::after { display: none; }
+
+
+/* ------------------------------------------------------------------ 3.7.26 */
+/* Fenêtre de taille fixe (1280 × 720) : plus de bouton agrandir (Eddy : « faut pas pouvoir l'agrandir comme on veut car ça fait bug ») */
+.other .frame #maximize { display: none !important; }
+
+/* La vidéo plus haut (Eddy : « mets la vidéo plus au-dessus ») : juste sous le calendrier de l'Avent, au-dessus de « Ce soir sur
+   le serveur ». En 4:3 (320 × 240, comme la vidéo) : plus de bandes noires sur les côtés. Les cartes de gauche passent à 320 de large. */
+body.noel .musique-noel.prete {
+    top: 216px;
+    bottom: auto;
+    width: 320px;
+    height: 240px;
+    border-radius: 14px;
+    overflow: hidden;
+    /* tant que le lecteur n'est pas prêt : l'image de la vidéo, sur le fond des cartes (jamais un bloc noir) */
+    background: var(--miniature, none) center / cover no-repeat, var(--verre-fort);
+    box-shadow: 0 0 0 1px var(--verre-bord), 0 12px 28px rgba(2, 8, 18, .4);
+}
+.musique-noel-lecteur { width: 320px !important; height: 240px !important; background: transparent !important; }
+.home:has(.musique-noel.prete) .hn-avent, .home:has(.musique-noel.prete) .hn-ce-soir { width: 320px; }
+.home:has(.musique-noel.prete) .hn-ce-soir { top: 468px; }
+.home:has(.hn-avent[hidden]) .musique-noel.prete { top: 84px; }
+.home:has(.hn-avent[hidden]):has(.musique-noel.prete) .hn-ce-soir { top: 336px; }
+/* Le bloc noir en arrivant sur Jouer (Eddy) : le lecteur YouTube est une fenêtre à part, que la carte graphique peut afficher
+   par-dessus tout, sans le fondu. Il reste donc CACHÉ (visibility, pas seulement l'opacité) tant qu'il charge et pendant le fondu
+   de la page ; on voit l'image de la vidéo à sa place (utils/musique.js). */
+.musique-noel.chargement .musique-noel-lecteur, .musique-noel.fondu .musique-noel-lecteur { visibility: hidden !important; }
