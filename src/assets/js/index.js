@@ -99,16 +99,16 @@ class Splash {
         })
 
         ipcRenderer.on('maj-bloquee', async (event, version) => {
-            this.etat('telechargement', 'Téléchargement de l\'installeur');
-            this.setStatus("La mise à jour automatique est bloquée sur ce PC.");
+            this.etat('telechargement', 'Téléchargement');
+            this.setStatus("Mise à jour automatique bloquée sur ce PC : on télécharge l'installeur.");
             if (!this.progress.classList.contains('show')) this.toggleProgress();
             this.veille(90000, "Téléchargement de l'installeur trop lent");
             const r = await ipcRenderer.invoke('maj-manuelle', version).catch(e => ({ ok: false, raison: String(e) }));
             if (this.suite) return;
             if (r.ok) {
                 clearTimeout(this.minuteur);
-                this.etat('installation', 'Installeur ouvert : laisse-le faire');
-                this.setStatus('Le launcher se ferme et se rouvrira à jour.');
+                this.etat('installation', 'Installeur ouvert');
+                this.setStatus('Laisse-le faire : le launcher se rouvrira à jour.');
                 return;
             }
             clearTimeout(this.minuteur);
@@ -125,15 +125,15 @@ class Splash {
         ipcRenderer.on('download-progress', (event, progress) => {
             ipcRenderer.send('update-window-progress', { progress: progress.transferred, size: progress.total })
             this.setProgress(progress.transferred, progress.total);
-            this.etat('telechargement', 'Téléchargement de la mise à jour');
-            this.setStatus('Ne ferme pas cette fenêtre.');
+            this.etat('telechargement', 'Téléchargement');
+            this.setStatus('Nouvelle version du launcher : ne ferme pas cette fenêtre.');
             this.infos(progress);
             // Tant que ça avance, on laisse faire (45 s sans progrès = abandon)
             this.veille(45000, 'Téléchargement de la mise à jour bloqué');
         })
 
         ipcRenderer.on('update-downloaded', () => {
-            this.etat('installation', 'Installation de la mise à jour');
+            this.etat('installation', 'Installation');
             this.setStatus('Le launcher va redémarrer tout seul.');
             this.setProgress(1, 1);
             // Si l'installeur ne se lance pas (antivirus), on ne laisse pas le joueur bloqué
@@ -247,7 +247,7 @@ class Splash {
         if (!this.carte) return;
         if (this.carte.dataset.etat !== nom) {
             this.carte.dataset.etat = nom;
-            const objet = { telechargement: 'noel/mc/cadeau-or.png', installation: 'noel/mc/cadeau-vert.png', demarrage: 'noel/mc/sapin.png' }[nom] || 'icon/icon.png';
+            const objet = { telechargement: 'noel/mc/cadeau-blanc.png', installation: 'noel/mc/cadeau-vert.png', demarrage: 'noel/mc/sapin.png' }[nom] || 'icon/icon.png';
             const img = this.carte.querySelector('.pj-objet');
             if (img && !img.src.endsWith(objet)) img.src = `assets/images/${objet}`;
             if (nom !== 'telechargement') this.infos(null);

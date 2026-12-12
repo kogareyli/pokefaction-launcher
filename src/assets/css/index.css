@@ -163,7 +163,7 @@ body.sans-neige .neige-splash { display: none; }
     background: linear-gradient(180deg, #ffd867 0 2px, var(--or) 2px calc(100% - 2px), #c98a00 calc(100% - 2px));
     -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 11px);
 }
-.splash-remplie { display: none; left: 3px; width: var(--p, 0%); max-width: calc(100% - 6px); transition: width .55s var(--doux); }
+.splash-remplie { display: none; left: 3px; width: var(--p, 0%); width: round(down, var(--p, 0%), 11px); max-width: calc(100% - 6px); transition: width .55s var(--doux); }
 .attente { left: 3px; width: 24%; animation: attente 1.5s ease-in-out infinite alternate; }
 .progress.show ~ .attente { display: none; }
 .progress.show ~ .splash-remplie { display: block; }
@@ -191,7 +191,7 @@ body.sans-neige .neige-splash { display: none; }
 .pj-carte[data-etat="erreur"] { border-color: #3d0a10; box-shadow: inset 2px 2px 0 rgba(255, 140, 150, .12), inset -2px -2px 0 rgba(0, 0, 0, .42), 0 12px 28px rgba(2, 8, 18, .5); }
 .pj-carte[data-etat="erreur"] .pj-case { box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .6), inset -2px -2px 0 rgba(201, 48, 62, .55); }
 .pj-carte[data-etat="erreur"] .pj-objet { filter: grayscale(1) brightness(.8); }
-.pj-carte[data-etat="erreur"] .pj-etape { color: #ffb3ba; }
+.pj-carte[data-etat="erreur"] .pj-etape { color: #ffb3ba; white-space: normal; }
 .pj-carte[data-etat="erreur"] .splash-barre, .pj-carte[data-etat="erreur"] .pj-pourcent { display: none; }
 .download-update {
     display: inline-flex;

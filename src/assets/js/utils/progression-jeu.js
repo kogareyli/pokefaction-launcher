@@ -13,7 +13,7 @@ const ETAPES = {
     installation: { num: 3, titre: 'Installation', objet: 'noel/mc/cadeau-vert.png' },
     lancement: { num: 4, titre: 'Lancement de Minecraft', objet: 'icon/icon.png' },
     termine: { num: 4, titre: 'C’est parti !', objet: 'noel/mc/sapin.png' },
-    launcher: { num: 0, titre: 'Mise à jour du launcher', objet: 'noel/mc/cadeau-or.png' },
+    launcher: { num: 0, titre: 'Mise à jour du launcher', objet: 'noel/mc/cadeau-blanc.png' },
     erreur: { num: 0, titre: 'Le lancement a échoué', objet: 'icon/icon.png' },
 };
 
@@ -106,5 +106,4 @@ export function erreurJeu(message, reessayer, titre = '') {
     };
     el('.pj-reessayer').onclick = () => { finir(); reessayer?.(); };
     el('.pj-fermer').onclick = finir;
-    setTimeout(() => el('.pj-reessayer')?.focus({ preventScroll: true }), 50);
 }
