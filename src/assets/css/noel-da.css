@@ -1290,6 +1290,10 @@ body.noel .musique-noel.prete {
 .pp-stat.manque .pp-logo { color: var(--neige-3); opacity: .55; }
 .pp-stat.manque b { color: var(--neige-3); }
 .pp-sous-titre { margin: 12px 0 7px; font: 600 14px/1.2 var(--titre); color: var(--neige); }
+.pp-sous-titre small { margin-left: 8px; font: 400 12px/1.2 'Inter', sans-serif; color: var(--neige-3); } /* 3.7.29 : « depuis le … » */
+/* 3.7.29 : saison en cours avec « Mon équipe » ET un top rempli : cases de 84 px au lieu de 96 (sinon la carte défile de 24 px) */
+.pp-saison.deux-rangees .pp-top:not(.pp-top-vide) .pp-top-case { height: 84px; }
+.pp-saison.deux-rangees .pp-top-case img { width: 64px; height: 64px; margin: -10px 0 -8px; }
 .pp-top { position: relative; }
 .pp-top-cases { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .pp-top-case {
@@ -1346,10 +1350,30 @@ body.noel .musique-noel.prete { top: 326px; }
 /* Barre de jeu (Eddy : « enlève la chaussette et le cadeau ») : plus de tuiles à droite. Il reste le pack à gauche, Jouer et ⟳ au
    milieu ; la barre est moins large pour rester équilibrée, et Jouer reste bien au centre de la fenêtre. */
 .home .hn-barre { width: min(760px, calc(100% - 48px)) !important; }
-.hn-centre:not(:has(.play-instance[style*="none"])) { padding-left: 48px; } /* la place du bouton ⟳ (40 + 8 px) à gauche aussi : Jouer pile au centre (pas pendant le lancement) */
+/* (3.7.29 : le bouton ⟳ part au bout de la barre : plus besoin de décaler Jouer, voir plus bas) */
 /* Le « truc noir » sur l'onglet Jouer de la barre du haut (Eddy) : l'ancienne bulle des boutons de la barre de gauche
    (launcher.css : .rail-btn::after, content: attr(data-bulle), fond presque noir, 6 × 10 px de marge) s'affichait au survol.
    Jouer n'a pas de bulle (son nom est écrit) : elle était vide, donc un petit rectangle noir sur le mot « Jouer », quand on
    n'était pas déjà sur l'accueil. Plus de bulle vide : un bouton sans data-bulle n'a plus que le survol clair des autres
    onglets (et, s'il est la page active, son trait d'or). */
 .topbar .rail-btn:not([data-bulle]):not(.rail-actif)::after { content: none !important; display: none !important; }
+
+/* ------------------------------------------------------------------ 3.7.29 */
+/* La vidéo plus petite (Eddy : « baisse la taille de la vidéo YouTube et la grandeur ») : 267 × 200 en 4:3 au lieu de 320 × 240.
+   C'est le plus petit cadre que YouTube autorise (200 px au moins dans chaque sens) : 240 × 180 serait sous ce minimum. Toujours
+   sous le logo, centrée sur lui, avec le même réglage contre le bloc noir (utils/musique.js). En 1280 × 720 : vidéo 326 → 526.
+   Fenêtre de secours 980 × 552 : la vidéo y faisait déjà 267 × 200 (et reste centrée sous le petit logo). */
+body.noel .musique-noel.prete { left: 51px; width: 267px; height: 200px; }
+.musique-noel-lecteur { width: 267px !important; height: 200px !important; }
+@media (max-height: 640px) {
+    body.noel .musique-noel.prete { left: 24px; }
+}
+
+/* Le bouton ⟳ au bout de la barre (Eddy : « le bouton de vérif mise à jour à droite au fond de la barre ») : dans la 3e colonne,
+   contre le bord droit, avec la même marge (14 px) et la même taille (46 px) que l'icône du pack à gauche. Les deux colonnes des
+   côtés ont la même largeur : Jouer reste pile au centre. Pendant un lancement (ou la mise à jour du launcher), il est caché
+   comme avant, et la progression reste seule au centre. */
+.home .hn-barre { padding: 0 14px !important; }
+.hn-droite { display: flex; justify-content: flex-end; align-items: center; min-width: 0; }
+.home .hn-barre .maj-btn { width: 46px; height: 46px; flex: none; }
+.home .hn-barre:has(.play-instance[style*="none"]) .hn-droite { visibility: hidden; }

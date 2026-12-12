@@ -11,6 +11,9 @@
  * autre processus), que la carte graphique peut afficher en noir, par-dessus tout et sans le fondu. Il reste caché (visibility)
  * tant qu'il charge (jusqu'à ce que la vidéo joue, ou 6 s au plus) et pendant le fondu de l'accueil ; à sa place, l'image de la
  * vidéo sur le fond des cartes. En 4:3 (320 × 240) comme la vidéo : plus de bandes noires sur les côtés.
+ * 3.7.29 (Eddy : « baisse la taille de la vidéo YouTube et la grandeur ») : 267 × 200, le plus petit cadre permis par YouTube
+ * (200 px au moins dans chaque sens). Qualité demandée : « small » (240p), assez pour un si petit cadre et moins de connexion.
+ * YouTube peut ignorer cette demande (il choisit surtout d'après la taille du cadre, qui est maintenant plus petite).
  */
 
 import { estNoel } from './noel.js';
@@ -18,6 +21,7 @@ import { estNoel } from './noel.js';
 const VIDEO = 'N7EVAPELncc'; // 11/12 (Eddy : « change la musique, mets cette musique ») : Pokemon Music for Relaxing/Studying (Winter Edition), Sleepy Snorlax — intégration autorisée (oEmbed 200)
 const CLE = 'pf-musique';
 const VOLUME = 17;
+const QUALITE = 'small'; // 3.7.29 : 240p
 const MINIATURE = `https://i.ytimg.com/vi/${VIDEO}/hqdefault.jpg`; // l'image de la vidéo (4:3), montrée tant que le lecteur n'est pas prêt
 const FONDU_MAX = 1500; // au plus : le lecteur réapparaît à la fin du fondu de la page (transitionend), sinon au bout de 1,5 s
 
@@ -53,16 +57,17 @@ export function initMusique() {
             cadre = document.createElement('iframe');
             cadre.className = 'musique-noel-lecteur';
             cadre.title = 'Musique Pokémon d’hiver';
-            cadre.width = '320';
-            cadre.height = '240';
+            cadre.width = '267';
+            cadre.height = '200';
             cadre.allow = 'autoplay; encrypted-media; picture-in-picture';
             cadre.referrerPolicy = 'strict-origin-when-cross-origin';
-            cadre.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=${auto}&loop=1&playlist=${VIDEO}&rel=0&enablejsapi=1&playsinline=1&hl=fr`;
+            cadre.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=${auto}&loop=1&playlist=${VIDEO}&rel=0&enablejsapi=1&playsinline=1&hl=fr&vq=${QUALITE}`;
             cadre.addEventListener('load', () => {
                 try { cadre.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'pf-musique' }), '*'); } catch (e) { /* rien */ }
                 [600, 1500, 3000].forEach(ms => setTimeout(() => {
                     envoyer('addEventListener', ['onStateChange']);
                     envoyer('setVolume', [VOLUME]);
+                    envoyer('setPlaybackQuality', [QUALITE]);
                 }, ms));
                 setTimeout(montrer, 6000);
             });

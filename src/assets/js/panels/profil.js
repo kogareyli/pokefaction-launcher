@@ -3,12 +3,13 @@
  * envoyés par le serveur (pf_mon_profil) : temps de jeu, badges, argent, Pokédex, captures, shiny, niveau max, missions, équipe.
  * Sans profil (jamais joué sur le serveur) : on le dit simplement, sans chiffres.
  * 3.7.27 : les chiffres sont rangés par saison (onglets Bêta, Saison 1, puis les saisons à venir verrouillées) : voir utils/saisons.js.
+ * 3.7.29 : les vraies saisons du serveur (clé « saisons » de pf_mon_profil) quand elles existent ; sinon, l'affichage de la 3.7.28.
  */
 import { changePanel } from '../utils.js';
 import { profilJoueur, compteActuel, nombre } from '../utils/profil-joueur.js';
 import { textureDuCompte, construirePerso } from '../utils/perso3d.js';
 import { visionneuse3D } from '../utils/skin-3d.js';
-import { SAISONS, saisonDuProfil, ongletsSaisons, carteSaison, rangeePokemon } from '../utils/saisons.js';
+import { SAISONS, saisonDuProfil, ongletsSaisons, carteSaison, rangeePokemon, saisonsDuServeur, topDuServeur, jourMois } from '../utils/saisons.js';
 const echapper = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function ilYA(ms) {
@@ -64,6 +65,18 @@ export default class Profil {
             sous.textContent = '';
             return;
         }
+        // 3.7.29 : les saisons du serveur (absentes tant que la migration n'est pas appliquée : on garde alors l'affichage d'avant)
+        const saisons = Array.isArray(r.saisons) ? r.saisons : null;
+        if ((r.aucun || !r.donnees) && saisons && saisons.some(x => Array.isArray(x?.top) && x.top.length)) {
+            // pas de profil, mais des Pokémon comptés dans une saison : les saisons, sans chiffres de profil
+            sous.textContent = '';
+            const liste = saisonsDuServeur(saisons);
+            const avecTop = liste.filter(x => x.serveur?.top?.length);
+            if (!this.dernier || this.dernier.pour !== compte.name) this.saison = (avecTop.find(x => x.etat === 'en-cours') || avecTop[avecTop.length - 1]).id;
+            this.dernier = { pour: compte.name, d: null, quand: NaN, proprietaire: null, saisons };
+            this.dessinerSaisons();
+            return;
+        }
         if (r.aucun || !r.donnees) {
             zone.innerHTML = vide('mc/cadeau-rouge.png', `Ton aventure commence ici, ${echapper(r.pseudo || compte.name)} !`, 'Joue une première fois sur PokéFaction : tes badges, ton Pokédex et ton équipe apparaissent ici quelques minutes après.', '<button class="bouton-or" data-aller="home">Aller jouer</button>');
             sous.textContent = '';
@@ -74,9 +87,9 @@ export default class Profil {
         sous.innerHTML = `${d.grade ? `<span class="pp-grade" style="${couleur ? `color:${couleur}` : ''}">${echapper(d.grade)}</span>` : ''}${d.faction ? `<span>Faction <b>${echapper(d.faction)}</b></span>` : '<span>Sans faction</span>'}`;
         // la photo du profil appartient à la saison où elle a été prise (avant l'ouverture de la Saison 1 : la bêta)
         const quand = Number(d.vuLe) || Date.parse(r.maj_le || '') || NaN;
-        const proprietaire = saisonDuProfil(quand);
+        const proprietaire = saisons ? saisonDuProfil(quand, saisonsDuServeur(saisons)) : saisonDuProfil(quand);
         if (!this.dernier || this.dernier.pour !== compte.name) this.saison = proprietaire;
-        this.dernier = { pour: compte.name, d, quand, proprietaire };
+        this.dernier = { pour: compte.name, d, quand, proprietaire, saisons };
         this.dessinerSaisons();
     }
 
@@ -84,6 +97,7 @@ export default class Profil {
     dessinerSaisons() {
         const zone = document.querySelector('.pp-contenu');
         if (!zone || !this.dernier) return;
+        if (this.dernier.saisons) return this.dessinerSaisonsServeur();
         const { d, quand, proprietaire } = this.dernier;
         const s = SAISONS.find(x => x.id === this.saison && x.etat !== 'bientot') || SAISONS[1];
         const aMoi = s.id === proprietaire ? d : null;
@@ -102,5 +116,48 @@ export default class Profil {
             ${ongletsSaisons(s.id)}
             ${carteSaison(s, aMoi, extra)}
             <p class="pp-maj">${aMoi && s.etat === 'en-cours' ? `Missions du jour : ${Number(d.missions) || 0} / 3 · ` : ''}Profil mis à jour ${Number.isFinite(quand) ? ilYA(quand) : ''}, toutes les 5 minutes pendant que tu joues.</p>`;
+    }
+
+    /**
+     * 3.7.29 : avec les saisons du serveur. Bêta : l'équipe de fin de bêta ; saison en cours : les plus utilisés en ce moment
+     * (provisoire, « depuis le … » = début réel du comptage) ; saison finie : la photo de fin de saison. Les chiffres du profil
+     * restent dans la saison où la photo du profil a été prise (comme avant) ; d peut manquer (pas de profil).
+     */
+    dessinerSaisonsServeur() {
+        const zone = document.querySelector('.pp-contenu');
+        const { d, quand, proprietaire, saisons } = this.dernier;
+        const liste = saisonsDuServeur(saisons);
+        const s = liste.find(x => x.id === this.saison && x.etat !== 'bientot') || liste.find(x => x.etat === 'en-cours') || liste[0];
+        const aMoi = d && s.id === proprietaire ? d : null;
+        const equipe = (d?.equipe || []).map(p => ({ espece: p.nom, dex: p.dex, chromatique: !!p.shiny, niveau: p.niveau }));
+        const srv = s.serveur;
+        // la Bêta sans ligne du serveur, mais un profil qui date de la bêta : son équipe, comme en 3.7.28
+        const top = srv ? topDuServeur(srv) : (s.id === 'beta' && aMoi ? equipe : []);
+        const message = !d ? 'Pas encore de profil envoyé par le serveur : seulement tes Pokémon de la saison.'
+            : s.id === 'beta' ? 'Ton profil ne date pas de la bêta : pas de chiffres pour cette saison.'
+                : s.etat === 'en-cours' ? `Joue sur PokéFaction : tes chiffres de la ${s.nom} apparaissent ici quelques minutes après.`
+                    : 'Pas de chiffres de profil pour cette saison.';
+        let extra;
+        if (s.id === 'beta') {
+            extra = { top, message, videTop: 'Pas de relevé de la bêta pour ce compte',
+                titreTop: !srv || srv.mesure === 'equipe' ? 'Équipe de fin de bêta' : 'Les plus utilisés de la bêta' };
+        } else if (s.etat === 'en-cours') {
+            const depuis = jourMois(srv?.compteDepuis);
+            extra = { top, message, titreTop: 'Les plus utilisés en ce moment', sousTitreTop: depuis ? `depuis le ${depuis}` : '',
+                videTop: 'Rien de compté pour l’instant : joue avec tes Pokémon',
+                equipe: aMoi ? rangeePokemon(equipe, { vide: 'Aucun Pokémon dans ton équipe pour le moment' }) : null };
+        } else {
+            const photo = jourMois(srv?.photoLe);
+            extra = { top, message, titreTop: 'Les plus utilisés de la saison', sousTitreTop: photo ? `relevés le ${photo}` : '',
+                videTop: 'Pas de relevé pour cette saison' };
+        }
+        // la ligne du bas, comme avant ; sans profil : quand les Pokémon de la saison en cours ont été comptés
+        const maj = Date.parse(srv?.maj || '');
+        const ligne = d ? `${aMoi && s.etat === 'en-cours' ? `Missions du jour : ${Number(d.missions) || 0} / 3 · ` : ''}Profil mis à jour ${Number.isFinite(quand) ? ilYA(quand) : ''}, toutes les 5 minutes pendant que tu joues.`
+            : s.etat === 'en-cours' && Number.isFinite(maj) ? `Pokémon comptés ${ilYA(maj)}, toutes les 5 minutes pendant que tu joues.` : '';
+        zone.innerHTML = `
+            ${ongletsSaisons(s.id, liste)}
+            ${carteSaison(s, aMoi, extra)}
+            ${ligne ? `<p class="pp-maj">${ligne}</p>` : ''}`;
     }
 }

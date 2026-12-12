@@ -9,6 +9,14 @@
  * « Pokémon les plus utilisés » (Eddy : « chaque saison, ça enregistre tes Pokémon de fin de saison les plus utilisés ») : le serveur
  * les relèvera à la fin de chaque saison (format à venir). La rangée est rendue par rangeePokemon(liste), à brancher sur ces données.
  * En attendant : la Bêta montre les Pokémon que le profil a gardés de la bêta (s'il date de la bêta), la Saison 1 des cases vides.
+ *
+ * 3.7.29 : les vraies saisons. Quand la réponse de pf_mon_profil a la clé « saisons » (migration 20261212150000_saisons_pokemon.sql,
+ * comptage du mod : SaisonsPokemon.java), chaque onglet prend sa saison : dates, top 6 (Bêta : équipe de fin de bêta ; saison en
+ * cours : top provisoire ; saison finie : la photo de fin de saison). Sans la clé (migration pas encore appliquée) : l'affichage
+ * de la 3.7.28, sans aucun changement.
+ * Format (agent S) : [{ id: 'beta'|'s1'…, nom, ordre, enCours, debut?, fin, mesure: 'equipe'|'utilisation', source, compteDepuis?,
+ * photoLe?, maj, top: [{ rang, uuid?, espece?, nom, dex, forme?, chromatique, surnom?, niveau, combats?, victoires?,
+ * minutesEquipe?, minutesSorti?, score? }] }].
  */
 
 import { nombre } from './profil-joueur.js';
@@ -24,11 +32,65 @@ export const SAISONS = [
     { id: 's3', nom: 'Saison 3', etat: 'bientot' },
 ];
 
-/** La saison à laquelle appartient une photo du profil prise à « quand » (ms) ; sans date : la saison en cours. */
-export function saisonDuProfil(quand) {
+/**
+ * La saison à laquelle appartient une photo du profil prise à « quand » (ms) ; sans date : la saison en cours.
+ * liste (3.7.29, facultative) : les saisons du serveur (saisonsDuServeur), pour trouver la saison qui contient la date.
+ */
+export function saisonDuProfil(quand, liste = null) {
     const debutS1 = Date.parse(SAISONS[1].debut);
-    return Number.isFinite(quand) && quand > 0 && quand < debutS1 ? 'beta' : 's1';
+    if (Number.isFinite(quand) && quand > 0 && quand < debutS1) return 'beta';
+    if (!liste) return 's1';
+    const dans = Number.isFinite(quand) && liste.find(s => s.id !== 'beta' && s.etat !== 'bientot' && s.debut
+        && Date.parse(s.debut) <= quand && (!s.fin || quand < Date.parse(s.fin)));
+    return dans ? dans.id : (liste.find(s => s.etat === 'en-cours')?.id || 's1');
 }
+
+const ordreDe = id => id === 'beta' ? 0 : Number(String(id).slice(1)) || 0;
+
+/**
+ * 3.7.29 : les onglets d'après les saisons du serveur (r.saisons), mêlées aux saisons connues (SAISONS) : le serveur a le dernier
+ * mot (nom, dates, en cours ou finie) ; une saison qu'il ne connaît pas encore pour ce joueur garde les infos de SAISONS (sans top).
+ * Les deux saisons d'après la dernière connue sont « Bientôt » (verrouillées). Chaque saison garde sa ligne du serveur (serveur).
+ * L'ordre vient de l'id (beta 0, s1 1, s2 2…), comme le champ « ordre » du serveur.
+ */
+export function saisonsDuServeur(serveur) {
+    const parId = new Map();
+    for (const s of SAISONS) if (s.etat !== 'bientot') parId.set(s.id, { ...s, ordre: ordreDe(s.id), serveur: null });
+    for (const x of Array.isArray(serveur) ? serveur : []) {
+        if (!x || typeof x.id !== 'string' || !/^(beta|s\d+)$/.test(x.id)) continue;
+        const base = parId.get(x.id) || { id: x.id, nom: x.id === 'beta' ? 'Bêta' : `Saison ${x.id.slice(1)}`, debut: null, fin: null };
+        parId.set(x.id, {
+            ...base,
+            nom: typeof x.nom === 'string' && x.nom.trim() ? x.nom.trim() : base.nom,
+            ordre: ordreDe(x.id),
+            etat: x.enCours ? 'en-cours' : 'finie',
+            debut: x.debut || base.debut || null,
+            fin: x.fin || base.fin || null,
+            serveur: x,
+        });
+    }
+    // une seule saison en cours : si le serveur en annonce une, une saison connue d'avant (sans ligne du serveur) est finie
+    const enCours = [...parId.values()].find(s => s.serveur?.enCours);
+    if (enCours) for (const s of parId.values()) if (!s.serveur && s.etat === 'en-cours' && s.ordre < enCours.ordre) { s.etat = 'finie'; s.fin = s.fin || enCours.debut || null; }
+    const liste = [...parId.values()].sort((a, b) => a.ordre - b.ordre);
+    const n = Math.max(...liste.map(s => s.ordre));
+    for (let i = 1; i <= 2; i++) liste.push({ id: `s${n + i}`, nom: `Saison ${n + i}`, etat: 'bientot', ordre: n + i });
+    return liste;
+}
+
+/** 3.7.29 : le top d'une saison du serveur, au format de rangeePokemon (nom = le nom français). */
+export function topDuServeur(saison) {
+    return (Array.isArray(saison?.top) ? saison.top : []).filter(Boolean)
+        .sort((a, b) => (Number(a.rang) || 99) - (Number(b.rang) || 99))
+        .map(p => ({ espece: p.nom || p.espece, dex: p.dex, chromatique: !!p.chromatique, surnom: p.surnom, forme: p.forme,
+            niveau: p.niveau, combats: p.combats, victoires: p.victoires }));
+}
+
+/** « 13 décembre » (heure de Paris). */
+export const jourMois = iso => {
+    const t = Date.parse(iso);
+    return Number.isFinite(t) ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }) : '';
+};
 
 // petits logos (traits simples, 24 × 24)
 const TRAITS = {
@@ -83,7 +145,8 @@ export function rangeePokemon(liste, { vide = 'Enregistrés à la fin de la sais
         const espece = nomEspece(p.espece);
         const nom = p.surnom || espece || (dex > 0 ? `n° ${dex}` : '—');
         const niveau = Number(p.niveau) > 0 ? `niv. ${Number(p.niveau)}` : '';
-        const bulle = [nom, p.surnom && espece && p.surnom !== espece ? espece : '', p.forme ? `forme ${p.forme}` : '', p.chromatique ? 'chromatique' : '', niveau]
+        const combats = Number(p.combats) > 0 ? `${Number(p.combats)} combat${Number(p.combats) > 1 ? 's' : ''}${Number(p.victoires) > 0 ? `, ${Number(p.victoires)} victoire${Number(p.victoires) > 1 ? 's' : ''}` : ''}` : '';
+        const bulle = [nom, p.surnom && espece && p.surnom !== espece ? espece : '', p.forme ? `forme ${p.forme}` : '', p.chromatique ? 'chromatique' : '', niveau, combats]
             .filter(Boolean).join(' · ');
         const image = dex > 0 ? `<img src="${SPRITES}/${p.chromatique ? 'shiny/' : ''}${dex}.png" alt="" loading="lazy">` : logo('captures', 'pp-top-inconnu');
         cases.push(`<div class="pp-top-case${p.chromatique ? ' shiny' : ''}" title="${echapper(bulle)}">${image}<b>${echapper(nom)}</b><span>${echapper(niveau || '—')}</span></div>`);
@@ -91,9 +154,9 @@ export function rangeePokemon(liste, { vide = 'Enregistrés à la fin de la sais
     return `<div class="pp-top${six.length ? '' : ' pp-top-vide'}"><div class="pp-top-cases">${cases.join('')}</div>${six.length ? '' : `<p class="pp-top-texte">${echapper(vide)}</p>`}</div>`;
 }
 
-/** Les onglets des saisons (les saisons à venir : verrouillées, « Bientôt »). */
-export function ongletsSaisons(choisie) {
-    return `<div class="pp-onglets" role="tablist" aria-label="Saisons">${SAISONS.map(s => s.etat === 'bientot'
+/** Les onglets des saisons (les saisons à venir : verrouillées, « Bientôt »). liste : SAISONS, ou saisonsDuServeur(…) (3.7.29). */
+export function ongletsSaisons(choisie, liste = SAISONS) {
+    return `<div class="pp-onglets" role="tablist" aria-label="Saisons">${liste.map(s => s.etat === 'bientot'
         ? `<button class="pp-onglet verrouille" role="tab" aria-selected="false" aria-disabled="true" disabled title="${echapper(s.nom)} : bientôt">${logo('verrou')}<span>${echapper(s.nom)}</span><small>Bientôt</small></button>`
         : `<button class="pp-onglet${s.id === choisie ? ' actif' : ''}" role="tab" data-saison="${s.id}" aria-selected="${s.id === choisie}">${s.etat === 'en-cours' ? '<i class="pp-en-cours" title="En cours"></i>' : ''}<span>${echapper(s.nom)}</span></button>`).join('')}</div>`;
 }
@@ -101,7 +164,7 @@ export function ongletsSaisons(choisie) {
 /**
  * La carte d'une saison. d : les données du profil si la photo appartient à cette saison, sinon null (tout s'affiche « — »).
  * extra : { equipe (rangée « Mon équipe », saison en cours seulement), top (liste pour rangeePokemon), videTop (texte des cases vides),
- *           message (phrase quand la saison n'a pas de chiffres) }.
+ *           message (phrase quand la saison n'a pas de chiffres), titreTop et sousTitreTop (3.7.29 : titre de la rangée du top) }.
  */
 export function carteSaison(s, d, extra = {}) {
     const total = Math.max(1, Number(d?.arenesTotal) || 8);
@@ -117,19 +180,21 @@ export function carteSaison(s, d, extra = {}) {
         ['shiny', 'Shiny', 'Pokémon chromatiques trouvés', d ? nombre(d.shiny) : '—'],
     ];
     const etat = s.etat === 'en-cours' ? '<span class="pp-etat en-cours">En cours</span>' : '<span class="pp-etat finie">Terminée</span>';
+    // 3.7.29 : « Mon équipe » et un top rempli ensemble : des cases un peu moins hautes, pour que tout tienne sans défiler
+    const deuxRangees = extra.equipe != null && Array.isArray(extra.top) && extra.top.some(Boolean);
     const barre = d ? `
         <div class="pp-badges">
             <div class="pp-badges-haut"><b>${Number(d.arenes) || 0} badge${(d.arenes || 0) > 1 ? 's' : ''} sur ${total}</b>${s.etat === 'en-cours' ? (d.prochaineArene ? `<span>Prochaine arène : ${echapper(d.prochaineArene)}</span>` : '<span>Toutes les arènes sont battues : en route pour la Ligue !</span>') : ''}</div>
             <div class="pp-barre"><i style="width:${Math.min(100, Math.round(100 * (d.arenes || 0) / total))}%"></i></div>
         </div>` : '';
     return `
-        <section class="pp-saison" role="tabpanel" aria-label="${echapper(s.nom)}">
+        <section class="pp-saison${deuxRangees ? ' deux-rangees' : ''}" role="tabpanel" aria-label="${echapper(s.nom)}">
             <header class="pp-saison-tete"><h3>${echapper(s.nom)}</h3>${etat}<div class="pp-dates">${lignesDates(s)}</div></header>
             ${d ? '' : `<p class="pp-saison-message">${echapper(extra.message || 'Pas de chiffres pour cette saison.')}</p>`}
             ${barre}
             <div class="pp-stats">${chiffres.map(([l, court, long, v, c]) => `<div class="pp-stat${v === '—' ? ' manque' : ''}" title="${echapper(long)}">${logo(l)}<b${c ? ` style="color:${c}"` : ''}>${echapper(v)}</b><small>${court}</small></div>`).join('')}</div>
             ${extra.equipe != null ? `<h4 class="pp-sous-titre">Mon équipe</h4>${extra.equipe}` : ''}
-            <h4 class="pp-sous-titre">Pokémon les plus utilisés</h4>
+            <h4 class="pp-sous-titre">${echapper(extra.titreTop || 'Pokémon les plus utilisés')}${extra.sousTitreTop ? `<small>${echapper(extra.sousTitreTop)}</small>` : ''}</h4>
             ${rangeePokemon(extra.top, { vide: extra.videTop })}
         </section>`;
 }
