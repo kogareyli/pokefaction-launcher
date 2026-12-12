@@ -2,13 +2,13 @@
  * Noël 2026 : page « Mon profil » (barre du haut). Le skin du joueur en volume, son grade et sa faction, et ses vrais chiffres
  * envoyés par le serveur (pf_mon_profil) : temps de jeu, badges, argent, Pokédex, captures, shiny, niveau max, missions, équipe.
  * Sans profil (jamais joué sur le serveur) : on le dit simplement, sans chiffres.
+ * 3.7.27 : les chiffres sont rangés par saison (onglets Bêta, Saison 1, puis les saisons à venir verrouillées) : voir utils/saisons.js.
  */
 import { changePanel } from '../utils.js';
 import { profilJoueur, compteActuel, nombre } from '../utils/profil-joueur.js';
 import { textureDuCompte, construirePerso } from '../utils/perso3d.js';
 import { visionneuse3D } from '../utils/skin-3d.js';
-
-const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+import { SAISONS, saisonDuProfil, ongletsSaisons, carteSaison, rangeePokemon } from '../utils/saisons.js';
 const echapper = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function ilYA(ms) {
@@ -36,6 +36,8 @@ export default class Profil {
         document.querySelector('.pp-contenu')?.addEventListener('click', e => {
             if (e.target.closest('.pp-reessayer')) this.charger(true);
             if (e.target.closest('.pp-ajouter-compte')) { changePanel('settings'); document.querySelector('.nav-settings-btn#account')?.click(); }
+            const onglet = e.target.closest('.pp-onglet[data-saison]');
+            if (onglet && this.dernier) { this.saison = onglet.dataset.saison; this.dessinerSaisons(); }
         });
         document.querySelector('.pp-skin-btn')?.addEventListener('click', () => {
             changePanel('settings');
@@ -54,7 +56,7 @@ export default class Profil {
             textureDuCompte(compte, configClient).then(async t => { if (t && !(await visionneuse3D(skin, t))) await construirePerso(skin, t, 9); }).catch(() => { });
         }
         if (!compte) { zone.innerHTML = vide('snowman-hat.webp', 'Aucun compte connecté', 'Connecte-toi pour voir tes badges, ton Pokédex et ton équipe.', '<button class="bouton-or pp-ajouter-compte">Ajouter un compte</button>'); return; }
-        if (!zone.querySelector('.pp-grille')) zone.innerHTML = '<div class="pp-vide pp-chargement"><p>Chargement de ton profil…</p></div>';
+        if (!zone.querySelector('.pp-saison')) zone.innerHTML = '<div class="pp-vide pp-chargement"><p>Chargement de ton profil…</p></div>';
         const r = await profilJoueur(this.config, forcer);
         const sous = document.querySelector('.pp-sous');
         if (!r) {
@@ -70,29 +72,35 @@ export default class Profil {
         const d = r.donnees;
         const couleur = /^#[0-9A-F]{6}$/i.test(d.gradeCouleur || '') ? d.gradeCouleur : '';
         sous.innerHTML = `${d.grade ? `<span class="pp-grade" style="${couleur ? `color:${couleur}` : ''}">${echapper(d.grade)}</span>` : ''}${d.faction ? `<span>Faction <b>${echapper(d.faction)}</b></span>` : '<span>Sans faction</span>'}`;
-        const total = Math.max(1, d.arenesTotal || 8);
-        const cases = [
-            ['Niveau max', d.limite > 0 ? `${d.limite}` : '–', 'de tes Pokémon'],
-            ['Argent', `${nombre(d.argent)} $`, 'en jeu'],
-            ['Temps de jeu', `${String(d.heures ?? 0).replace('.', ',')} h`, 'sur le serveur'],
-            ['Pokédex', nombre(d.especes), 'espèces'],
-            ['Captures', nombre(d.captures), 'Pokémon'],
-            ['Shiny', nombre(d.shiny), 'trouvés'],
-            ['Missions du jour', `${d.missions ?? 0} / 3`, 'aujourd’hui'],
-        ];
-        const equipe = (d.equipe || []).map(p => `
-            <div class="pp-pokemon${p.shiny ? ' shiny' : ''}" title="${echapper(p.nom)}${p.shiny ? ' (shiny)' : ''}">
-                <img src="${SPRITES}/${p.shiny ? 'shiny/' : ''}${Number(p.dex) || 0}.png" alt="" loading="lazy">
-                <b>${echapper(p.nom)}</b><span>niv. ${Number(p.niveau) || 0}</span>
-            </div>`).join('');
+        // la photo du profil appartient à la saison où elle a été prise (avant l'ouverture de la Saison 1 : la bêta)
+        const quand = Number(d.vuLe) || Date.parse(r.maj_le || '') || NaN;
+        const proprietaire = saisonDuProfil(quand);
+        if (!this.dernier || this.dernier.pour !== compte.name) this.saison = proprietaire;
+        this.dernier = { pour: compte.name, d, quand, proprietaire };
+        this.dessinerSaisons();
+    }
+
+    /** Les onglets des saisons et la carte de la saison choisie. */
+    dessinerSaisons() {
+        const zone = document.querySelector('.pp-contenu');
+        if (!zone || !this.dernier) return;
+        const { d, quand, proprietaire } = this.dernier;
+        const s = SAISONS.find(x => x.id === this.saison && x.etat !== 'bientot') || SAISONS[1];
+        const aMoi = s.id === proprietaire ? d : null;
+        // l'équipe telle que le serveur l'envoie ({ nom, dex, niveau, shiny }) → le format de rangeePokemon
+        const equipe = (d.equipe || []).map(p => ({ espece: p.nom, dex: p.dex, chromatique: !!p.shiny, niveau: p.niveau }));
+        let extra;
+        if (s.id === 'beta') {
+            extra = { top: aMoi ? equipe : [], videTop: 'Pas de relevé de la bêta pour ce compte',
+                message: 'Ton profil ne date pas de la bêta : pas de chiffres pour cette saison.' };
+        } else {
+            extra = { top: [], videTop: 'Enregistrés à la fin de la saison',
+                equipe: aMoi ? rangeePokemon(equipe, { vide: 'Aucun Pokémon dans ton équipe pour le moment' }) : null,
+                message: 'Joue sur PokéFaction : tes chiffres de la Saison 1 apparaissent ici quelques minutes après.' };
+        }
         zone.innerHTML = `
-            <div class="pp-badges">
-                <div class="pp-badges-haut"><b>${d.arenes ?? 0} badge${(d.arenes || 0) > 1 ? 's' : ''} sur ${total}</b>${d.prochaineArene ? `<span>Prochaine arène : ${echapper(d.prochaineArene)}</span>` : '<span>Toutes les arènes sont battues : en route pour la Ligue !</span>'}</div>
-                <div class="pp-barre"><i style="width:${Math.min(100, Math.round(100 * (d.arenes || 0) / total))}%"></i></div>
-            </div>
-            <div class="pp-grille">${cases.map(([t, v, s]) => `<div class="pp-case"><span>${t}</span><b>${echapper(v)}</b><small>${s}</small></div>`).join('')}</div>
-            <h3 class="pp-titre-equipe">Mon équipe</h3>
-            <div class="pp-equipe">${equipe || '<p class="pp-maj">Aucun Pokémon dans ton équipe pour le moment.</p>'}</div>
-            <p class="pp-maj">Mis à jour ${d.vuLe ? ilYA(d.vuLe) : ''}, toutes les 5 minutes pendant que tu joues.</p>`;
+            ${ongletsSaisons(s.id)}
+            ${carteSaison(s, aMoi, extra)}
+            <p class="pp-maj">${aMoi && s.etat === 'en-cours' ? `Missions du jour : ${Number(d.missions) || 0} / 3 · ` : ''}Profil mis à jour ${Number.isFinite(quand) ? ilYA(quand) : ''}, toutes les 5 minutes pendant que tu joues.</p>`;
     }
 }

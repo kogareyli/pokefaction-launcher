@@ -1215,3 +1215,118 @@ body.noel .musique-noel.prete {
    par-dessus tout, sans le fondu. Il reste donc CACHÉ (visibility, pas seulement l'opacité) tant qu'il charge et pendant le fondu
    de la page ; on voit l'image de la vidéo à sa place (utils/musique.js). */
 .musique-noel.chargement .musique-noel-lecteur, .musique-noel.fondu .musique-noel-lecteur { visibility: hidden !important; }
+
+/* ------------------------------------------------------------------ 3.7.27 */
+/* Que les logos (Eddy : « que les logos dans le launcher et pas les noms Boutique, tout ça, sauf Jouer, car ça fait trop »).
+   Le nom reste au survol (bulle de la barre du haut, title ailleurs) et dans aria-label. */
+/* barre du haut : des boutons carrés ; la page active garde son fond, son trait d'or et un logo doré */
+.tb-pages .tb-ico { width: 42px !important; padding: 0 !important; justify-content: center; }
+.tb-pages button.tb-ico[data-bulle]:hover::after { display: block; }
+.tb-pages button.tb-ico svg { width: 19px; height: 19px; }
+.tb-pages button.tb-ico.rail-actif { background: rgba(255, 255, 255, .13); }
+.tb-pages button.tb-ico.rail-actif svg { fill: var(--or); }
+.tb-pages .tb-ico .tb-pastille { left: 25px; }
+.tb-pages .tb-ico .boutique-pastille { left: 50%; transform: translateX(-50%); }
+.tb-support { display: grid; place-items: center; width: 38px; padding: 0; }
+.tb-support svg { width: 19px; height: 19px; }
+/* barre du bas : Boutique et Calendrier en tuiles carrées, le logo un peu plus grand */
+.hn-action { width: 58px; gap: 0; }
+.hn-action img { width: 38px; height: 38px; }
+.hn-action .tb-pastille { top: 3px; right: 3px; }
+/* « Rejoins-nous » : les quatre logos sur une ligne */
+.hn-reseaux { display: flex; gap: 6px; }
+.hn-reseau { width: 54px; height: 48px; padding: 0; justify-content: center; }
+.hn-reseau-logo, .hn-reseau-logo img { width: 30px; height: 30px; }
+.hn-reseau-logo svg { width: 28px; height: 28px; }
+
+/* Profil : les saisons (Eddy : « dans le Profil, mets les saisons, bêta, etc. ») — onglets Bêta, Saison 1, puis les saisons
+   à venir verrouillées ; une carte par saison : dates, chiffres (logos), « Mon équipe » (saison en cours) et la rangée de 6
+   « Pokémon les plus utilisés » (relevés à la fin de chaque saison). Une info absente : « — ». */
+.pp-infos .page-titre { margin-bottom: 10px; }
+.pp-onglets { display: flex; gap: 6px; margin-bottom: 10px; }
+.pp-onglet {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .05);
+    color: var(--neige-2);
+    font: 600 13px/1 var(--titre);
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+.pp-onglet:hover { background: rgba(255, 255, 255, .09); color: var(--neige); }
+.pp-onglet:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.pp-onglet.actif { background: rgba(255, 255, 255, .13); color: var(--neige); box-shadow: inset 0 -2px 0 var(--or); }
+.pp-onglet.verrouille { cursor: default; background: rgba(255, 255, 255, .025); color: var(--neige-3); }
+.pp-onglet.verrouille small { font: 500 11px/1 'Inter', sans-serif; color: var(--neige-3); opacity: .8; }
+.pp-onglet .pp-logo { width: 14px; height: 14px; }
+.pp-en-cours { width: 7px; height: 7px; border-radius: 50%; background: var(--sapin-clair); flex: none; }
+.pp-saison-tete { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.pp-saison-tete h3 { margin: 0; font: 700 18px/1.2 var(--titre); color: var(--neige); }
+.pp-etat { padding: 3px 8px; border-radius: 7px; font: 600 11px/1.3 'Inter', sans-serif; }
+.pp-etat.en-cours { background: rgba(73, 177, 131, .16); color: #8fe0b8; }
+.pp-etat.finie { background: rgba(255, 255, 255, .08); color: var(--neige-2); }
+.pp-dates { margin-left: auto; display: flex; gap: 16px; font: 500 12.5px/1.2 'Inter', sans-serif; color: var(--neige-2); }
+.pp-date { display: inline-flex; align-items: center; gap: 6px; }
+.pp-date .pp-logo { width: 15px; height: 15px; color: var(--neige-3); }
+.pp-saison-message { margin: 0 0 10px; font: 400 13px/1.5 'Inter', sans-serif; color: var(--neige-2); }
+.pp-saison .pp-badges { padding: 10px 14px; margin-bottom: 10px; }
+.pp-saison .pp-badges-haut { margin-bottom: 8px; }
+.pp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pp-stat {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .045);
+}
+.pp-stat .pp-logo { grid-row: 1 / 3; width: 22px; height: 22px; color: var(--or); justify-self: center; }
+.pp-stat b { font: 700 17px/1.2 var(--titre); color: var(--neige); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.pp-stat small { font: 400 11.5px/1.2 'Inter', sans-serif; color: var(--neige-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-stat.manque .pp-logo { color: var(--neige-3); opacity: .55; }
+.pp-stat.manque b { color: var(--neige-3); }
+.pp-sous-titre { margin: 12px 0 7px; font: 600 14px/1.2 var(--titre); color: var(--neige); }
+.pp-top { position: relative; }
+.pp-top-cases { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.pp-top-case {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 96px;
+    padding: 4px 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .045);
+    text-align: center;
+}
+.pp-top-case img { width: 72px; height: 72px; margin: -10px 0 -6px; image-rendering: pixelated; }
+.pp-top-case b { max-width: 100%; font: 600 12px/1.25 var(--titre); color: var(--neige); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-top-case span { font: 400 11px/1.3 'Inter', sans-serif; color: var(--neige-3); }
+.pp-top-case.shiny { box-shadow: inset 0 0 0 1px rgba(245, 181, 12, .5); }
+.pp-top-case.vide { background: rgba(255, 255, 255, .025); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.pp-top-vide .pp-top-case { height: 64px; }
+.pp-top-case.vide .pp-logo { width: 24px; height: 24px; color: rgba(255, 255, 255, .13); }
+.pp-top-inconnu { width: 40px; height: 40px; color: var(--neige-3); }
+.pp-top-texte {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: var(--verre-fort);
+    border: 1px solid var(--verre-bord);
+    font: 500 12.5px/1.3 'Inter', sans-serif;
+    color: var(--neige-2);
+    white-space: nowrap;
+}
+.pp-saison + .pp-maj { margin-top: 12px; }

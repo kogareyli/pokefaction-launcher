@@ -23,7 +23,9 @@
             </div>
         </div>
 
-        <!-- Barre du haut : la marque, Jouer, les pages, puis le serveur, Support et le joueur -->
+        <!-- Barre du haut : la marque, Jouer, les pages, puis le serveur, Support et le joueur.
+             3.7.27 (Eddy : « que les logos dans le launcher et pas les noms, sauf Jouer, car ça fait trop ») : les pages et Support
+             n'ont plus que leur logo ; le nom reste dans la bulle au survol (data-bulle) et dans aria-label. -->
         <header class="topbar">
             <div class="tb-marque">
                 <span class="tb-logo neige-sur"><img src="assets/images/logo/icone-96.png" alt="" /></span>
@@ -36,20 +38,16 @@
                 </button>
                 <button class="rail-btn tb-ico" data-panel="boutique" data-bulle="Boutique : grades, Passe, Écailles" aria-label="Boutique">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-5-2a1 1 0 0 1 0 2h-2V6a1 1 0 0 1 1-1zM9 5a1 1 0 0 1 1 1v1H8a1 1 0 0 1 0-2zM5 9h6v2H5zm1 4h5v6H6zm7 6v-6h5v6zm6-8h-6V9h6z"/></svg>
-                    <span class="tb-nom">Boutique</span>
                 </button>
                 <button class="rail-btn tb-ico" data-panel="avent" data-bulle="Calendrier de l’Avent : ta case du jour" aria-label="Calendrier de l’Avent">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zm0-12H5V6h14zM7 12h4v4H7z"/></svg>
-                    <span class="tb-nom">Calendrier</span>
                     <i class="tb-pastille avent-pastille" hidden>1</i>
                 </button>
-                <button class="rail-btn tb-ico" data-panel="profil" data-bulle="Ton profil : skin, badges, équipe" aria-label="Mon profil">
+                <button class="rail-btn tb-ico" data-panel="profil" data-bulle="Ton profil : skin, saisons, équipe" aria-label="Mon profil">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5z"/></svg>
-                    <span class="tb-nom">Profil</span>
                 </button>
                 <button class="rail-btn tb-ico rail-reglages" data-panel="settings" data-bulle="Paramètres : comptes, mémoire, sons, notifications" aria-label="Paramètres">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>
-                    <span class="tb-nom">Paramètres</span>
                 </button>
                 <button class="rail-test tb-ico" hidden data-bulle="PokéFaction Test" aria-label="PokéFaction Test"><img src="assets/images/logo/pf-test.png" alt=""></button>
             </nav>
@@ -64,7 +62,9 @@
                 <b class="player-count">–</b>
                 <span class="statut-texte">Connexion au serveur…</span>
             </div>
-            <button class="tb-support social-block" data-url="https://discord.gg/EdkN4kS6AG" data-bulle="Aide sur le Discord">Support</button>
+            <button class="tb-support social-block" data-url="https://discord.gg/EdkN4kS6AG" data-bulle="Support : aide sur le Discord" aria-label="Support">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+            </button>
             <button class="rail-joueur tb-joueur" data-bulle="Changer ou ajouter un compte">
                 <span class="player-head"></span>
                 <span class="tb-pseudo">Mon compte</span>

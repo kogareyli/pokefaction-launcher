@@ -1,4 +1,4 @@
-// 3.7.25 : icône Mac (.icns) refaite depuis l'icône pixel art (icon.png 256, calculée par tools/icone-pixel.py),
+// 3.7.25, refaite en 3.7.27 : icône Mac (.icns) depuis l'icône pixel art (icon.png 256, calculée par tools/icone-pixel.py),
 // au plus proche voisin pour garder les pixels nets.   Usage : node tools/icone-pixel-icns.js
 const fs = require('fs');
 const path = require('path');
