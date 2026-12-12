@@ -4,6 +4,8 @@
  * une case par jour à ouvrir le jour même (/avent ou /menu > Calendrier de l'Avent) ; les cases 1 à 4 se rattrapent tout le mois
  * (config aventRattrapage = 4). Le launcher ne connaît pas les récompenses ni les cases déjà prises : il montre le jour et y mène.
  * La pastille « 1 » s'efface quand le joueur a vu la page du calendrier ou lancé le jeu aujourd'hui.
+ * 3.7.28 (Eddy : « enlève Calendrier de l'Avent ») : plus de carte du calendrier sur l'accueil ; il reste les pastilles « 1 »
+ * (barre du haut et tuile du bas), et le calendrier s'ouvre par la tuile, la carte « Nouveau » et la barre du haut.
  */
 const CLE_VU = 'pf-avent-vu';
 export const RATTRAPAGE = 4;
@@ -38,30 +40,14 @@ function vuAujourdhui() {
     try { return localStorage.getItem(CLE_VU) === aujourdhuiParis().cle; } catch (e) { return false; }
 }
 
-/** Les pastilles « 1 » (barre du haut et barre de jeu) et la carte de l'accueil. */
+/** Les pastilles « 1 » (barre du haut et tuile de la barre de jeu). */
 export function majPastilles() {
     const e = etatAvent();
     const montrer = e.etat === 'case' && !vuAujourdhui();
     document.querySelectorAll('.avent-pastille').forEach(p => { p.hidden = !montrer; });
-
-    const carte = document.querySelector('.hn-avent');
-    if (!carte) return;
-    carte.hidden = e.etat === 'hors';
-    const phrase = carte.querySelector('.hn-avent-phrase');
-    const bouton = carte.querySelector('.hn-avent-ouvrir');
-    if (e.etat === 'case') {
-        phrase.textContent = `La case du ${dateLisible(e.jour)} t’attend`;
-        bouton.textContent = 'Ouvrir';
-    } else if (e.etat === 'fini') {
-        phrase.textContent = 'Joyeux Noël ! Le calendrier est fini, à l’année prochaine.';
-        bouton.textContent = 'Voir';
-    } else if (e.etat === 'avant') {
-        phrase.textContent = 'La première case s’ouvre le 1er décembre.';
-        bouton.textContent = 'Voir';
-    }
 }
 
-/** Accueil : la carte et les boutons qui mènent au calendrier. */
+/** Les pastilles du calendrier, remises à jour chaque minute. */
 export function initAvent() {
     majPastilles();
     setInterval(majPastilles, 60000); // minuit passe tout seul si le launcher reste ouvert

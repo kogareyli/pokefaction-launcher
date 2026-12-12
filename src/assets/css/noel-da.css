@@ -1207,10 +1207,7 @@ body.noel .musique-noel.prete {
     box-shadow: 0 0 0 1px var(--verre-bord), 0 12px 28px rgba(2, 8, 18, .4);
 }
 .musique-noel-lecteur { width: 320px !important; height: 240px !important; background: transparent !important; }
-.home:has(.musique-noel.prete) .hn-avent, .home:has(.musique-noel.prete) .hn-ce-soir { width: 320px; }
-.home:has(.musique-noel.prete) .hn-ce-soir { top: 468px; }
-.home:has(.hn-avent[hidden]) .musique-noel.prete { top: 84px; }
-.home:has(.hn-avent[hidden]):has(.musique-noel.prete) .hn-ce-soir { top: 336px; }
+/* (3.7.28 : la carte de l'Avent et « Ce soir » sont retirées ; la vidéo passe sous le logo, voir plus bas) */
 /* Le bloc noir en arrivant sur Jouer (Eddy) : le lecteur YouTube est une fenêtre à part, que la carte graphique peut afficher
    par-dessus tout, sans le fondu. Il reste donc CACHÉ (visibility, pas seulement l'opacité) tant qu'il charge et pendant le fondu
    de la page ; on voit l'image de la vidéo à sa place (utils/musique.js). */
@@ -1330,3 +1327,29 @@ body.noel .musique-noel.prete {
     white-space: nowrap;
 }
 .pp-saison + .pp-maj { margin-top: 12px; }
+
+/* ------------------------------------------------------------------ 3.7.28 */
+/* Accueil (Eddy : « enlève Calendrier de l'Avent et le logo, mets-le à la place ; et pareil, enlève Ce soir sur le serveur ») :
+   en haut à gauche, le logo enneigé (avant au centre, au-dessus du sapin) ; la vidéo juste dessous, dans la même colonne de
+   320 px, avec son réglage contre le bloc noir (utils/musique.js) inchangé. En 1280 × 720 : logo 76 → 314, vidéo 326 → 566,
+   barre de jeu à partir de 614. */
+.hn-logo-gauche { position: absolute; left: 24px; top: 76px; width: 320px; z-index: 3; pointer-events: none; }
+.hn-logo-gauche .hn-logo-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .45)); }
+body.noel .musique-noel.prete { top: 326px; }
+/* fenêtre de secours 980 × 552 (écran trop petit) : logo plus petit, vidéo au minimum YouTube (200 de haut, en 4:3) */
+@media (max-height: 640px) {
+    .hn-logo-gauche { top: 72px; width: 200px; left: 57px; } /* centré au-dessus de la vidéo */
+    body.noel .musique-noel.prete { top: 228px; width: 267px; height: 200px; }
+    .musique-noel-lecteur { width: 267px !important; height: 200px !important; }
+}
+
+/* Barre de jeu (Eddy : « enlève la chaussette et le cadeau ») : plus de tuiles à droite. Il reste le pack à gauche, Jouer et ⟳ au
+   milieu ; la barre est moins large pour rester équilibrée, et Jouer reste bien au centre de la fenêtre. */
+.home .hn-barre { width: min(760px, calc(100% - 48px)) !important; }
+.hn-centre:not(:has(.play-instance[style*="none"])) { padding-left: 48px; } /* la place du bouton ⟳ (40 + 8 px) à gauche aussi : Jouer pile au centre (pas pendant le lancement) */
+/* Le « truc noir » sur l'onglet Jouer de la barre du haut (Eddy) : l'ancienne bulle des boutons de la barre de gauche
+   (launcher.css : .rail-btn::after, content: attr(data-bulle), fond presque noir, 6 × 10 px de marge) s'affichait au survol.
+   Jouer n'a pas de bulle (son nom est écrit) : elle était vide, donc un petit rectangle noir sur le mot « Jouer », quand on
+   n'était pas déjà sur l'accueil. Plus de bulle vide : un bouton sans data-bulle n'a plus que le survol clair des autres
+   onglets (et, s'il est la page active, son trait d'or). */
+.topbar .rail-btn:not([data-bulle]):not(.rail-actif)::after { content: none !important; display: none !important; }

@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
 """
+NE SERT PLUS depuis la 3.7.28 (Eddy : « le fav est toujours dégueu, prends le même que mon panel ») : l'icône de l'application
+est celle du PokéFaction Panel (PokeFaction-Panel-v29/icone.ico, le P en métal lisse, 9 tailles), copiée telle quelle dans
+src/assets/images/icon/icon.ico ; icon.png est sa taille 256. NE PAS relancer ce script : il écraserait l'icône du panel.
+Gardé seulement pour l'historique (versions 3.7.25 à 3.7.27) :
+
 Icône de l'application (barre des tâches, fenêtres, raccourci, installeur, notifications) en pixel art PROPRE, CALCULÉE à partir
 du logo (rien n'est dessiné à la main).
 3.7.25 : première version pixel (réduction du logo + palette de 16 couleurs) : trop bruitée (« défoncée », dit Eddy).

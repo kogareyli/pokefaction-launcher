@@ -1,28 +1,17 @@
 <div class="container accueil-noel">
-    <!-- En haut à gauche : le calendrier de l'Avent (remplie par utils/avent.js selon la date de Paris) -->
-    <section class="hn-avent" hidden>
-        <img class="hn-avent-cadeau" src="assets/images/noel/mc/cadeau-rouge.png" alt="" />
-        <div class="hn-avent-texte">
-            <h2>Calendrier de l’Avent</h2>
-            <p class="hn-avent-phrase">La case du jour t’attend</p>
-        </div>
-        <button class="hn-avent-ouvrir" data-aller="avent">Ouvrir</button>
-    </section>
+    <!-- En haut à gauche : le logo sous la neige, et la vidéo dessous (utils/musique.js).
+         3.7.28 (Eddy : « enlève Calendrier de l'Avent et le logo, mets-le à la place ; et pareil, enlève Ce soir sur le serveur ») :
+         la carte du calendrier et « Ce soir sur le serveur » sont retirées ; le calendrier reste ouvert par sa tuile du bas,
+         la carte « Nouveau » de droite et la barre du haut. Le logo, qui était au centre au-dessus du sapin, prend leur place. -->
+    <div class="hn-logo-gauche neige-sur">
+        <img class="hn-logo-img" src="assets/images/logo/logo-400.png" srcset="assets/images/logo/logo-200.png 200w, assets/images/logo/logo-400.png 400w, assets/images/logo/logo.png 800w" sizes="320px" alt="PokéFaction" />
+    </div>
 
-    <!-- Sous le calendrier : les événements de ce soir (vrai planning du serveur, web/evenements.json) -->
-    <section class="hn-ce-soir" hidden>
-        <h3>Ce soir sur le serveur</h3>
-        <ul></ul>
-    </section>
-
-    <!-- Au centre : le logo sous la neige et ton personnage -->
+    <!-- Au centre : ton personnage et les décors (le logo est passé en haut à gauche en 3.7.28) -->
     <section class="hn-scene">
         <img class="hn-sapin" src="assets/images/noel/mc/sapin.png" alt="" />
         <img class="hn-lanterne hn-lanterne-1" src="assets/images/noel/lantern.webp" alt="" />
         <img class="hn-lanterne hn-lanterne-2" src="assets/images/noel/lantern.webp" alt="" />
-        <div class="hn-logo neige-sur">
-            <img class="hn-logo-img" src="assets/images/logo/logo-400.png" srcset="assets/images/logo/logo-200.png 200w, assets/images/logo/logo-400.png 400w, assets/images/logo/logo.png 800w" sizes="300px" alt="PokéFaction" />
-        </div>
         <div class="hn-perso" aria-hidden="true"></div>
         <img class="hn-deco hn-deco-1" src="assets/images/noel/mc/cadeau-vert.png" alt="" />
         <img class="hn-deco hn-deco-2" src="assets/images/noel/mc/cadeau-blanc.png" alt="" />
@@ -84,15 +73,8 @@
                 <div class="barre"><progress value="0" max="0" class="progress-bar"></progress><div class="barre-remplie"></div></div>
             </div>
         </div>
-        <div class="hn-actions">
-            <button class="hn-action" data-aller="boutique" title="Boutique" aria-label="Boutique">
-                <img src="assets/images/noel/present-b-round.webp" alt="" />
-            </button>
-            <button class="hn-action" data-aller="avent" title="Calendrier de l’Avent" aria-label="Calendrier de l’Avent">
-                <img src="assets/images/noel/sock-red-cane.webp" alt="" />
-                <i class="tb-pastille avent-pastille" hidden>1</i>
-            </button>
-        </div>
+        <!-- 3.7.28 (Eddy : « enlève la chaussette et le cadeau ») : plus de tuiles Boutique et Calendrier ici ; on y va par la barre
+             du haut. À droite de Jouer, il ne reste que le bouton ⟳. -->
         <div class="maj-etat" aria-live="polite"></div>
     </div>
 

@@ -2,6 +2,8 @@
  * Noël 2026 : ce que l'accueil a de nouveau, en plus du système d'avant (Jouer, actus, mises à jour : panels/home.js) :
  * les cartes « Nouveau » de droite, le personnage du joueur au centre, la version du launcher en bas à droite,
  * et le fond calculé sous Blender s'il est livré (assets/images/noel/fond-launcher.webp|jpg|png), sinon le ciel provisoire en CSS.
+ * 3.7.28 (Eddy : « enlève Ce soir sur le serveur ») : la carte « Ce soir sur le serveur » est retirée de l'accueil, et le
+ * planning (web/evenements.json) n'est plus lu ici ; les notifications du soir le lisent toujours (windows/evenements.js).
  */
 import { nouveautesAccueil } from './boutique-donnees.js';
 import { compteActuel } from './profil-joueur.js';
@@ -53,41 +55,8 @@ async function personnage() {
     if (texture) await construirePerso(zone, texture, 8);
 }
 
-const JOURS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
-let planning = null;
-
-/** « Ce soir sur le serveur » : le vrai planning (même fichier que les notifications), rien d'inventé ; cachée s'il n'y a rien. */
-async function ceSoir() {
-    const zone = document.querySelector('.hn-ce-soir');
-    if (!zone) return;
-    if (!planning) {
-        try {
-            const r = await fetch(`${pkg.url}/evenements.json?t=${Date.now()}`, { cache: 'no-store' });
-            planning = r.ok ? ((await r.json()).evenements || []) : [];
-        } catch { planning = []; }
-    }
-    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-        .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
-    const jour = p.weekday.toUpperCase(), minute = Number(p.hour) * 60 + Number(p.minute);
-    if (!JOURS.includes(jour)) return;
-    const du = j => planning.filter(e => e.jour === j).map(e => {
-        const [h, m] = String(e.heure).split(':').map(Number);
-        return { ...e, min: h * 60 + m };
-    }).sort((a, b) => a.min - b.min);
-    // ce soir ; une fois la soirée finie, ceux de demain soir (toujours le vrai planning)
-    let aVenir = du(jour).filter(e => e.min + 30 > minute), titre = 'Ce soir sur le serveur';
-    if (!aVenir.length) { aVenir = du(JOURS[(JOURS.indexOf(jour) + 1) % 7]); titre = 'Demain soir sur le serveur'; }
-    if (!aVenir.length) { zone.hidden = true; return; }
-    zone.querySelector('h3').textContent = titre;
-    zone.querySelector('ul').innerHTML = aVenir.slice(0, 3).map(e =>
-        `<li title="${echapper(e.texte)}"><b>${echapper(String(e.heure).replace(':', ' h '))}</b><span>${echapper(e.titre)}${titre.startsWith('Ce') && e.min <= minute ? '<em>en cours</em>' : ''}</span></li>`).join('');
-    zone.hidden = false;
-}
-
 export function initAccueilNoel() {
     cartes();
-    ceSoir().catch(() => { });
-    setInterval(() => ceSoir().catch(() => { }), 5 * 60 * 1000);
     const v = document.querySelector('.hn-version');
     if (v) v.textContent = `Launcher ${pkg.versionAffichee || pkg.version}`;
     personnage().catch(() => { });
