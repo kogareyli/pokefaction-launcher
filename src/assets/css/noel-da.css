@@ -1216,3 +1216,88 @@ img[src*="noel/mc/"] { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .38)); }
     font: 500 10.5px/1.3 'Inter', sans-serif; white-space: nowrap; pointer-events: none;
 }
 .pp-scene:not(:has(.pp-skin-3d))::after { display: none; }
+
+/* ------------------------------------------------------------------ 3.7.25 : carte de progression façon Minecraft
+   (Eddy : « le truc des mises à jour c'est nul, c'est vraiment laid »). Posée sur la barre du bas, au centre : contour sombre
+   et biseau comme les fenêtres du jeu, case d'inventaire avec un objet, barre en blocs, 4 étapes. Pas de lueur. */
+.home .hn-centre:has(> .pj-carte[style*="block"]) { position: static; }
+.home .hn-barre .info-starting-game.pj-carte {
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    width: 468px;
+    padding: 12px 14px 11px !important;
+    translate: -50% 0;
+    text-align: left;
+    background: #0f1828 !important;
+    border: 2px solid #04080f !important;
+    border-radius: 3px;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .09), inset -2px -2px 0 rgba(0, 0, 0, .42), 0 14px 32px rgba(2, 8, 18, .55) !important;
+    z-index: 3;
+    animation: pj-entree .45s var(--doux) both !important;
+}
+@keyframes pj-entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pj-tete { display: flex; align-items: center; gap: 12px; }
+.pj-case {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: #090f1a;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .6), inset -2px -2px 0 rgba(255, 255, 255, .13);
+}
+.pj-objet { width: 34px; height: 34px; object-fit: contain; }
+.pj-objet[src$="icon.png"] { width: 32px; height: 32px; image-rendering: pixelated; }
+.pj-carte[data-etat="verification"] .pj-objet,
+.pj-carte[data-etat="telechargement"] .pj-objet,
+.pj-carte[data-etat="launcher"] .pj-objet,
+.pj-carte[data-etat="installation"] .pj-objet { animation: pj-objet 1.8s ease-in-out infinite alternate; }
+@keyframes pj-objet { from { transform: translateY(1px); } to { transform: translateY(-2px); } }
+.pj-titres { flex: 1; min-width: 0; }
+.pj-titre-ligne { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.pj-etape { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 14.5px/1.25 var(--titre); color: var(--neige); }
+.pj-pas { display: flex; flex: none; gap: 3px; }
+.pj-pas i { width: 8px; height: 8px; background: rgba(255, 255, 255, .14); box-shadow: inset -1px -1px 0 rgba(0, 0, 0, .35); }
+.pj-pas i.fait { background: var(--or); }
+.pj-pas i.encours { background: var(--or); animation: pj-pas 1.1s ease-in-out infinite alternate; }
+@keyframes pj-pas { to { opacity: .35; } }
+.pj-etape-num { flex: none; font: 500 11px/1 'Inter', sans-serif; color: var(--neige-3); white-space: nowrap; }
+.pj-carte.pj-sans-pas .pj-pas { display: none; }
+.home .hn-barre .pj-carte .info-starting-game-text { display: block; margin-top: 3px; font: 500 12.5px/1.35 'Inter', sans-serif; color: var(--neige-2); }
+.home .hn-barre .pj-carte .info-pourcent { flex: none; min-width: 58px; text-align: right; font: 700 22px/1 var(--titre); color: var(--or); font-variant-numeric: tabular-nums; }
+.home .hn-barre .pj-carte .barre {
+    margin-top: 11px;
+    height: 16px;
+    border-radius: 0;
+    background: #060b14 !important;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .65), inset -2px -2px 0 rgba(255, 255, 255, .09) !important;
+}
+.home .hn-barre .pj-carte .barre-remplie {
+    left: 3px;
+    top: 3px;
+    bottom: 3px;
+    width: var(--p, 0%);
+    max-width: calc(100% - 6px);
+    border-radius: 0;
+    background: linear-gradient(180deg, #ffd867 0 2px, var(--or) 2px calc(100% - 2px), #c98a00 calc(100% - 2px)) !important;
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 11px);
+    transition: width .55s var(--doux);
+}
+.home .hn-barre .pj-carte .barre.attente .barre-remplie { width: 22%; animation: pj-attente 1.5s ease-in-out infinite alternate; transition: none; }
+@keyframes pj-attente { from { left: 3px; } to { left: calc(78% - 3px); } }
+.home .hn-barre .pj-carte[data-etat="termine"] .barre .barre-remplie { left: 3px; width: 100%; animation: none; }
+.pj-bas { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 15px; margin-top: 8px; font: 500 11.5px/1.25 'Inter', sans-serif; color: var(--neige-3); }
+.pj-fichier { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-infos { display: flex; flex: none; gap: 12px; color: var(--neige-2); font-variant-numeric: tabular-nums; }
+.pj-infos span:empty { display: none; }
+.pj-actions { display: none; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.pj-actions button { height: 34px; padding: 0 16px; border-radius: 4px; font-size: 13px; }
+/* erreur : contour rouge, message sur deux lignes, Réessayer / Fermer */
+.home .hn-barre .pj-carte[data-etat="erreur"] { border-color: #3d0a10 !important; box-shadow: inset 2px 2px 0 rgba(255, 140, 150, .12), inset -2px -2px 0 rgba(0, 0, 0, .42), 0 14px 32px rgba(2, 8, 18, .55) !important; }
+.pj-carte[data-etat="erreur"] .pj-case { box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .6), inset -2px -2px 0 rgba(201, 48, 62, .55); }
+.pj-carte[data-etat="erreur"] .pj-objet { filter: grayscale(1) brightness(.8); }
+.pj-carte[data-etat="erreur"] .pj-etape { color: #ffb3ba; }
+.home .hn-barre .pj-carte[data-etat="erreur"] .info-starting-game-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--neige); }
+.pj-carte[data-etat="erreur"] .barre, .pj-carte[data-etat="erreur"] .pj-bas, .pj-carte[data-etat="erreur"] .info-pourcent { display: none !important; }
+.pj-carte[data-etat="erreur"] .pj-actions { display: flex; }

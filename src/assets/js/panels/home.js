@@ -12,6 +12,7 @@ import { analyserJeu } from '../utils/anti-triche.js'
 import { accelererVerification } from '../utils/empreintes-cache.js'
 import { fabricSansAttente, journalLancement } from '../utils/fabric-cache.js'
 import { diaporama } from '../utils/diaporama.js'
+import { preparerCarte, etapeJeu, fichierJeu, infosDl, erreurJeu, resteEstime } from '../utils/progression-jeu.js' // 3.7.25 : carte de progression façon Minecraft
 import { initRailTest } from '../utils/serveur-test.js'
 import { fermeture, appliquerFermeture } from '../utils/fermeture.js'
 import { restaurerReglagesJoueur, sauverReglagesJoueur } from '../utils/reglages-joueur.js'
@@ -226,17 +227,20 @@ class Home {
         this.majEnCours = true
         document.querySelector('.play-instance').style.display = 'none'
         document.querySelector('.info-starting-game').style.display = 'block'
-        this.progression(`LAUNCHER · mise à jour…`)
+        etapeJeu('launcher')
+        this.progression(`Recherche de la nouvelle version…`)
         ipcRenderer.removeAllListeners('maj-progression')
         ipcRenderer.removeAllListeners('maj-installation')
         ipcRenderer.removeAllListeners('maj-erreur')
-        ipcRenderer.on('maj-progression', (_, p) => this.progression(`LAUNCHER · téléchargement de la mise à jour`, Math.round(p.percent || 0), 100))
-        ipcRenderer.on('maj-installation', () => this.progression('LAUNCHER · installation… il va redémarrer tout seul'))
+        ipcRenderer.on('maj-progression', (_, p) => {
+            this.progression(`Téléchargement de la nouvelle version`, Math.round(p.percent || 0), 100)
+            infosDl({ fait: p.transferred || 0, total: p.total || 0, vitesse: p.bytesPerSecond || 0, reste: p.bytesPerSecond > 0 && p.total > p.transferred ? (p.total - p.transferred) / p.bytesPerSecond : undefined })
+        })
+        ipcRenderer.on('maj-installation', () => { infosDl({}); this.progression('Installation… le launcher redémarre tout seul') })
         ipcRenderer.on('maj-erreur', () => {
             this.majEnCours = false
-            document.querySelector('.play-instance').style.display = 'flex'
-            document.querySelector('.info-starting-game').style.display = 'none'
-            montrer('La mise à jour n\'a pas pu se faire. Réessaie plus tard.', 'erreur')
+            // 3.7.25 : la carte reste, en rouge, avec Réessayer (relance le même téléchargement) et Fermer (retour au bouton Jouer)
+            erreurJeu('Le téléchargement n\'a pas pu se faire. Réessaie, ou plus tard.', () => this.installerDepuisBouton(version, montrer), 'Mise à jour du launcher impossible')
         })
         ipcRenderer.send('maj-installer')
     }
@@ -459,12 +463,16 @@ class Home {
     mettreAJourLauncher(version) {
         document.querySelector('.play-instance').style.display = 'none'
         document.querySelector('.info-starting-game').style.display = 'block'
-        this.progression(`LAUNCHER · mise à jour…`)
+        etapeJeu('launcher')
+        this.progression(`Recherche de la nouvelle version…`)
         ipcRenderer.removeAllListeners('maj-progression')
         ipcRenderer.removeAllListeners('maj-installation')
         ipcRenderer.removeAllListeners('maj-erreur')
-        ipcRenderer.on('maj-progression', (_, p) => this.progression(`LAUNCHER · téléchargement de la mise à jour`, Math.round(p.percent || 0), 100))
-        ipcRenderer.on('maj-installation', () => this.progression('LAUNCHER · installation… il va redémarrer tout seul'))
+        ipcRenderer.on('maj-progression', (_, p) => {
+            this.progression(`Téléchargement de la nouvelle version`, Math.round(p.percent || 0), 100)
+            infosDl({ fait: p.transferred || 0, total: p.total || 0, vitesse: p.bytesPerSecond || 0, reste: p.bytesPerSecond > 0 && p.total > p.transferred ? (p.total - p.transferred) / p.bytesPerSecond : undefined })
+        })
+        ipcRenderer.on('maj-installation', () => { infosDl({}); this.progression('Installation… le launcher redémarre tout seul') })
         ipcRenderer.on('maj-erreur', () => {
             // Impossible de mettre à jour maintenant : on joue quand même avec la version actuelle
             this.majEnCours = false
@@ -476,6 +484,7 @@ class Home {
 
     // Barre de progression : texte, pourcentage, remplissage (ou animation d'attente si max = 0)
     progression(texte, valeur = 0, max = 0) {
+        preparerCarte()
         document.querySelector('.info-starting-game-text').textContent = texte
         let pourcent = document.querySelector('.info-pourcent')
         let barre = document.querySelector('.barre')
@@ -498,6 +507,8 @@ class Home {
         const bouton = document.querySelector('.play-instance'), boite = document.querySelector('.info-starting-game')
         bouton.style.display = 'none'
         boite.style.display = 'block'
+        this.resteLib = false
+        etapeJeu('preparation')
         this.progression('Préparation…')
         let lance = false
         try {
@@ -634,9 +645,10 @@ class Home {
         // montrant sa progression (sinon deux téléchargements du même fichier en même temps), avant de toucher aux fichiers du jeu
         if (preparationEnCours()) {
             const mo = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1)
-            this.progression('JEU · préparation…')
+            etapeJeu('verification')
+            this.progression('Préparation du jeu…')
             const retirer = surPreparation(e => {
-                if (e.total > 0 && !e.fin) this.progression(`JEU · mise à jour en cours (${mo(e.fait)} / ${mo(e.total)} Mo)`, e.fait, e.total)
+                if (e.total > 0 && !e.fin) { etapeJeu('telechargement'); infosDl({ fait: e.fait, total: e.total, reste: resteEstime(e.fait, e.total) }); this.progression(`Téléchargement des nouveaux fichiers`, e.fait, e.total) }
             })
             try { await attendrePreparation() } finally { retirer() }
             this.progression('Préparation…')
@@ -781,11 +793,12 @@ class Home {
 
         launch.on('extract', extract => {
             signe('installation de Java'); journal('extraction (Java)', true)
+            etapeJeu('installation', 'Java'); this.progression('Installation de Java…')
             ipcRenderer.send('main-window-progress-load')
             console.log(extract);
         });
 
-        launch.on('progress', (progress, size) => {
+        launch.on('progress', (progress, size, element) => {
             // 3.4.5 : des fichiers à télécharger = une mise à jour du JEU (mods, packs) : on le dit clairement, avec les Mo
             const mo = n => (n / 1048576).toFixed(n > 10485760 ? 0 : 1)
             journal(`téléchargement : ${mo(size)} Mo à récupérer`, true)
@@ -793,10 +806,14 @@ class Home {
                 // tout est téléchargé : la barre ne reste plus figée sur « 23 / 23 Mo », on dit ce qui se passe ensuite
                 signe('installation de la mise à jour')
                 journal(`téléchargement fini (${mo(size)} Mo)`, true)
-                this.progression('JEU · mise à jour installée, préparation du lancement…')
+                etapeJeu('installation'); infosDl({})
+                this.progression('Mise à jour téléchargée, préparation du lancement…')
             } else {
                 signe('téléchargement')
-                this.progression(`JEU · mise à jour en cours (${mo(progress)} / ${mo(size)} Mo)`, progress, size)
+                etapeJeu('telechargement')
+                if (element) fichierJeu(element)
+                infosDl({ fait: progress, total: size, ...(this.resteLib ? {} : { reste: resteEstime(progress, size) }) })
+                this.progression(`Téléchargement des nouveaux fichiers`, progress, size)
             }
             this.majJeu = true
             ipcRenderer.send('main-window-progress', { progress, size })
@@ -804,10 +821,12 @@ class Home {
             progressBar.max = size;
         });
 
-        launch.on('check', (progress, size) => {
+        launch.on('check', (progress, size, element) => {
             signe('vérification des fichiers'); journal('vérification des fichiers', true)
             if (size > 0 && progress >= size) journal('vérification finie', true)
-            this.progression(this.majJeu ? 'JEU · mise à jour installée, vérification…' : 'JEU · vérification des fichiers…', progress, size)
+            etapeJeu('verification')
+            if (element) fichierJeu(element)
+            this.progression(this.majJeu ? 'Mise à jour installée, dernière vérification…' : 'On vérifie que ton jeu est complet…', progress, size)
             ipcRenderer.send('main-window-progress', { progress, size })
             progressBar.value = progress;
             progressBar.max = size;
@@ -818,16 +837,19 @@ class Home {
             let minutes = Math.floor((time - hours * 3600) / 60);
             let seconds = Math.floor(time - hours * 3600 - minutes * 60);
             console.log(`${hours}h ${minutes}m ${seconds}s`);
+            if (Number.isFinite(time) && time > 0) { this.resteLib = true; infosDl({ reste: time }) }
         })
 
         launch.on('speed', (speed) => {
             console.log(`${(speed / 1067008).toFixed(2)} Mb/s`)
+            if (Number.isFinite(speed)) infosDl({ vitesse: speed })
         })
 
         launch.on('patch', patch => {
             signe('installation de Fabric'); journal('installation de Fabric', true)
             console.log(patch);
             ipcRenderer.send('main-window-progress-load')
+            etapeJeu('installation', 'Fabric')
             this.progression('Installation de Fabric…')
         });
 
@@ -846,7 +868,8 @@ class Home {
             };
             new logger('Minecraft', '#36b030');
             ipcRenderer.send('main-window-progress-load')
-            this.progression('Lancement de Minecraft…')
+            etapeJeu(jeuEnRoute ? 'termine' : 'lancement')
+            this.progression(jeuEnRoute ? 'Minecraft est ouvert, bon jeu !' : 'Minecraft démarre…')
             document.body.classList.add('en-jeu')
             console.log(e);
             let ligne = String(e)
@@ -925,9 +948,8 @@ class Home {
                 ipcRenderer.send("main-window-show")
             };
             ipcRenderer.send('main-window-progress-reset')
-            infoStartingBOX.style.display = "none"
-            playInstanceBTN.style.display = "flex"
-            infoStarting.innerHTML = `Vérification`
+            // 3.7.25 : la carte de progression reste, en rouge, avec Réessayer (le bouton Jouer revient avec Réessayer ou Fermer)
+            erreurJeu(message, () => this.startGame())
             document.body.classList.remove('en-jeu')
             new logger(pkg.name, '#7289da');
             console.log(err);

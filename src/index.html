@@ -21,12 +21,24 @@
             <p class="splash-message"></p>
             <p class="splash-author"><span class="author"></span></p>
 
-            <div class="splash-bas">
-                <p class="message">Recherche de mise à jour...</p>
+            <!-- 3.7.25 (Eddy : « le truc des mises à jour c'est nul ») : même carte façon Minecraft que dans le launcher
+                 (case d'inventaire, barre en blocs) : étape, pourcentage, quantité, vitesse, temps restant, Réessayer. -->
+            <div class="splash-bas pj-carte" data-etat="recherche">
+                <div class="pj-tete">
+                    <span class="pj-case" aria-hidden="true"><img class="pj-objet" src="assets/images/icon/icon.png" alt="" /></span>
+                    <div class="pj-titres">
+                        <b class="pj-etape">Recherche de mise à jour</b>
+                        <p class="message">On regarde s'il y a une nouvelle version…</p>
+                    </div>
+                    <span class="pj-pourcent"></span>
+                </div>
                 <div class="splash-barre">
                     <progress value="0" max="0" class="progress"></progress>
                     <div class="attente"></div>
+                    <div class="splash-remplie"></div>
                 </div>
+                <div class="pj-bas"><span class="pj-quantite"></span><span class="pj-vitesse"></span><span class="pj-reste"></span></div>
+                <div class="pj-actions"><button class="pj-reessayer">Réessayer</button></div>
             </div>
 
             <div class="splash-cadeaux" aria-hidden="true">

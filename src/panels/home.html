@@ -79,12 +79,31 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.66 5.66"/><path d="M4 12a8 8 0 0 1 13.66-5.66"/><path d="M17.5 2.5v4.2h-4.2"/><path d="M6.5 21.5v-4.2h4.2"/></svg>
                 </button>
             </div>
-            <div class="info-starting-game">
-                <div class="info-ligne">
-                    <span class="info-starting-game-text">Connexion...</span>
+            <!-- 3.7.25 (Eddy : « le truc des mises à jour c'est nul, c'est vraiment laid ») : carte de progression façon Minecraft
+                 (case d'inventaire, barre en blocs) : étape, fichier, pourcentage, quantité, vitesse, temps restant, Réessayer.
+                 Remplie par utils/progression-jeu.js ; les classes lues par le lancement (info-starting-game…) sont gardées. -->
+            <div class="info-starting-game pj-carte" role="status" aria-live="polite">
+                <div class="pj-tete">
+                    <span class="pj-case" aria-hidden="true"><img class="pj-objet" src="assets/images/icon/icon.png" alt="" /></span>
+                    <div class="pj-titres">
+                        <div class="pj-titre-ligne">
+                            <b class="pj-etape">Préparation</b>
+                            <span class="pj-pas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <small class="pj-etape-num"></small>
+                        </div>
+                        <span class="info-starting-game-text">Connexion...</span>
+                    </div>
                     <span class="info-pourcent"></span>
                 </div>
                 <div class="barre"><progress value="0" max="0" class="progress-bar"></progress><div class="barre-remplie"></div></div>
+                <div class="pj-bas">
+                    <span class="pj-fichier"></span>
+                    <span class="pj-infos"><span class="pj-quantite"></span><span class="pj-vitesse"></span><span class="pj-reste"></span></span>
+                </div>
+                <div class="pj-actions">
+                    <button class="pj-reessayer bouton-or">Réessayer</button>
+                    <button class="pj-fermer bouton-clair">Fermer</button>
+                </div>
             </div>
         </div>
         <div class="hn-actions">
