@@ -22,6 +22,10 @@
 import { nombre } from './profil-joueur.js';
 
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+// 3.7.30 (Eddy : « mon équipe n'a pas d'images, ce sont les nouveaux Pokémon : mets-les en 2D, en pixel ») : les Pokémon de PokéFaction
+// (n° 2000 et plus, absents de PokeAPI) ont un sprite pixel du launcher, calculé depuis leur modèle du jeu (3d-pokefaction/sprites-pf).
+const SPRITES_PF = new Set(['astreon','aurorion','balunette','boreel','carapyre','cetastral','chronogivre','craterox','duvolt','eclipsor','eueu','eug','eugeo','falochat','fanalion','fulgoral','galvaloup','griffoudre','lampaton','louvolt','nebaleine','prismaille','ryry','ryu','ryuk','solarion','tortison','volplume','voltigarou']);
+const idEspece = e => String(e ?? '').toLowerCase().replace(/^[a-z_]+:/, '').replace(/[^a-z0-9]/g, '');
 const echapper = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Les saisons, dans l'ordre. debut / fin : dates connues (null = pas encore connue, affichée « — »). */
@@ -148,7 +152,9 @@ export function rangeePokemon(liste, { vide = 'Enregistrés à la fin de la sais
         const combats = Number(p.combats) > 0 ? `${Number(p.combats)} combat${Number(p.combats) > 1 ? 's' : ''}${Number(p.victoires) > 0 ? `, ${Number(p.victoires)} victoire${Number(p.victoires) > 1 ? 's' : ''}` : ''}` : '';
         const bulle = [nom, p.surnom && espece && p.surnom !== espece ? espece : '', p.forme ? `forme ${p.forme}` : '', p.chromatique ? 'chromatique' : '', niveau, combats]
             .filter(Boolean).join(' · ');
-        const image = dex > 0 ? `<img src="${SPRITES}/${p.chromatique ? 'shiny/' : ''}${dex}.png" alt="" loading="lazy">` : logo('captures', 'pp-top-inconnu');
+        const pf = SPRITES_PF.has(idEspece(p.espece)) ? idEspece(p.espece) : null;
+        const image = pf ? `<img class="pp-sprite-pf" src="assets/images/pokemon-pf/${pf}.png" alt="" loading="lazy">`
+            : dex > 0 && dex < 2000 ? `<img src="${SPRITES}/${p.chromatique ? 'shiny/' : ''}${dex}.png" alt="" loading="lazy">` : logo('captures', 'pp-top-inconnu');
         cases.push(`<div class="pp-top-case${p.chromatique ? ' shiny' : ''}" title="${echapper(bulle)}">${image}<b>${echapper(nom)}</b><span>${echapper(niveau || '—')}</span></div>`);
     }
     return `<div class="pp-top${six.length ? '' : ' pp-top-vide'}"><div class="pp-top-cases">${cases.join('')}</div>${six.length ? '' : `<p class="pp-top-texte">${echapper(vide)}</p>`}</div>`;
