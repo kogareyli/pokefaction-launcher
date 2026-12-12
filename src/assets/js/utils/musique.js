@@ -14,6 +14,8 @@
  * 3.7.29 (Eddy : « baisse la taille de la vidéo YouTube et la grandeur ») : 267 × 200, le plus petit cadre permis par YouTube
  * (200 px au moins dans chaque sens). Qualité demandée : « small » (240p), assez pour un si petit cadre et moins de connexion.
  * YouTube peut ignorer cette demande (il choisit surtout d'après la taille du cadre, qui est maintenant plus petite).
+ * 3.7.30 (Eddy : « remets-la de la même taille, juste moins longue ») : le lecteur reprend 320 × 240 (4:3), mais la page n'en
+ * montre qu'un bandeau de 320 × 180 (haut et bas rognés, voir noel-da.css). Qualité basse gardée.
  */
 
 import { estNoel } from './noel.js';
@@ -57,8 +59,8 @@ export function initMusique() {
             cadre = document.createElement('iframe');
             cadre.className = 'musique-noel-lecteur';
             cadre.title = 'Musique Pokémon d’hiver';
-            cadre.width = '267';
-            cadre.height = '200';
+            cadre.width = '320';
+            cadre.height = '240';
             cadre.allow = 'autoplay; encrypted-media; picture-in-picture';
             cadre.referrerPolicy = 'strict-origin-when-cross-origin';
             cadre.src = `https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=${auto}&loop=1&playlist=${VIDEO}&rel=0&enablejsapi=1&playsinline=1&hl=fr&vq=${QUALITE}`;
