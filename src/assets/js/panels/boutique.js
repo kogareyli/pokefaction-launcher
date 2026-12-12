@@ -86,9 +86,9 @@ export default class Boutique {
             vedette.hidden = !this.visible(passe);
             vedette.innerHTML = `
                 <div class="pb-vedette-images" aria-hidden="true">
-                    <img class="pb-v1" src="assets/images/noel/present-a-cube.webp" alt="">
-                    <img class="pb-v2" src="assets/images/noel/present-b-round.webp" alt="">
-                    <img class="pb-v3" src="assets/images/noel/candy-cane-red.webp" alt="">
+                    <img class="pb-v1" src="assets/images/noel/mc/cadeau-rouge.png" alt="">
+                    <img class="pb-v2" src="assets/images/noel/mc/cadeau-vert.png" alt="">
+                    <img class="pb-v3" src="assets/images/noel/mc/sucre-orge.png" alt="">
                 </div>
                 <div class="pb-vedette-texte">
                     ${this.pastilles(passe)}

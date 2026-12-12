@@ -6,6 +6,7 @@
 import { changePanel } from '../utils.js';
 import { profilJoueur, compteActuel, nombre } from '../utils/profil-joueur.js';
 import { textureDuCompte, construirePerso } from '../utils/perso3d.js';
+import { visionneuse3D } from '../utils/skin-3d.js';
 
 const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 const echapper = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,7 +50,8 @@ export default class Profil {
         const skin = document.querySelector('.pp-skin');
         if (skin && skin.dataset.pour !== (compte?.name || '')) {
             skin.dataset.pour = compte?.name || '';
-            textureDuCompte(compte, configClient).then(t => construirePerso(skin, t, 9)).catch(() => { });
+            // 3.7.25 : skin en 3D qu'on tourne à la souris ; sans WebGL, le personnage CSS d'avant
+            textureDuCompte(compte, configClient).then(async t => { if (t && !(await visionneuse3D(skin, t))) await construirePerso(skin, t, 9); }).catch(() => { });
         }
         if (!compte) { zone.innerHTML = vide('snowman-hat.webp', 'Aucun compte connecté', 'Connecte-toi pour voir tes badges, ton Pokédex et ton équipe.', '<button class="bouton-or pp-ajouter-compte">Ajouter un compte</button>'); return; }
         if (!zone.querySelector('.pp-grille')) zone.innerHTML = '<div class="pp-vide pp-chargement"><p>Chargement de ton profil…</p></div>';
@@ -61,7 +63,7 @@ export default class Profil {
             return;
         }
         if (r.aucun || !r.donnees) {
-            zone.innerHTML = vide('present-a-cube.webp', `Ton aventure commence ici, ${echapper(r.pseudo || compte.name)} !`, 'Joue une première fois sur PokéFaction : tes badges, ton Pokédex et ton équipe apparaissent ici quelques minutes après.', '<button class="bouton-or" data-aller="home">Aller jouer</button>');
+            zone.innerHTML = vide('mc/cadeau-rouge.png', `Ton aventure commence ici, ${echapper(r.pseudo || compte.name)} !`, 'Joue une première fois sur PokéFaction : tes badges, ton Pokédex et ton équipe apparaissent ici quelques minutes après.', '<button class="bouton-or" data-aller="home">Aller jouer</button>');
             sous.textContent = '';
             return;
         }

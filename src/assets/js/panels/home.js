@@ -243,6 +243,7 @@ class Home {
 
     async news() {
         let liste = document.querySelector('.news-list');
+        if (!liste) return; // 3.7.25 (Eddy) : plus de photos sur l'accueil (remplacées par les réseaux) : rien à charger
         let news = await config.getNews(this.config).then(res => res).catch(err => false);
         // Images : seulement des liens https (hébergées avec le launcher sur GitHub) ; sinon une image du serveur
         const parDefaut = ['assets/images/default/connexion.jpg', 'assets/images/default/paysage.png'];

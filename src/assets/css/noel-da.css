@@ -1131,3 +1131,88 @@ body.fond-calcule .connexion-titre { margin: 0 0 4px; font-size: 24px; }
     .pb-vedette { min-height: 0; padding: 14px 20px 14px 6px; grid-template-columns: 220px 1fr; }
     .pb-vedette-images { height: 150px; transform: scale(.8); transform-origin: left center; }
 }
+
+/* ------------------------------------------------------------------ 3.7.25 */
+/* Réseaux à la place des photos (Eddy : « enlève "Sur le serveur" et les images, mets les Discord, TikTok et tout ici »).
+   Gros boutons aux couleurs de chaque réseau, un peu de neige posée sur le haut, comme les cartes de l'accueil. */
+.hn-titre-reseaux { margin-top: 8px; }
+.hn-reseaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; padding-top: 3px; }
+.hn-reseau {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 70px;
+    padding: 12px 12px 10px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 14px;
+    background: var(--teinte);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 8px 18px rgba(2, 8, 18, .35);
+    transition: transform .2s var(--doux), filter .2s var(--doux), box-shadow .2s var(--doux);
+}
+.hn-reseau::before { /* neige posée sur le bouton */
+    content: "";
+    position: absolute;
+    left: 8px; right: 8px; top: -4px;
+    height: 8px;
+    border-radius: 8px 8px 5px 5px;
+    background: linear-gradient(180deg, #ffffff, #dfe9f6);
+    box-shadow: 0 1px 2px rgba(2, 8, 18, .25);
+    pointer-events: none;
+}
+.hn-reseau::after { /* deux petites coulures de neige */
+    content: "";
+    position: absolute;
+    top: 2px; left: 22%;
+    width: 52%; height: 6px;
+    background: radial-gradient(circle at 4px 1px, #e9f0fa 3px, transparent 3.5px) 0 0 / 50% 6px repeat-x;
+    pointer-events: none;
+}
+.hn-reseau:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 12px 22px rgba(2, 8, 18, .42); }
+.hn-reseau:active { transform: translateY(0); }
+.hn-reseau:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.hn-reseau-logo { flex: none; width: 34px; height: 34px; display: grid; place-items: center; }
+.hn-reseau-logo svg { width: 30px; height: 30px; fill: #fff; overflow: visible; }
+.hn-reseau-logo img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.hn-reseau span { display: flex; flex-direction: column; min-width: 0; }
+.hn-reseau b { font: 700 14.5px/1.15 var(--titre); letter-spacing: .01em; }
+.hn-reseau small { margin-top: 2px; font: 500 11px/1.25 'Inter', sans-serif; color: rgba(255, 255, 255, .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hn-discord { --teinte: linear-gradient(180deg, #6872f5, #4f5ae6); }
+.hn-tiktok { --teinte: linear-gradient(180deg, #1b1b22, #0b0b0f); }
+.hn-tiktok .tt-bleu { fill: #25f4ee; transform: translate(-1.2px, -1px); }
+.hn-tiktok .tt-rose { fill: #fe2c55; transform: translate(1.2px, 1px); }
+.hn-site { --teinte: linear-gradient(180deg, var(--houx-clair), var(--houx-fonce)); }
+.hn-wiki { --teinte: linear-gradient(180deg, #3a9a70, #23704e); }
+.hn-wiki .hn-reseau-logo svg { fill: none; stroke: #fff; }
+@media (max-height: 700px) { /* petite fenêtre : une rangée de quatre logos (bulle = le nom) */
+    .hn-titre-reseaux { display: none; }
+    .hn-reseaux { grid-template-columns: repeat(4, 1fr); padding-top: 6px; }
+    .hn-reseau { min-height: 46px; padding: 8px; justify-content: center; }
+    .hn-reseau span { display: none; }
+}
+
+/* Le « petit bug noir » en allant sur la Boutique (Eddy) : le lecteur YouTube est une fenêtre à part (iframe d'un autre processus) ;
+   il ne suit pas le fondu de la page d'accueil et restait en noir juste sous « Ce soir sur le serveur » pendant le changement de page.
+   Il disparaît donc tout de suite quand on quitte l'accueil (il est déjà mis en pause à ce moment-là : règles YouTube respectées). */
+body:not([data-panel="home"]) .musique-noel { visibility: hidden !important; opacity: 0 !important; transition: none !important; }
+
+/* Objets de Noël façon Minecraft (images/noel/mc, calculées depuis des modèles du jeu) : ombre au sol plus nette, comme un bloc posé */
+img[src*="noel/mc/"] { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .38)); }
+.hn-avent-cadeau { width: 62px; height: 62px; }
+
+/* Profil : le skin en 3D (utils/skin-3d.js), qu'on fait tourner en le faisant glisser */
+.pp-skin-3d { display: block; width: 300px; height: 330px; cursor: grab; touch-action: none; }
+.pp-skin-3d:active { cursor: grabbing; }
+.pp-deco { pointer-events: none; }
+.pp-scene::after { /* petite aide sous le personnage */
+    content: "Fais glisser pour le tourner";
+    position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%);
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(4, 10, 20, .45); color: var(--neige-3);
+    font: 500 10.5px/1.3 'Inter', sans-serif; white-space: nowrap; pointer-events: none;
+}
+.pp-scene:not(:has(.pp-skin-3d))::after { display: none; }

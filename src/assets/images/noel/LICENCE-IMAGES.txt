@@ -1,14 +1,25 @@
 Objets de Noël du launcher (Noël 2026)
 
+1) Objets façon Minecraft (dossier mc/, 3.7.25 : « des cadeaux carrés », « des modèles de Minecraft »)
+Calculés par tools/rendu-objets-minecraft.py à partir de vrais modèles et textures de mods Minecraft sous licence MIT
+(textures lues au plus proche voisin, rendu 3D comme une icône d'inventaire du jeu). Rien n'est dessiné à la main.
+Textures d'origine et textes des licences : tools/textures-minecraft/ (LICENCES.txt).
+
+- cadeau-rouge, cadeau-vert, cadeau-blanc, cadeau-or, cadeau-bleu : modèle de bloc « present » et textures du mod
+  Festive Frenzy (Powercyphe, starlikestylus), licence MIT — https://modrinth.com/mod/festive-frenzy
+  https://github.com/Now-this-is-crazy/Festive-Frenzy
+- sucre-orge (red_candy_cane), couronne (wreath), étoile du sapin (star_decoration) : Festive Frenzy, licence MIT.
+- sapin : petit sapin en blocs ; feuilles et bûche (cinnamon_leaves, cinnamon_log) du mod Christmas Delight (Cat_plays_),
+  licence MIT — https://modrinth.com/mod/christmas-delight ; étoile de Festive Frenzy.
+- chaussettes (christmas_socks) : mod Rock Your Socks Off (Oliver Jones), licence MIT — https://modrinth.com/mod/rock-your-socks-off
+
+2) Kenney (encore utilisés : lanterne, bonhomme de neige)
 Modèles : « Holiday Kit » 2.0 de Kenney (www.kenney.nl), https://kenney.nl/assets/holiday-kit
 Licence : Creative Commons Zero (CC0), domaine public — https://creativecommons.org/publicdomain/zero/1.0/
 Images calculées dans Blender 5.2 (Cycles) à partir des modèles .glb du pack, fond transparent, puis réduites en 256 × 256 (WebP).
-Rien n'est dessiné à la main.
+lantern, snowman-hat
 
-present-a-cube, present-a-rectangle, present-b-cube, present-b-round, tree-decorated-snow, lantern, sock-red-cane,
-wreath-decorated, snowman-hat, candy-cane-red
-
-fond-launcher.jpg : fond calculé sous Blender pour PokéFaction (chantier Noël 2026, agent D) : nuit sur le village enneigé
+3) fond-launcher.jpg : fond calculé sous Blender pour PokéFaction (chantier Noël 2026, agent D) : nuit sur le village enneigé
 de la map, sapin, cadeaux, lanternes, Père Noël, Pikachu et Évoli en tenue de Noël. Sources et licences : rapport de l'agent D
 (sauvegardes-maj\noel-2026-12-11\D\RAPPORT.md).
 Si une version améliorée est livrée sous le même nom, la recopier ici : le launcher la prend toute seule (utils/accueil-noel.js).

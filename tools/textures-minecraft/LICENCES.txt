@@ -1,0 +1,23 @@
+Textures et modèle d'origine utilisés par tools/rendu-objets-minecraft.py (images du launcher : src/assets/images/noel/mc/)
+Vérifié le 12/12/2026 (API Modrinth project/<slug> → license.id, plus le fichier de licence du mod ou de son dépôt).
+
+festive_frenzy_*.png, festive_frenzy_present_model.json
+  Mod « Festive Frenzy » (Powercyphe, starlikestylus) — licence MIT (Modrinth : MIT ; fabric.mod.json : MIT ;
+  fichier LICENSE.txt du dépôt https://github.com/Now-this-is-crazy/Festive-Frenzy → LICENSE-festive-frenzy.txt)
+  Fichiers repris : textures/block/present/{red,green,white,golden,blue}_present.png, models/block/present.json,
+  textures/item/red_candy_cane.png, textures/block/wreath.png, textures/block/star_decoration.png
+
+christmas_delight_*.png
+  Mod « Christmas Delight » (Cat_plays_) — licence MIT (Modrinth : MIT ; fichier LICENSE_christmas-delight du jar
+  → LICENSE-christmas-delight.txt). Fichiers repris : textures/block/cinnamon_leaves.png, cinnamon_log.png, cinnamon_log_top.png
+
+rock_your_socks_off_christmas_socks.png
+  Mod « Rock Your Socks Off » (Oliver Jones) — licence MIT (Modrinth : MIT ; fichier LICENSE_rock-your-socks-off du jar
+  → LICENSE-rock-your-socks-off.txt). Fichier repris : textures/item/christmas_socks.png
+
+Écartés (licence pas claire) :
+- « Santa's Delight » (vraie chaussette de Noël et sapin en 3D) : MIT sur Modrinth, mais c'est la reprise d'un pack de données
+  d'un autre auteur (BronGhast014, « Christmas Decorations for Minecraft ») dont la licence n'est écrite nulle part, et le dépôt
+  GitHub n'a pas de fichier de licence.
+- « Tis the Season of Christmas » : ses textures sont des images de banques d'images (noms de fichiers Shutterstock).
+- « Snowy Spirit », « Macaw's Holidays », « Christmas Culinary » : tous droits réservés.
