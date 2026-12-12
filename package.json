@@ -1,7 +1,7 @@
 {
     "name": "pokefaction-launcher",
     "preductname": "PokeFaction",
-    "version": "3.7.23",
+    "version": "3.7.24",
     "versionAffichee": "1.0",
     "description": "Launcher du serveur Minecraft PokéFaction (basé sur Selvania Launcher de Luuxis)",
     "main": "src/app.js",
