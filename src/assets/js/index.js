@@ -19,7 +19,6 @@ class Splash {
         this.splashAuthor = document.querySelector(".splash-author");
         this.message = document.querySelector(".message");
         this.progress = document.querySelector(".progress");
-        this.carte = document.querySelector(".splash-bas"); // 3.7.25 : carte de progression façon Minecraft
         document.addEventListener('DOMContentLoaded', async () => {
             let databaseLauncher = new database();
             let configClient = await databaseLauncher.readData('configClient');
@@ -78,8 +77,7 @@ class Splash {
     // Ne reste jamais bloqué : sans nouvelle de la mise à jour, le launcher démarre quand même
     // (le modpack est synchronisé par le launcher lui-même, la mise à jour du launcher peut attendre).
     async checkUpdate() {
-        this.etat('recherche', 'Recherche de mise à jour');
-        this.setStatus('On regarde s\'il y a une nouvelle version…');
+        this.setStatus('Recherche de mise à jour...');
         this.veille(20000, 'Pas de réponse du serveur de mises à jour');
 
         ipcRenderer.invoke('update-app').then().catch(err => {
@@ -88,8 +86,7 @@ class Splash {
         });
 
         ipcRenderer.on('updateAvailable', (event, version) => {
-            this.etat('telechargement', 'Mise à jour trouvée !'); // 30/11 : plus de numéro affiché
-            this.setStatus('Le téléchargement commence…');
+            this.setStatus(`Mise à jour trouvée !`); // 30/11 : plus de numéro affiché
             if (os.platform() == 'win32') {
                 this.toggleProgress();
                 this.veille(45000, 'Téléchargement de la mise à jour trop lent');
@@ -99,21 +96,18 @@ class Splash {
         })
 
         ipcRenderer.on('maj-bloquee', async (event, version) => {
-            this.etat('telechargement', 'Téléchargement');
-            this.setStatus("Mise à jour automatique bloquée sur ce PC : on télécharge l'installeur.");
+            this.setStatus("La mise à jour automatique est bloquée sur ce PC.<br><span class=\"detail\">Téléchargement de l'installeur…</span>");
             if (!this.progress.classList.contains('show')) this.toggleProgress();
             this.veille(90000, "Téléchargement de l'installeur trop lent");
             const r = await ipcRenderer.invoke('maj-manuelle', version).catch(e => ({ ok: false, raison: String(e) }));
             if (this.suite) return;
             if (r.ok) {
                 clearTimeout(this.minuteur);
-                this.etat('installation', 'Installeur ouvert');
-                this.setStatus('Laisse-le faire : le launcher se rouvrira à jour.');
+                this.setStatus('Installeur ouvert : laisse-le faire.<br><span class="detail">Le launcher se ferme et se rouvrira à jour.</span>');
                 return;
             }
             clearTimeout(this.minuteur);
-            this.etat('erreur', 'Mise à jour bloquée sur ce PC');
-            this.setStatus('Antivirus ? Tu joues avec la version actuelle.');
+            this.setStatus('Mise à jour bloquée sur ce PC (antivirus ?).<br><span class="detail">Tu joues avec la version actuelle.</span>');
             setTimeout(() => this.continuer(), 2500);
         })
 
@@ -125,17 +119,14 @@ class Splash {
         ipcRenderer.on('download-progress', (event, progress) => {
             ipcRenderer.send('update-window-progress', { progress: progress.transferred, size: progress.total })
             this.setProgress(progress.transferred, progress.total);
-            this.etat('telechargement', 'Téléchargement');
-            this.setStatus('Nouvelle version du launcher : ne ferme pas cette fenêtre.');
-            this.infos(progress);
+            const mo = n => (n / 1048576).toFixed(1).replace('.', ',');
+            this.setStatus(`Téléchargement de la mise à jour : ${Math.floor(progress.percent || 0)} %<br><span class="detail">${mo(progress.transferred)} / ${mo(progress.total)} Mo</span>`);
             // Tant que ça avance, on laisse faire (45 s sans progrès = abandon)
             this.veille(45000, 'Téléchargement de la mise à jour bloqué');
         })
 
         ipcRenderer.on('update-downloaded', () => {
-            this.etat('installation', 'Installation');
-            this.setStatus('Le launcher va redémarrer tout seul.');
-            this.setProgress(1, 1);
+            this.setStatus('Installation de la mise à jour…<br><span class="detail">Le launcher va redémarrer tout seul.</span>');
             // Si l'installeur ne se lance pas (antivirus), on ne laisse pas le joueur bloqué
             this.veille(25000, "L'installation ne s'est pas lancée");
         })
@@ -151,8 +142,7 @@ class Splash {
         this.minuteur = setTimeout(() => {
             console.error(raison);
             ipcRenderer.send('maj-abandon');
-            this.etat('erreur', raison);
-            this.setStatus('Tu joues avec la version actuelle, elle se mettra à jour plus tard.');
+            this.setStatus(`${raison}.<br><span class="detail">Tu joues avec la version actuelle, elle se mettra à jour plus tard.</span>`);
             setTimeout(() => this.continuer(), 2500);
         }, ms);
     }
@@ -203,7 +193,6 @@ class Splash {
         demande.then(async res => {
             await this.animationFinie;
             if (enMaintenance(res)) {
-                this.etat('recherche', 'Serveur en maintenance');
                 this.setStatus(`${texteMaintenance(res)}<br><span class="detail">Le launcher s'ouvrira tout seul dès que c'est fini.</span>`);
                 clearTimeout(this.attenteMaintenance);
                 this.attenteMaintenance = setTimeout(() => this.maintenanceCheck(), 20000);
@@ -212,59 +201,25 @@ class Splash {
             this.startLauncher(res);
         }).catch(e => {
             console.error(e);
-            this.etat('erreur', 'Pas de connexion internet');
-            return this.shutdown("Vérifie ta connexion internet.", () => { this.etat('recherche', 'Connexion…'); this.setStatus('On réessaie…'); this.maintenanceCheck(); });
+            return this.shutdown("Aucune connexion internet détectée,<br>veuillez réessayer ultérieurement.");
         })
     }
 
     startLauncher(res) {
-        this.etat('demarrage', 'Démarrage du launcher');
-        this.setStatus('À tout de suite !');
+        this.setStatus(`Démarrage du launcher`);
         // la grande fenêtre reprend cette config au lieu de la redemander (voir launcher.js, configDuDemarrage)
         try { localStorage.setItem('pf-config-demarrage', JSON.stringify({ quand: Date.now(), config: res })) } catch { /* pas grave */ }
         ipcRenderer.send('main-window-open');
         ipcRenderer.send('update-window-close');
     }
 
-    // 3.7.25 : avec « reessayer », un bouton Réessayer arrête le compte à rebours et relance l'étape
-    shutdown(text, reessayer = null) {
-        this.setStatus(`${text}<br><span class="detail">Fermeture dans 5 s</span>`);
+    shutdown(text) {
+        this.setStatus(`${text}<br>Arrêt dans 5s`);
         let i = 4;
-        clearInterval(this.arret);
-        this.arret = setInterval(() => {
-            this.setStatus(`${text}<br><span class="detail">Fermeture dans ${i--} s</span>`);
+        setInterval(() => {
+            this.setStatus(`${text}<br>Arrêt dans ${i--}s`);
             if (i < 0) ipcRenderer.send('update-window-close');
         }, 1000);
-        const bouton = document.querySelector('.pj-reessayer');
-        if (reessayer && bouton) {
-            this.carte?.classList.add('avec-reessayer');
-            bouton.onclick = () => { clearInterval(this.arret); this.carte?.classList.remove('avec-reessayer'); reessayer(); };
-        }
-    }
-
-    // 3.7.25 : étape de la carte (recherche | telechargement | installation | demarrage | erreur), titre et objet de la case
-    etat(nom, titre) {
-        if (!this.carte) return;
-        if (this.carte.dataset.etat !== nom) {
-            this.carte.dataset.etat = nom;
-            const objet = { telechargement: 'noel/mc/cadeau-blanc.png', installation: 'noel/mc/cadeau-vert.png', demarrage: 'noel/mc/sapin.png' }[nom] || 'icon/icon.png';
-            const img = this.carte.querySelector('.pj-objet');
-            if (img && !img.src.endsWith(objet)) img.src = `assets/images/${objet}`;
-            if (nom !== 'telechargement') this.infos(null);
-        }
-        this.carte.querySelector('.pj-etape').textContent = titre;
-    }
-
-    // Quantité, vitesse et temps restant (objet « progress » d'electron-updater) ; null efface
-    infos(p) {
-        const q = this.carte?.querySelector('.pj-quantite'), v = this.carte?.querySelector('.pj-vitesse'), r = this.carte?.querySelector('.pj-reste');
-        if (!q) return;
-        const nombre = (n, max = 1) => n.toLocaleString('fr-FR', { maximumFractionDigits: max });
-        if (!p) { q.textContent = v.textContent = r.textContent = ''; return; }
-        q.textContent = p.total > 0 ? `${nombre(p.transferred / 1048576)} / ${nombre(p.total / 1048576)} Mo` : '';
-        v.textContent = p.bytesPerSecond > 0 ? `${nombre(p.bytesPerSecond / 1048576)} Mo/s` : '';
-        const reste = p.bytesPerSecond > 0 && p.total > p.transferred ? Math.round((p.total - p.transferred) / p.bytesPerSecond) : 0;
-        r.textContent = !reste ? '' : reste < 60 ? `encore ${reste} s` : `encore ${Math.floor(reste / 60)} min ${reste % 60 ? `${reste % 60} s` : ''}`.trim();
     }
 
     setStatus(text) {
@@ -278,11 +233,6 @@ class Splash {
     setProgress(value, max) {
         this.progress.value = value;
         this.progress.max = max;
-        // 3.7.25 : la barre en blocs (la balise progress reste, cachée) et le pourcentage de la carte
-        const p = max > 0 ? Math.max(0, Math.min(100, value / max * 100)) : 0;
-        this.carte?.style.setProperty('--p', `${p}%`);
-        const pc = this.carte?.querySelector('.pj-pourcent');
-        if (pc) pc.textContent = max > 1 || value > 0 ? `${Math.floor(p)} %` : '';
     }
 }
 
