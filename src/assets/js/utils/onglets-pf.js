@@ -5,6 +5,7 @@
  *  - Signaler un bug : texte + journal du jeu, envoyé au PokéFaction Panel d'Eddy (pf_signaler).
  */
 import { PokeFactionAPI } from './pokefaction-api.js';
+import { spritePf } from './saisons.js';
 const fs = require('fs');
 const path = require('path');
 const pkg = require('../package.json');
@@ -268,7 +269,7 @@ export function rendreProfil(zone, r, tete) {
     ];
     const equipe = (d.equipe || []).map(p => `
         <div class="pf-pokemon${p.shiny ? ' pf-shiny' : ''}" title="${echapper(p.nom)}${p.shiny ? ' (shiny)' : ''}">
-            <img src="${SPRITES}/${p.shiny ? 'shiny/' : ''}${Number(p.dex) || 0}.png" alt="" loading="lazy">
+            ${spritePf(p.dex, p.espece) ? `<img class="pp-sprite-pf" src="${spritePf(p.dex, p.espece)}" alt="" loading="lazy">` : `<img src="${SPRITES}/${p.shiny ? 'shiny/' : ''}${Number(p.dex) || 0}.png" alt="" loading="lazy">`}
             <span class="pf-pokemon-nom">${echapper(p.nom)}</span>
             <span class="pf-pokemon-niv">niv. ${Number(p.niveau) || 0}</span>
         </div>`).join('');

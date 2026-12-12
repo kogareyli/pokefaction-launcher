@@ -914,3 +914,6 @@
 .pf-bug-etat.pf-erreur {
     color: var(--rouge);
 }
+
+/* 3.7.30 : sprites pixel des Pokémon de PokéFaction (48 px, net) */
+.pf-pokemon img.pp-sprite-pf { width: 48px; height: 48px; image-rendering: pixelated; margin: 4px auto; }
