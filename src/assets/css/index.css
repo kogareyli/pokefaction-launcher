@@ -106,54 +106,93 @@ body.sans-neige .neige-splash { display: none; }
 .splash-author { margin: 4px 0 0; font-size: 11.5px; color: var(--neige-3); opacity: 0; transition: opacity .8s .1s; }
 .splash-message.opacity, .splash-author.opacity { opacity: 1; transform: none; }
 
+/* 3.7.25 (Eddy : « le truc des mises à jour c'est nul ») : carte façon Minecraft, comme dans le launcher : contour sombre et
+   biseau des fenêtres du jeu, case d'inventaire avec un objet, barre en blocs ; étape, %, Mo, vitesse, temps restant. Pas de lueur. */
 .splash-bas {
     width: 100%;
-    max-width: 300px;
+    max-width: 334px;
     margin-top: 16px;
-    padding: 12px 14px 14px;
-    border-radius: 14px;
-    background: rgba(12, 23, 40, .62);
-    border: 1px solid rgba(214, 228, 255, .12);
-    backdrop-filter: blur(10px);
+    padding: 11px 12px 10px;
+    border-radius: 3px;
+    background: #0f1828;
+    border: 2px solid #04080f;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .09), inset -2px -2px 0 rgba(0, 0, 0, .42), 0 12px 28px rgba(2, 8, 18, .5);
     position: relative;
+    text-align: left;
 }
-.splash-bas::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(245, 181, 12, .55), transparent); }
+.pj-tete { display: flex; align-items: center; gap: 10px; }
+.pj-case {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: #090f1a;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .6), inset -2px -2px 0 rgba(255, 255, 255, .13);
+}
+.pj-objet { width: 30px; height: 30px; object-fit: contain; }
+.pj-objet[src$="icon.png"] { width: 32px; height: 32px; image-rendering: pixelated; }
+.pj-carte[data-etat="recherche"] .pj-objet, .pj-carte[data-etat="telechargement"] .pj-objet, .pj-carte[data-etat="installation"] .pj-objet { animation: pj-objet 1.8s ease-in-out infinite alternate; }
+@keyframes pj-objet { from { transform: translateY(1px); } to { transform: translateY(-2px); } }
+.pj-titres { flex: 1; min-width: 0; }
+.pj-etape { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13.5px/1.25 'Poppins', 'Inter', sans-serif; color: var(--neige); }
 .message {
-    margin: 0 0 10px;
-    min-height: 18px;
-    font: 500 13px/1.45 'Inter', sans-serif;
-    color: var(--neige);
+    margin: 2px 0 0;
+    min-height: 16px;
+    font: 500 11.5px/1.35 'Inter', sans-serif;
+    color: var(--neige-2);
     opacity: 0;
     transition: opacity .8s;
 }
 .message.opacity { opacity: 1; }
-.message .detail { display: inline-block; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: var(--neige-2); }
-.splash-barre { position: relative; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .1); overflow: hidden; }
-.progress {
+.message .detail { display: inline-block; margin-top: 1px; font-size: 11px; font-weight: 400; color: var(--neige-3); }
+.pj-pourcent { flex: none; font: 700 19px/1 'Poppins', sans-serif; color: var(--or); font-variant-numeric: tabular-nums; }
+.splash-barre {
+    position: relative;
+    height: 14px;
+    margin-top: 10px;
+    background: #060b14;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .65), inset -2px -2px 0 rgba(255, 255, 255, .09);
+    overflow: hidden;
+}
+/* la balise progress garde la valeur (le code la lit et l'écrit) ; on dessine la barre en blocs à côté */
+.progress { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 !important; pointer-events: none; }
+.splash-remplie, .attente {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    -webkit-appearance: none;
-    appearance: none;
+    top: 3px; bottom: 3px;
+    background: linear-gradient(180deg, #ffd867 0 2px, var(--or) 2px calc(100% - 2px), #c98a00 calc(100% - 2px));
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 11px);
+}
+.splash-remplie { display: none; left: 3px; width: var(--p, 0%); width: round(down, var(--p, 0%), 11px); max-width: calc(100% - 6px); transition: width .55s var(--doux); }
+.attente { left: 3px; width: 24%; animation: attente 1.5s ease-in-out infinite alternate; }
+.progress.show ~ .attente { display: none; }
+.progress.show ~ .splash-remplie { display: block; }
+@keyframes attente { from { left: 3px; } to { left: calc(76% - 3px); } }
+.pj-bas { display: flex; gap: 12px; min-height: 0; margin-top: 7px; font: 500 11px/1.2 'Inter', sans-serif; color: var(--neige-2); font-variant-numeric: tabular-nums; }
+.pj-bas:not(:has(span:not(:empty))) { display: none; }
+.pj-bas span:empty { display: none; }
+.pj-bas .pj-reste { margin-left: auto; }
+.pj-actions { display: none; justify-content: flex-end; margin-top: 10px; }
+.pj-carte.avec-reessayer .pj-actions { display: flex; }
+.pj-reessayer {
+    height: 32px;
+    padding: 0 16px;
     border: 0;
-    background: transparent;
-    opacity: 0;
-    transition: opacity .2s;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #e04452, var(--houx));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px rgba(245, 181, 12, .35);
+    color: #fff;
+    font: 600 12.5px/1 'Poppins', sans-serif;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
 }
-.progress::-webkit-progress-bar { background: transparent; }
-.progress::-webkit-progress-value { background: linear-gradient(90deg, #d99a06, var(--or)); border-radius: 6px; transition: width .3s; }
-.progress.show { opacity: 1; }
-.attente {
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 32%;
-    border-radius: 6px;
-    background: linear-gradient(90deg, transparent, rgba(244, 247, 252, .8), transparent);
-    animation: attente 1.4s ease-in-out infinite;
-}
-.progress.show + .attente { display: none; }
-@keyframes attente { from { left: -32%; } to { left: 100%; } }
+.pj-reessayer:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+/* erreur : contour rouge, objet éteint */
+.pj-carte[data-etat="erreur"] { border-color: #3d0a10; box-shadow: inset 2px 2px 0 rgba(255, 140, 150, .12), inset -2px -2px 0 rgba(0, 0, 0, .42), 0 12px 28px rgba(2, 8, 18, .5); }
+.pj-carte[data-etat="erreur"] .pj-case { box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .6), inset -2px -2px 0 rgba(201, 48, 62, .55); }
+.pj-carte[data-etat="erreur"] .pj-objet { filter: grayscale(1) brightness(.8); }
+.pj-carte[data-etat="erreur"] .pj-etape { color: #ffb3ba; white-space: normal; }
+.pj-carte[data-etat="erreur"] .splash-barre, .pj-carte[data-etat="erreur"] .pj-pourcent { display: none; }
 .download-update {
     display: inline-flex;
     align-items: center;
@@ -169,7 +208,7 @@ body.sans-neige .neige-splash { display: none; }
     -webkit-app-region: no-drag;
 }
 
-/* cadeaux posés sur la neige (rendus des modèles libres Kenney Holiday Kit, CC0) */
+/* cadeaux posés sur la neige (3.7.25 : objets façon Minecraft, rendus depuis des mods MIT : voir images/noel/LICENCE-IMAGES.txt) */
 .splash-cadeaux { position: absolute; left: 0; right: 0; bottom: 28px; height: 100px; pointer-events: none; }
 .splash-cadeaux img { position: absolute; bottom: 0; filter: drop-shadow(0 6px 8px rgba(10, 20, 40, .45)); opacity: 0; animation: pose .7s var(--doux) forwards; }
 .sc-1 { width: 58px; left: 30px; animation-delay: .5s !important; }

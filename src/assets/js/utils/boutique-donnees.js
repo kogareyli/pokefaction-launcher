@@ -53,9 +53,9 @@ export const avantagesNote = 'Des avantages modérés : un joueur gratuit n’es
 
 /** Nouveautés de l'accueil (colonne de droite) : des offres et nouveautés réelles, avec leur page. */
 export const nouveautesAccueil = [
-    { titre: 'Passe Premium', texte: 'Une récompense de Noël en décembre', image: 'assets/images/noel/present-a-cube.webp', aller: 'boutique', bouton: 'Voir' },
-    { titre: 'Calendrier de l’Avent', texte: 'Une case à ouvrir chaque jour jusqu’au 24', image: 'assets/images/noel/sock-red-cane.webp', aller: 'avent', bouton: 'Ouvrir' },
-    { titre: 'Pokémon en tenue de Noël', texte: 'Tout décembre, une tenue par espèce', image: 'assets/images/noel/wreath-decorated.webp', url: `${SITE}/decouvrir`, bouton: 'Découvrir' },
+    { titre: 'Passe Premium', texte: 'Une récompense de Noël en décembre', image: 'assets/images/noel/mc/cadeau-rouge.png', aller: 'boutique', bouton: 'Voir' },
+    { titre: 'Calendrier de l’Avent', texte: 'Une case à ouvrir chaque jour jusqu’au 24', image: 'assets/images/noel/mc/chaussettes.png', aller: 'avent', bouton: 'Ouvrir' },
+    { titre: 'Pokémon en tenue de Noël', texte: 'Tout décembre, une tenue par espèce', image: 'assets/images/noel/mc/couronne.png', url: `${SITE}/decouvrir`, bouton: 'Découvrir' },
 ];
 
 export const euros = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')) + ' €';

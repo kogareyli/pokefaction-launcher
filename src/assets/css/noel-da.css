@@ -1131,3 +1131,204 @@ body.fond-calcule .connexion-titre { margin: 0 0 4px; font-size: 24px; }
     .pb-vedette { min-height: 0; padding: 14px 20px 14px 6px; grid-template-columns: 220px 1fr; }
     .pb-vedette-images { height: 150px; transform: scale(.8); transform-origin: left center; }
 }
+
+/* ------------------------------------------------------------------ 3.7.25 */
+/* Réseaux à la place des photos (Eddy : « enlève "Sur le serveur" et les images, mets les Discord, TikTok et tout ici »).
+   Gros boutons aux couleurs de chaque réseau, un peu de neige posée sur le haut, comme les cartes de l'accueil. */
+.hn-titre-reseaux { margin-top: 8px; }
+.hn-reseaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; padding-top: 3px; }
+.hn-reseau {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 70px;
+    padding: 12px 12px 10px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 14px;
+    background: var(--teinte);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 8px 18px rgba(2, 8, 18, .35);
+    transition: transform .2s var(--doux), filter .2s var(--doux), box-shadow .2s var(--doux);
+}
+.hn-reseau::before { /* neige posée sur le bouton */
+    content: "";
+    position: absolute;
+    left: 8px; right: 8px; top: -4px;
+    height: 8px;
+    border-radius: 8px 8px 5px 5px;
+    background: linear-gradient(180deg, #ffffff, #dfe9f6);
+    box-shadow: 0 1px 2px rgba(2, 8, 18, .25);
+    pointer-events: none;
+}
+.hn-reseau::after { /* deux petites coulures de neige */
+    content: "";
+    position: absolute;
+    top: 2px; left: 22%;
+    width: 52%; height: 6px;
+    background: radial-gradient(circle at 4px 1px, #e9f0fa 3px, transparent 3.5px) 0 0 / 50% 6px repeat-x;
+    pointer-events: none;
+}
+.hn-reseau:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 12px 22px rgba(2, 8, 18, .42); }
+.hn-reseau:active { transform: translateY(0); }
+.hn-reseau:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.hn-reseau-logo { flex: none; width: 34px; height: 34px; display: grid; place-items: center; }
+.hn-reseau-logo svg { width: 30px; height: 30px; fill: #fff; overflow: visible; }
+.hn-reseau-logo img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.hn-reseau span { display: flex; flex-direction: column; min-width: 0; }
+.hn-reseau b { font: 700 14.5px/1.15 var(--titre); letter-spacing: .01em; }
+.hn-reseau small { margin-top: 2px; font: 500 11px/1.25 'Inter', sans-serif; color: rgba(255, 255, 255, .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hn-discord { --teinte: linear-gradient(180deg, #6872f5, #4f5ae6); }
+.hn-tiktok { --teinte: linear-gradient(180deg, #1b1b22, #0b0b0f); }
+.hn-tiktok .tt-bleu { fill: #25f4ee; transform: translate(-1.2px, -1px); }
+.hn-tiktok .tt-rose { fill: #fe2c55; transform: translate(1.2px, 1px); }
+.hn-site { --teinte: linear-gradient(180deg, var(--houx-clair), var(--houx-fonce)); }
+.hn-wiki { --teinte: linear-gradient(180deg, #3a9a70, #23704e); }
+.hn-wiki .hn-reseau-logo svg { fill: none; stroke: #fff; }
+@media (max-height: 700px) { /* petite fenêtre : une rangée de quatre logos (bulle = le nom) */
+    .hn-titre-reseaux { display: none; }
+    .hn-reseaux { grid-template-columns: repeat(4, 1fr); padding-top: 6px; }
+    .hn-reseau { min-height: 46px; padding: 8px; justify-content: center; }
+    .hn-reseau span { display: none; }
+}
+
+/* Le « petit bug noir » en allant sur la Boutique (Eddy) : le lecteur YouTube est une fenêtre à part (iframe d'un autre processus) ;
+   il ne suit pas le fondu de la page d'accueil et restait en noir juste sous « Ce soir sur le serveur » pendant le changement de page.
+   Il disparaît donc tout de suite quand on quitte l'accueil (il est déjà mis en pause à ce moment-là : règles YouTube respectées). */
+body:not([data-panel="home"]) .musique-noel { visibility: hidden !important; opacity: 0 !important; transition: none !important; }
+
+/* Objets de Noël façon Minecraft (images/noel/mc, calculées depuis des modèles du jeu) : ombre au sol plus nette, comme un bloc posé */
+img[src*="noel/mc/"] { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .38)); }
+.hn-avent-cadeau { width: 62px; height: 62px; }
+
+/* Profil : le skin en 3D (utils/skin-3d.js), qu'on fait tourner en le faisant glisser */
+.pp-skin-3d { display: block; width: 300px; height: 330px; cursor: grab; touch-action: none; }
+.pp-skin-3d:active { cursor: grabbing; }
+.pp-deco { pointer-events: none; }
+.pp-scene::after { /* petite aide sous le personnage */
+    content: "Fais glisser pour le tourner";
+    position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%);
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(4, 10, 20, .45); color: var(--neige-3);
+    font: 500 10.5px/1.3 'Inter', sans-serif; white-space: nowrap; pointer-events: none;
+}
+.pp-scene:not(:has(.pp-skin-3d))::after { display: none; }
+
+/* ------------------------------------------------------------------ 3.7.25 : carte de progression façon Minecraft
+   (Eddy : « le truc des mises à jour c'est nul, c'est vraiment laid »). Posée sur la barre du bas, au centre : contour sombre
+   et biseau comme les fenêtres du jeu, case d'inventaire avec un objet, barre en blocs, 4 étapes. Pas de lueur. */
+.home .hn-centre:has(> .pj-carte[style*="block"]) { position: static; }
+.home .hn-barre .info-starting-game.pj-carte {
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    width: 468px;
+    padding: 12px 14px 11px !important;
+    translate: -50% 0;
+    text-align: left;
+    background: #0f1828 !important;
+    border: 2px solid #04080f !important;
+    border-radius: 3px;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .09), inset -2px -2px 0 rgba(0, 0, 0, .42), 0 14px 32px rgba(2, 8, 18, .55) !important;
+    z-index: 3;
+    animation: pj-entree .45s var(--doux) both !important;
+}
+@keyframes pj-entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pj-tete { display: flex; align-items: center; gap: 12px; }
+.pj-case {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: #090f1a;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .6), inset -2px -2px 0 rgba(255, 255, 255, .13);
+}
+.pj-objet { width: 34px; height: 34px; object-fit: contain; }
+.pj-objet[src$="icon.png"] { width: 32px; height: 32px; image-rendering: pixelated; }
+.pj-carte[data-etat="verification"] .pj-objet,
+.pj-carte[data-etat="telechargement"] .pj-objet,
+.pj-carte[data-etat="launcher"] .pj-objet,
+.pj-carte[data-etat="installation"] .pj-objet { animation: pj-objet 1.8s ease-in-out infinite alternate; }
+@keyframes pj-objet { from { transform: translateY(1px); } to { transform: translateY(-2px); } }
+.pj-titres { flex: 1; min-width: 0; }
+.pj-titre-ligne { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.pj-etape { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 14.5px/1.25 var(--titre); color: var(--neige); }
+.pj-pas { display: flex; flex: none; gap: 3px; }
+.pj-pas i { width: 8px; height: 8px; background: rgba(255, 255, 255, .14); box-shadow: inset -1px -1px 0 rgba(0, 0, 0, .35); }
+.pj-pas i.fait { background: var(--or); }
+.pj-pas i.encours { background: var(--or); animation: pj-pas 1.1s ease-in-out infinite alternate; }
+@keyframes pj-pas { to { opacity: .35; } }
+.pj-etape-num { flex: none; font: 500 11px/1 'Inter', sans-serif; color: var(--neige-3); white-space: nowrap; }
+.pj-carte.pj-sans-pas .pj-pas { display: none; }
+.home .hn-barre .pj-carte .info-starting-game-text { display: block; margin-top: 3px; font: 500 12.5px/1.35 'Inter', sans-serif; color: var(--neige-2); }
+.home .hn-barre .pj-carte .info-pourcent { flex: none; min-width: 58px; text-align: right; font: 700 22px/1 var(--titre); color: var(--or); font-variant-numeric: tabular-nums; }
+.home .hn-barre .pj-carte .barre {
+    margin-top: 11px;
+    height: 16px;
+    border-radius: 0;
+    background: #060b14 !important;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .65), inset -2px -2px 0 rgba(255, 255, 255, .09) !important;
+}
+.home .hn-barre .pj-carte .barre-remplie {
+    left: 3px;
+    top: 3px;
+    bottom: 3px;
+    width: var(--p, 0%);
+    width: round(down, var(--p, 0%), 11px); /* blocs entiers, comme une barre du jeu */
+    max-width: calc(100% - 6px);
+    border-radius: 0;
+    background: linear-gradient(180deg, #ffd867 0 2px, var(--or) 2px calc(100% - 2px), #c98a00 calc(100% - 2px)) !important;
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 11px);
+    transition: width .55s var(--doux);
+}
+.home .hn-barre .pj-carte .barre.attente .barre-remplie { width: 22%; animation: pj-attente 1.5s ease-in-out infinite alternate; transition: none; }
+@keyframes pj-attente { from { left: 3px; } to { left: calc(78% - 3px); } }
+.home .hn-barre .pj-carte[data-etat="termine"] .barre .barre-remplie { left: 3px; width: 100%; animation: none; }
+.pj-bas { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 15px; margin-top: 8px; font: 500 11.5px/1.25 'Inter', sans-serif; color: var(--neige-3); }
+.pj-bas:has(.pj-fichier:empty):not(:has(.pj-infos > span:not(:empty))) { display: none; } /* rien à dire : pas de ligne vide */
+.pj-fichier { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-infos { display: flex; flex: none; gap: 12px; color: var(--neige-2); font-variant-numeric: tabular-nums; }
+.pj-infos span:empty { display: none; }
+.pj-actions { display: none; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.pj-actions button { height: 34px; padding: 0 16px; border-radius: 4px; font-size: 13px; }
+/* erreur : contour rouge, message sur deux lignes, Réessayer / Fermer */
+.home .hn-barre .pj-carte[data-etat="erreur"] { border-color: #3d0a10 !important; box-shadow: inset 2px 2px 0 rgba(255, 140, 150, .12), inset -2px -2px 0 rgba(0, 0, 0, .42), 0 14px 32px rgba(2, 8, 18, .55) !important; }
+.pj-carte[data-etat="erreur"] .pj-case { box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .6), inset -2px -2px 0 rgba(201, 48, 62, .55); }
+.pj-carte[data-etat="erreur"] .pj-objet { filter: grayscale(1) brightness(.8); }
+.pj-carte[data-etat="erreur"] .pj-etape { color: #ffb3ba; }
+.home .hn-barre .pj-carte[data-etat="erreur"] .info-starting-game-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--neige); }
+.pj-carte[data-etat="erreur"] .barre, .pj-carte[data-etat="erreur"] .pj-bas, .pj-carte[data-etat="erreur"] .info-pourcent { display: none !important; }
+.pj-carte[data-etat="erreur"] .pj-actions { display: flex; }
+/* petite fenêtre (ou pas assez large) : la carte tient dans la barre du bas, pour ne toucher ni le lecteur de musique ni les
+   tuiles de droite. Même contenu sur trois lignes à côté de la case ; la phrase n'est montrée qu'en cas d'erreur. */
+@media (max-height: 700px), (max-width: 1250px) {
+    .home .hn-barre .info-starting-game.pj-carte[style*="block"] {
+        display: grid !important;
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        grid-template-areas: "case titre pc" "case barre barre" "case bas bas";
+        column-gap: 11px;
+        align-items: center;
+        bottom: 5px;
+        padding: 7px 12px 7px 10px !important;
+    }
+    .pj-tete, .pj-titres { display: contents; }
+    .pj-case { grid-area: case; width: 38px; height: 38px; }
+    .pj-objet { width: 28px; height: 28px; }
+    .pj-objet[src$="icon.png"] { width: 32px; height: 32px; }
+    .pj-titre-ligne { grid-area: titre; }
+    .pj-etape { font-size: 13.5px; }
+    .pj-etape-num { display: none; }
+    .home .hn-barre .pj-carte .info-starting-game-text { display: none; }
+    .home .hn-barre .pj-carte .info-pourcent { grid-area: pc; min-width: 0; font-size: 17px; }
+    .home .hn-barre .pj-carte .barre { grid-area: barre; height: 14px; margin-top: 5px; }
+    .pj-bas { grid-area: bas; margin-top: 5px; font-size: 11px; min-height: 0; }
+    /* erreur : titre et message à gauche, Réessayer / Fermer à droite */
+    .home .hn-barre .info-starting-game.pj-carte[data-etat="erreur"][style*="block"] { grid-template-areas: "case titre actions" "case msg actions"; row-gap: 2px; }
+    .home .hn-barre .pj-carte[data-etat="erreur"] .info-starting-game-text { display: -webkit-box; grid-area: msg; margin: 0; font-size: 11.5px; line-height: 1.3; }
+    .pj-actions { grid-area: actions; margin: 0 0 0 4px; }
+    .pj-actions button { height: 32px; padding: 0 13px; }
+}

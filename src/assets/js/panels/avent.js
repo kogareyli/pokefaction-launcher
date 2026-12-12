@@ -6,7 +6,7 @@
 import { changePanel } from '../utils.js';
 import { etatAvent, dateLisible, marquerVu, majPastilles, RATTRAPAGE } from '../utils/avent.js';
 
-const CADEAUX = ['present-a-cube', 'present-b-cube', 'present-a-rectangle', 'present-b-round'];
+const CADEAUX = ['cadeau-rouge', 'cadeau-vert', 'cadeau-blanc', 'cadeau-or']; // 3.7.25 : cadeaux carrés façon Minecraft (images/noel/mc)
 
 export default class Avent {
     static id = 'avent';
@@ -50,7 +50,7 @@ export default class Avent {
                 classe = rattrapable ? 'passee rattrapable' : 'passee';
                 detail = rattrapable ? 'Se rattrape' : 'Passée';
             }
-            const image = n === jour ? `<img src="assets/images/noel/${CADEAUX[n % CADEAUX.length]}.webp" alt="">` : '';
+            const image = n === jour ? `<img src="assets/images/noel/mc/${CADEAUX[n % CADEAUX.length]}.png" alt="">` : '';
             cases.push(`<div class="pa-case ${classe}" role="listitem" title="${dateLisible(n)} : ${detail}">${image}<b>${n}</b><span>${detail}</span></div>`);
         }
         this.grille.innerHTML = cases.join('');
