@@ -1,0 +1,32 @@
+[
+ {
+  "path": "mods/fabric-api-0.116.9+1.21.1.jar",
+  "size": 2425600,
+  "hash": "e41cb63b923a6064021c5a30afa4e844b82ca6e9",
+  "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/yGAe1owa/fabric-api-0.116.9%2B1.21.1.jar"
+ },
+ {
+  "path": "mods/corner-entity-2.0.0+1.21.1.jar",
+  "size": 2657064,
+  "hash": "697f2da43daca1de85552874abd0a3350c4e689b",
+  "url": "https://cdn.modrinth.com/data/OgLaprYY/versions/4X0FgsDk/corner-entity-2.0.0%2B1.21.1.jar"
+ },
+ {
+  "path": "mods/sound-physics-remastered-fabric-1.21.1-1.5.5.jar",
+  "size": 208729,
+  "hash": "af3e76f92b6de5aa5c8df8a5d41a6dec7fae4d90",
+  "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/6O6AtcYQ/sound-physics-remastered-fabric-1.21.1-1.5.5.jar"
+ },
+ {
+  "path": "mods/roue-717ab8a6.jar",
+  "size": 1411583,
+  "hash": "717ab8a69936546f37f4030ada1392288934d0fc",
+  "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files-roue/mods/roue-717ab8a6.jar"
+ },
+ {
+  "path": "options.txt",
+  "size": 3401,
+  "hash": "82dc416680a5c79bd581e5eef408e8e1b41a5b08",
+  "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files-roue/options.txt?v=82dc4166"
+ }
+]
