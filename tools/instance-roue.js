@@ -12,7 +12,7 @@ const SORTIE = path.join(RACINE, 'web', 'files-roue');
 const BRUT = 'https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files-roue/';
 const JAR = process.argv[2] || 'C:/Users/koga/Desktop/Travail/Game Design/mod-roue/build/libs/roue-1.0.0.jar';
 const ADRESSE = 'dedication-legends.tun.ply.gg', PORT = 51933;
-const JOUEURS = ['Starless_Kirito', 'xkeijiro', 'kxjiro', 'congoglisse'];
+const JOUEURS = ['Starless_Kirito', 'starless_kirito', 'koga', 'xkeijiro', 'kxjiro', 'congoglisse'];
 
 const MODRINTH = [
     { path: 'mods/fabric-api-0.116.9+1.21.1.jar', size: 2425600, hash: 'e41cb63b923a6064021c5a30afa4e844b82ca6e9',
@@ -46,8 +46,9 @@ j['PokeFaction-Test'] = {
     verify: true,
     // ce que le jeu écrit lui-même (mondes, captures, réglages, ticket…) n'est jamais effacé ; les mods en trop, si
     ignored: [...new Set([...pf.ignored, 'roue'])].filter(p => p !== 'options.txt'),
-    // jamais choisie toute seule : seulement par la case cachée ; la liste blanche = les comptes qui peuvent appuyer sur Jouer
-    whitelistActive: true,
+    // jamais choisie toute seule : seulement par la case cachée (case_visible). Pas de liste blanche ici : elle compare le
+    // pseudo à la majuscule près et renvoyait Eddy sur PokéFaction ; c'est le serveur qui filtre (whitelist.json)
+    whitelistActive: false,
     whitelist: JOUEURS,
     status: { nameServer: 'La Roue', ip: ADRESSE, port: PORT },
     jvm_args: [...(pf.jvm_args || [])],

@@ -658,9 +658,11 @@
             "shaderpacks/COBBLEVERSE - Shaders (High Quality).txt",
             "roue"
         ],
-        "whitelistActive": true,
+        "whitelistActive": false,
         "whitelist": [
             "Starless_Kirito",
+            "starless_kirito",
+            "koga",
             "xkeijiro",
             "kxjiro",
             "congoglisse"
@@ -682,6 +684,8 @@
         "sous_titre": "La Roue",
         "case_visible": [
             "Starless_Kirito",
+            "starless_kirito",
+            "koga",
             "xkeijiro",
             "kxjiro",
             "congoglisse"
