@@ -6,6 +6,7 @@
  */
 import { PokeFactionAPI } from './pokefaction-api.js';
 import { spritePf } from './sprites-pf.js';
+import { MODES_GRAPHIQUES, choisirModeAuto } from './graphismes.js';
 const fs = require('fs');
 const path = require('path');
 const pkg = require('../package.json');
@@ -29,33 +30,9 @@ function ilYA(ms) {
 }
 
 // ---------------------------------------------------------------- Graphismes
-export const MODES_GRAPHIQUES = {
-    // 11/12 (optimisation, PC faibles) : en plus, 60 images/s au plus sans synchronisation verticale (avec elle, une carte faible
-    // qui passe sous 60 tombe d’un coup à 30) et pas de flou derrière les menus (lourd pour une carte graphique intégrée)
-    faible: {
-        options: { renderDistance: '8', simulationDistance: '6', graphicsMode: '0', particles: '2', entityDistanceScaling: '0.75',
-            renderClouds: '"false"', ao: 'false', biomeBlendRadius: '0', entityShadows: 'false',
-            maxFps: '60', enableVsync: 'false', menuBackgroundBlurriness: '0' },
-        shaders: false
-    },
-    equilibre: {
-        options: { renderDistance: '12', simulationDistance: '8', graphicsMode: '1', particles: '1', entityDistanceScaling: '1.0',
-            renderClouds: '"fast"', ao: 'true', biomeBlendRadius: '2', entityShadows: 'true',
-            maxFps: '260', enableVsync: 'true', menuBackgroundBlurriness: '5' }, // 11/12 : valeurs du modpack (retour depuis « PC faible »)
-        shaders: false
-    },
-    beau: {
-        options: { renderDistance: '14', simulationDistance: '8', graphicsMode: '1', particles: '0', entityDistanceScaling: '1.25',
-            renderClouds: '"true"', ao: 'true', biomeBlendRadius: '5', entityShadows: 'true',
-            maxFps: '260', enableVsync: 'true', menuBackgroundBlurriness: '5' }, // 11/12 : valeurs du modpack (retour depuis « PC faible »)
-        shaders: true
-    }
-};
+// 3.7.32 : préréglages et choix du mode auto dans graphismes.js (module pur, testé)
+export { MODES_GRAPHIQUES, choisirModeAuto };
 
-/**
- * 6.4 (Eddy : « mets les réglages auto pour que les joueurs aient les trucs beaux ») : mode « auto » = le launcher regarde la
- * carte graphique (nom donné par WebGL) et la mémoire : bonne carte → « beau » (shaders), moyenne → « équilibré », sinon « faible ».
- */
 export function modeAuto() {
     let carte = '';
     try {
@@ -64,11 +41,7 @@ export function modeAuto() {
         carte = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '').toLowerCase();
     } catch { /* pas de WebGL */ }
     const memoire = require('os').totalmem() / 1024 ** 3;
-    let mode = 'faible';
-    if (/rtx|gtx ?(10[6-8]0|16[5-6]0|titan)|rx ?([5-7]\d{3})|radeon pro|arc ?a[57]/.test(carte)) mode = 'beau';
-    else if (/geforce|gtx|quadro|radeon rx|rx ?\d{3}|radeon r9|iris(\(r\))? xe|arc|radeon\(tm\) graphics|radeon graphics|780m|680m/.test(carte)) mode = 'equilibre';
-    if (memoire < 8 && mode === 'beau') mode = 'equilibre';
-    if (memoire < 6) mode = 'faible';
+    const mode = choisirModeAuto(carte, memoire);
     console.log('[graphismes] auto :', carte || '(inconnue)', Math.round(memoire) + ' Go', '→', mode);
     return mode;
 }

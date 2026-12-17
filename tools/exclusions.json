@@ -1,6 +1,7 @@
 {
     "_explication": "Fichiers de l'instance CurseForge que « Envoyer mes modifs » n'envoie jamais (et ne retire jamais du launcher). Un chemin qui finit par / = tout le dossier.",
     "_serveur_seul": "v57 (perf) : C2ME, WorldEdit et Chunky ne servent qu'au serveur. Retirés du pack joueur ; exclus ici pour qu'« Envoyer mes modifs » ne les remette pas dans le launcher. Le serveur les garde (un chemin exclu n'est jamais ni envoyé ni retiré du serveur). ATTENTION pour changer de version d'un de ces 3 mods : mettre le nouveau nom ici à la place de l'ancien ET remplacer le jar à la main dans mods/ du serveur, sinon le nouveau partirait chez les joueurs et l'ancien resterait sur le serveur à côté du nouveau.",
+    "_v71_pack_allege": "3.7.32 (Eddy 17/12 : « trop de mods, ça bloque beaucoup de joueurs ») : mods visuels lourds ou inutiles, côté joueur seulement (aucun bloc, objet ni créature), retirés du launcher. Exclus ici pour qu'« Envoyer mes modifs » ne les remette pas depuis l'instance CurseForge. Le serveur garde ses jars (sans effet pour la connexion). Glowing Trim Armors : pack OptiFine CIT qui ne marchait pas (aucun mod CIT dans le pack). Détail : sauvegardes-maj/v71-mods.md.",
     "chemins": [
         "resourcepacks/COBBLEVERSE Soundtrack.zip",
         "shaderpacks/COBBLEVERSE - Shaders/",
@@ -9,6 +10,28 @@
         "config/pokefaction/",
         "mods/c2me-fabric-mc1.21.1-0.4.0-alpha.0.23.jar",
         "mods/worldedit-mod-7.3.8.jar",
-        "mods/Chunky-Fabric-1.4.23.jar"
+        "mods/Chunky-Fabric-1.4.23.jar",
+        "mods/EuphoriaPatcher-1.9.3-r5.8.1-fabric.jar",
+        "mods/soundsbegone-fabric-1.5.2+mc1.21.jar",
+        "mods/sound-physics-remastered-fabric-1.21.1-1.5.1.jar",
+        "mods/particlerain-4.0.0-beta.10+1.21.1-fabric.jar",
+        "mods/fallingleaves-1.17.1+1.21.1.jar",
+        "mods/wakes-0.4.1+1.21.1.jar",
+        "mods/visuality-0.7.7+1.21.jar",
+        "mods/lambdynamiclights-4.8.11+1.21.1.jar",
+        "mods/eating-animation-1.21+1.9.72.jar",
+        "mods/notenoughanimations-fabric-1.12.4-mc1.21.1.jar",
+        "mods/waveycapes-fabric-1.11.3-mc1.21.1.jar",
+        "mods/BetterF3-11.0.3-Fabric-1.21.1.jar",
+        "mods/brb-1.10.0-rc5+1.21.jar",
+        "mods/StackDeobfuscatorFabric-1.4.3+08e71cc.jar",
+        "resourcepacks/Glowing Trim Armors MG-5.0.zip",
+        "config/brb.toml",
+        "config/euphoria_patcher/",
+        "config/notenoughanimations.json",
+        "config/particlerain/",
+        "config/sound_physics_remastered/",
+        "config/stackdeobf.json",
+        "config/soundsbegone.json"
     ]
 }
