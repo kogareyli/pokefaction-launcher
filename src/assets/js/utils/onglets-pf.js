@@ -5,7 +5,7 @@
  *  - Signaler un bug : texte + journal du jeu, envoyé au PokéFaction Panel d'Eddy (pf_signaler).
  */
 import { PokeFactionAPI } from './pokefaction-api.js';
-import { spritePf } from './saisons.js';
+import { spritePf } from './sprites-pf.js';
 const fs = require('fs');
 const path = require('path');
 const pkg = require('../package.json');

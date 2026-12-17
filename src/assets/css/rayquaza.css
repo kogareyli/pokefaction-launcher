@@ -888,3 +888,6 @@ body.instance-fermee .maj-btn { display: none; }
 .accueil-fermee[hidden] { display: none; }
 
 .rail-test img { width: 30px; height: 30px; object-fit: contain; }
+
+/* 3.7.31 : détail technique sous le message d'erreur clair (launcher qui n'arrive pas à joindre PokéFaction) */
+.popup-detail { display: inline-block; margin-top: 8px; font-size: 12px; color: rgba(242, 242, 240, .55); }

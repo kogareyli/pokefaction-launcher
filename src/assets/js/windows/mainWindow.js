@@ -49,8 +49,7 @@ function createWindow() {
         show: false,
         webPreferences: {
             contextIsolation: false,
-            nodeIntegration: true,
-            autoplayPolicy: 'no-user-gesture-required' // 3.7.18 : musique de Noël de l’accueil
+            nodeIntegration: true
         },
     });
     Menu.setApplicationMenu(null);
