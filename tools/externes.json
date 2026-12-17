@@ -30,12 +30,6 @@
   "url": "https://edge.forgecdn.net/files/7952/421/rctapi-fabric-1.21.1-0.15.2-beta.jar"
  },
  {
-  "path": "mods/notenoughanimations-fabric-1.12.4-mc1.21.1.jar",
-  "size": 1948132,
-  "hash": "96c0939713956165b31bb65d8416770a21ea52ef",
-  "url": "https://edge.forgecdn.net/files/8274/906/notenoughanimations-fabric-1.12.4-mc1.21.1.jar"
- },
- {
   "path": "mods/configurable-3.5.2+1.21.1-fabric.jar",
   "size": 545247,
   "hash": "2c7302944b3dbdb7a20ebdba8425ccae52f7f46a",
@@ -138,12 +132,6 @@
   "url": "https://edge.forgecdn.net/files/5794/349/libjf-3.17.3.jar"
  },
  {
-  "path": "mods/BetterF3-11.0.3-Fabric-1.21.1.jar",
-  "size": 1810710,
-  "hash": "22442f5594bd537ab603cb36fba70363ebb7992a",
-  "url": "https://edge.forgecdn.net/files/5873/256/BetterF3-11.0.3-Fabric-1.21.1.jar"
- },
- {
   "path": "mods/huge-structure-blocks-fabric-1.1.6.jar",
   "size": 100230,
   "hash": "e47182aa7c96a04e79eab7db8851f4d7615d3f40",
@@ -214,12 +202,6 @@
   "size": 7127377,
   "hash": "a9579fecd7ed429c282be21d5c921d220197acc6",
   "url": "https://edge.forgecdn.net/files/6330/32/handcrafted-fabric-1.21.1-4.0.3.jar"
- },
- {
-  "path": "mods/StackDeobfuscatorFabric-1.4.3+08e71cc.jar",
-  "size": 321213,
-  "hash": "c36982af69e6d9d9dbac52e4d6c43e8a64fc6163",
-  "url": "https://edge.forgecdn.net/files/5511/110/StackDeobfuscatorFabric-1.4.3%2B08e71cc.jar"
  },
  {
   "path": "resourcepacks/Cobblemon Classic Grass Pack v1.0 MC1.21.1.zip",
@@ -414,12 +396,6 @@
   "url": "https://edge.forgecdn.net/files/5592/999/interactic-0.2.3%2B1.21.jar"
  },
  {
-  "path": "mods/EuphoriaPatcher-1.9.3-r5.8.1-fabric.jar",
-  "size": 4296552,
-  "hash": "2a596436fca404cf497c1e9228d6cd9748d1fbf2",
-  "url": "https://edge.forgecdn.net/files/8177/593/EuphoriaPatcher-1.9.3-r5.8.1-fabric.jar"
- },
- {
   "path": "mods/iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
   "size": 2791343,
   "hash": "6776c0340845887477bfa463acc736ce7fcb6de5",
@@ -588,12 +564,6 @@
   "url": "https://edge.forgecdn.net/files/8480/674/c2me-fabric-mc1.21.1-0.4.0-alpha.0.23.jar"
  },
  {
-  "path": "mods/sound-physics-remastered-fabric-1.21.1-1.5.1.jar",
-  "size": 205671,
-  "hash": "07d9f758338ad5be38b7fa1eb32c71a7c4840ea0",
-  "url": "https://edge.forgecdn.net/files/7032/249/sound-physics-remastered-fabric-1.21.1-1.5.1.jar"
- },
- {
   "path": "mods/cobblenav-fabric-2.3.3.jar",
   "size": 1090821,
   "hash": "63681a16bc562089329533686fcc60e7bb7cd63d",
@@ -672,22 +642,10 @@
   "url": "https://edge.forgecdn.net/files/7966/155/forgivingvoid-fabric-1.21.1-21.1.7.jar"
  },
  {
-  "path": "mods/brb-1.10.0-rc5+1.21.jar",
-  "size": 1213168,
-  "hash": "5831fc725b9834cef7b445913a701310536b17ab",
-  "url": "https://edge.forgecdn.net/files/5512/414/brb-1.10.0-rc5%2B1.21.jar"
- },
- {
   "path": "resourcepacks/Cobblemon 3D Poké Rods 1.0.zip",
   "size": 167546,
   "hash": "c5a92bf0d82abba72eb3a93f6e8bd40560d1c247",
   "url": "https://edge.forgecdn.net/files/6060/565/Cobblemon%203D%20Pok%C3%A9%20Rods%201.0.zip"
- },
- {
-  "path": "mods/soundsbegone-fabric-1.5.2+mc1.21.jar",
-  "size": 6151935,
-  "hash": "3ef45517426b434a2ef6092559c494a67ee1aff9",
-  "url": "https://edge.forgecdn.net/files/8312/695/soundsbegone-fabric-1.5.2%2Bmc1.21.jar"
  },
  {
   "path": "mods/BetterThirdPerson-Fabric-1.21-1.9.0.jar",
@@ -742,12 +700,6 @@
   "size": 195505,
   "hash": "e3a5a514bbcc18e2c4e3bc251eb9f48e64217405",
   "url": "https://edge.forgecdn.net/files/5905/997/AdvancementPlaques-1.21.1-fabric-1.6.8.jar"
- },
- {
-  "path": "mods/particlerain-4.0.0-beta.10+1.21.1-fabric.jar",
-  "size": 608651,
-  "hash": "348a457458609372069b4101a6c88a12b55211a7",
-  "url": "https://edge.forgecdn.net/files/8055/418/particlerain-4.0.0-beta.10%2B1.21.1-fabric.jar"
  },
  {
   "path": "mods/Debugify-1.21.1+1.0.jar",
@@ -978,12 +930,6 @@
   "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/U5tvqtlF/skinlayers3d-fabric-1.11.4-mc1.21.1.jar"
  },
  {
-  "path": "mods/waveycapes-fabric-1.11.3-mc1.21.1.jar",
-  "size": 1782952,
-  "hash": "c51800ebca81b48604071e31dcaa7043d4cc2272",
-  "url": "https://cdn.modrinth.com/data/kYuIpRLv/versions/NuT1fOdy/waveycapes-fabric-1.11.3-mc1.21.1.jar"
- },
- {
   "path": "mods/xaeroworldmap-fabric-1.21.1-1.47.0.jar",
   "size": 1456162,
   "hash": "db7ad23fe512dbc13a8286844fd9277c08a7ef5a",
@@ -1024,36 +970,6 @@
   "size": 736418,
   "hash": "99096e90aba45f3fb4eec5b9daa8acdb6497fa72",
   "url": "https://cdn.modrinth.com/data/Z2mXHnxP/versions/gxBGYcIL/YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar"
- },
- {
-  "path": "mods/eating-animation-1.21+1.9.72.jar",
-  "size": 1060520,
-  "hash": "d89ecd0ac342697e0d1c3aaff1daa6c81bebe2f6",
-  "url": "https://cdn.modrinth.com/data/rUgZvGzi/versions/KWZCioh0/eating-animation-1.21%2B1.9.72.jar"
- },
- {
-  "path": "mods/fallingleaves-1.17.1+1.21.1.jar",
-  "size": 170056,
-  "hash": "5210b4cb359a95c53580b1399f98e51ab0967cc5",
-  "url": "https://cdn.modrinth.com/data/WhbRG4iK/versions/Y0zS16Bk/fallingleaves-1.17.1%2B1.21.1.jar"
- },
- {
-  "path": "mods/lambdynamiclights-4.8.11+1.21.1.jar",
-  "size": 2023375,
-  "hash": "7b5afc75a094b4e8a7118f9856eec959b10f2422",
-  "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/ksaGCvSu/lambdynamiclights-4.8.11%2B1.21.1.jar"
- },
- {
-  "path": "mods/visuality-0.7.7+1.21.jar",
-  "size": 79452,
-  "hash": "8d239710c1c1983d780ad04686c3c3d0d1b1585e",
-  "url": "https://cdn.modrinth.com/data/rI0hvYcd/versions/dhKbgdIb/visuality-0.7.7%2B1.21.jar"
- },
- {
-  "path": "mods/wakes-0.4.1+1.21.1.jar",
-  "size": 268435,
-  "hash": "c4f4d09a4b9362bcc952f370ce8c8b44d662dc42",
-  "url": "https://cdn.modrinth.com/data/dlNu0RQY/versions/WuY7eJX9/wakes-0.4.1%2B1.21.1.jar"
  },
  {
   "path": "mods/afk-cinematics-1.21.1.jar",

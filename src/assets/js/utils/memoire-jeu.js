@@ -15,14 +15,33 @@
 
 const GO = 1024 ** 3
 
-/** Mémoire conseillée (en Go, par pas de 0,5) pour un PC qui a « totalGo » de mémoire. */
+/**
+ * Taille « sur l'étiquette » de la mémoire du PC : Windows montre un peu moins (7,8 Go pour 8 Go, et jusqu'à 1 ou 2 Go de moins
+ * quand la carte graphique intégrée en garde une part). On prend la taille courante juste au-dessus.
+ */
+export function memoireNominale(totalGo) {
+    if (!(totalGo > 0)) return NaN
+    for (const t of [4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]) if (totalGo <= t * 1.001) return t
+    return Math.ceil(totalGo)
+}
+
+/**
+ * Mémoire conseillée (en Go, par pas de 0,5) pour un PC qui a « totalGo » de mémoire.
+ * 3.7.32 (Eddy 17/12 : « trop de mods, ça bloque beaucoup de joueurs ») : jamais plus de la moitié de la mémoire du PC
+ * (avant : 4,5 Go sur un PC de 8 Go, 3 Go sur un PC de 4 Go). 8 Go → 4 Go, 12 Go → 6 Go, 16 Go → 6 Go, 24 Go et plus → 8 Go.
+ */
 export function memoireConseillee(totalGo) {
     if (!(totalGo > 0)) return { min: 2, max: 4 }
-    if (totalGo < 6.5) return { min: 1.5, max: 3 }   // PC de 4 à 6 Go
-    if (totalGo < 9.5) return { min: 2, max: 4.5 }   // PC de 8 Go
-    if (totalGo < 13) return { min: 3, max: 6 }      // PC de 12 Go
-    if (totalGo < 20) return { min: 4, max: 6 }      // PC de 16 Go
-    return { min: 4, max: 8 }                        // 24 Go et plus
+    const nominale = memoireNominale(totalGo)
+    let conseil
+    if (nominale <= 6) conseil = { min: 1.5, max: 3 }   // PC de 4 à 6 Go
+    else if (nominale <= 8) conseil = { min: 2, max: 4 }    // PC de 8 Go
+    else if (nominale <= 12) conseil = { min: 3, max: 6 }   // PC de 12 Go
+    else if (nominale <= 16) conseil = { min: 4, max: 6 }   // PC de 16 Go
+    else conseil = { min: 4, max: 8 }                       // 24 Go et plus
+    const moitie = Math.floor(nominale) / 2
+    const max = Math.min(conseil.max, Math.floor(moitie * 2) / 2)
+    return { min: Math.min(conseil.min, max), max }
 }
 
 /** Le plus que le jeu peut prendre sans gêner le reste du PC (2,5 Go laissés à Windows), au moins 2 Go. */

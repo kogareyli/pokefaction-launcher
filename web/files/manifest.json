@@ -78,12 +78,6 @@
         "url": "https://edge.forgecdn.net/files/6707/91/BetterF1-Fabric-1.1%2B1.21.7.jar"
     },
     {
-        "path": "mods/BetterF3-11.0.3-Fabric-1.21.1.jar",
-        "size": 1810710,
-        "hash": "22442f5594bd537ab603cb36fba70363ebb7992a",
-        "url": "https://edge.forgecdn.net/files/5873/256/BetterF3-11.0.3-Fabric-1.21.1.jar"
-    },
-    {
         "path": "mods/BetterThirdPerson-Fabric-1.21-1.9.0.jar",
         "size": 52188,
         "hash": "ea0dd2747e5d52d1b64dd29498e59602e79d9b69",
@@ -94,12 +88,6 @@
         "size": 138694,
         "hash": "8e3573f3384e7031afa663d7fe3dbbd0011bae9c",
         "url": "https://edge.forgecdn.net/files/6807/126/biomereplacer-2.1-hippo-fabric.jar"
-    },
-    {
-        "path": "mods/brb-1.10.0-rc5+1.21.jar",
-        "size": 1213168,
-        "hash": "5831fc725b9834cef7b445913a701310536b17ab",
-        "url": "https://edge.forgecdn.net/files/5512/414/brb-1.10.0-rc5%2B1.21.jar"
     },
     {
         "path": "mods/capturexp-fabric-1.7.3-1.3.0.jar",
@@ -252,12 +240,6 @@
         "url": "https://edge.forgecdn.net/files/8286/308/defaultoptions-fabric-1.21.1-21.1.7.jar"
     },
     {
-        "path": "mods/eating-animation-1.21+1.9.72.jar",
-        "size": 1060520,
-        "hash": "d89ecd0ac342697e0d1c3aaff1daa6c81bebe2f6",
-        "url": "https://cdn.modrinth.com/data/rUgZvGzi/versions/KWZCioh0/eating-animation-1.21%2B1.9.72.jar"
-    },
-    {
         "path": "mods/entityculling-fabric-1.10.5-mc1.21.1.jar",
         "size": 1595131,
         "hash": "7e8c9c44049e6575e75d1fe38d6006306b8d5623",
@@ -276,12 +258,6 @@
         "url": "https://edge.forgecdn.net/files/7930/621/entity_texture_features_1.21-fabric-7.1.jar"
     },
     {
-        "path": "mods/EuphoriaPatcher-1.9.3-r5.8.1-fabric.jar",
-        "size": 4296552,
-        "hash": "2a596436fca404cf497c1e9228d6cd9748d1fbf2",
-        "url": "https://edge.forgecdn.net/files/8177/593/EuphoriaPatcher-1.9.3-r5.8.1-fabric.jar"
-    },
-    {
         "path": "mods/fabric-api-0.116.14+1.21.1.jar",
         "size": 2451978,
         "hash": "1bc9caf399a9eadddaec3215e31594ca40fc9485",
@@ -298,12 +274,6 @@
         "size": 407156,
         "hash": "8de1af6c2ad2c3892b57f7899ea73e218b460aa7",
         "url": "https://edge.forgecdn.net/files/6467/637/factions-mc1.21-2.8.0.jar"
-    },
-    {
-        "path": "mods/fallingleaves-1.17.1+1.21.1.jar",
-        "size": 170056,
-        "hash": "5210b4cb359a95c53580b1399f98e51ab0967cc5",
-        "url": "https://cdn.modrinth.com/data/WhbRG4iK/versions/Y0zS16Bk/fallingleaves-1.17.1%2B1.21.1.jar"
     },
     {
         "path": "mods/ferritecore-7.0.3-fabric.jar",
@@ -424,12 +394,6 @@
         "size": 161045,
         "hash": "73e792eb5f120787becda4b87b6ff18b26caea50",
         "url": "https://edge.forgecdn.net/files/5460/550/krypton-0.2.8.jar"
-    },
-    {
-        "path": "mods/lambdynamiclights-4.8.11+1.21.1.jar",
-        "size": 2023375,
-        "hash": "7b5afc75a094b4e8a7118f9856eec959b10f2422",
-        "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/ksaGCvSu/lambdynamiclights-4.8.11%2B1.21.1.jar"
     },
     {
         "path": "mods/LegendaryMonuments-Cobbleverse.jar",
@@ -576,12 +540,6 @@
         "url": "https://edge.forgecdn.net/files/7544/192/NoChatRestrictions-Fabric-MC1.21.11-v1.0.0.jar"
     },
     {
-        "path": "mods/notenoughanimations-fabric-1.12.4-mc1.21.1.jar",
-        "size": 1948132,
-        "hash": "96c0939713956165b31bb65d8416770a21ea52ef",
-        "url": "https://edge.forgecdn.net/files/8274/906/notenoughanimations-fabric-1.12.4-mc1.21.1.jar"
-    },
-    {
         "path": "mods/notenoughcrashes-fabric-4.4.9+1.21.1.jar",
         "size": 601087,
         "hash": "0de122f1e94b85308bcecb0ebc40ac48c13367a9",
@@ -610,12 +568,6 @@
         "size": 71859,
         "hash": "23a4570fb52d62135d705156079e52ddfe980b94",
         "url": "https://edge.forgecdn.net/files/5679/657/paginatedadvancements-2.5.1.jar"
-    },
-    {
-        "path": "mods/particlerain-4.0.0-beta.10+1.21.1-fabric.jar",
-        "size": 608651,
-        "hash": "348a457458609372069b4101a6c88a12b55211a7",
-        "url": "https://edge.forgecdn.net/files/8055/418/particlerain-4.0.0-beta.10%2B1.21.1-fabric.jar"
     },
     {
         "path": "mods/particle_core-0.3.3+1.21.jar",
@@ -798,28 +750,10 @@
         "url": "https://edge.forgecdn.net/files/7344/673/sophisticatedstorage-1.21.1-1.3.7.9.139.jar"
     },
     {
-        "path": "mods/sound-physics-remastered-fabric-1.21.1-1.5.1.jar",
-        "size": 205671,
-        "hash": "07d9f758338ad5be38b7fa1eb32c71a7c4840ea0",
-        "url": "https://edge.forgecdn.net/files/7032/249/sound-physics-remastered-fabric-1.21.1-1.5.1.jar"
-    },
-    {
-        "path": "mods/soundsbegone-fabric-1.5.2+mc1.21.jar",
-        "size": 6151935,
-        "hash": "3ef45517426b434a2ef6092559c494a67ee1aff9",
-        "url": "https://edge.forgecdn.net/files/8312/695/soundsbegone-fabric-1.5.2%2Bmc1.21.jar"
-    },
-    {
         "path": "mods/spawnconditions-fabric-1.3-1.21.1.jar",
         "size": 91018,
         "hash": "b426f0774f259e2e40dae3fefb2e8c6edf6d253f",
         "url": "https://edge.forgecdn.net/files/9083/445/spawnconditions-fabric-1.3-1.21.1.jar"
-    },
-    {
-        "path": "mods/StackDeobfuscatorFabric-1.4.3+08e71cc.jar",
-        "size": 321213,
-        "hash": "c36982af69e6d9d9dbac52e4d6c43e8a64fc6163",
-        "url": "https://edge.forgecdn.net/files/5511/110/StackDeobfuscatorFabric-1.4.3%2B08e71cc.jar"
     },
     {
         "path": "mods/supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
@@ -874,24 +808,6 @@
         "size": 355303,
         "hash": "0b9c27925a041b3dee88bd10aa5e06ef7ee4f08d",
         "url": "https://edge.forgecdn.net/files/8252/200/villagerconfig-fabric-4.5.4%2B1.21.1.jar"
-    },
-    {
-        "path": "mods/visuality-0.7.7+1.21.jar",
-        "size": 79452,
-        "hash": "8d239710c1c1983d780ad04686c3c3d0d1b1585e",
-        "url": "https://cdn.modrinth.com/data/rI0hvYcd/versions/dhKbgdIb/visuality-0.7.7%2B1.21.jar"
-    },
-    {
-        "path": "mods/wakes-0.4.1+1.21.1.jar",
-        "size": 268435,
-        "hash": "c4f4d09a4b9362bcc952f370ce8c8b44d662dc42",
-        "url": "https://cdn.modrinth.com/data/dlNu0RQY/versions/WuY7eJX9/wakes-0.4.1%2B1.21.1.jar"
-    },
-    {
-        "path": "mods/waveycapes-fabric-1.11.3-mc1.21.1.jar",
-        "size": 1782952,
-        "hash": "c51800ebca81b48604071e31dcaa7043d4cc2272",
-        "url": "https://cdn.modrinth.com/data/kYuIpRLv/versions/NuT1fOdy/waveycapes-fabric-1.11.3-mc1.21.1.jar"
     },
     {
         "path": "mods/waystones-fabric-1.21.1-21.1.37.jar",
@@ -994,12 +910,6 @@
         "size": 245,
         "hash": "40cd8fe2850f4df3c40fcf8d1fd9b87d2eaf2990",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/biome_replacer.properties"
-    },
-    {
-        "path": "config/brb.toml",
-        "size": 296,
-        "hash": "0607533266fe12059a9138d01c19aeb8fd587b0c",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/brb.toml"
     },
     {
         "path": "config/c2me.toml",
@@ -1285,8 +1195,8 @@
     },
     {
         "path": "config/defaultoptions/options.txt",
-        "size": 4379,
-        "hash": "52dbdcbb58551e5255a13284682dd5a3e755ed04",
+        "size": 4306,
+        "hash": "0a2aa2fcf32d9eda9dd3e5448d86e9fe390f0bd7",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/defaultoptions/options.txt"
     },
     {
@@ -1324,18 +1234,6 @@
         "size": 28,
         "hash": "1573fc320a363b30a1a5e4cae1d4596ec177085d",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/etf_warnings.json"
-    },
-    {
-        "path": "config/euphoria_patcher/.data.json",
-        "size": 163,
-        "hash": "7806a0f4466d013756b96295165afa6f9c43b2f4",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/euphoria_patcher/.data.json"
-    },
-    {
-        "path": "config/euphoria_patcher/settings.toml",
-        "size": 2636,
-        "hash": "5c62df68cdb3e8939ce20ec756216648fc9a7681",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/euphoria_patcher/settings.toml"
     },
     {
         "path": "config/fabric/indigo-renderer.properties",
@@ -1734,12 +1632,6 @@
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/nethermap.toml"
     },
     {
-        "path": "config/notenoughanimations.json",
-        "size": 3357,
-        "hash": "ea4648f60613f7140fc3d47f238c7fb3ff5b95ae",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/notenoughanimations.json"
-    },
-    {
         "path": "config/notenoughcrashes.json",
         "size": 156,
         "hash": "2b792fb7eb312e343c5f5fae080e967de0aae1f7",
@@ -1762,12 +1654,6 @@
         "size": 343,
         "hash": "12e4f5a5dcd3702c0e31f23bca9d4a581a41e458",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/PaginatedAdvancements.json5"
-    },
-    {
-        "path": "config/particlerain/config.json",
-        "size": 1342,
-        "hash": "076d15e0e3885f40e9f813f86f4ea54d6b8f41a5",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/particlerain/config.json"
     },
     {
         "path": "config/particle_core_config.toml",
@@ -1932,40 +1818,10 @@
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/sophisticatedstorage-common.toml"
     },
     {
-        "path": "config/sound_physics_remastered/occlusion.properties",
-        "size": 4879,
-        "hash": "5eac9cfb94e24fa3256faab120c97e3d1615cce5",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/sound_physics_remastered/occlusion.properties"
-    },
-    {
-        "path": "config/sound_physics_remastered/reflectivity.properties",
-        "size": 4713,
-        "hash": "95feb43eb67757038518212b08739cb39bb9763e",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/sound_physics_remastered/reflectivity.properties"
-    },
-    {
-        "path": "config/sound_physics_remastered/soundphysics.properties",
-        "size": 5104,
-        "hash": "d28f5f62aebcbe96ce0ad333b8cb8298776d20f8",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/sound_physics_remastered/soundphysics.properties"
-    },
-    {
-        "path": "config/sound_physics_remastered/sound_rates.properties",
-        "size": 80539,
-        "hash": "df81fb7cad700c0614437c9fe298e9a829634d28",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/sound_physics_remastered/sound_rates.properties"
-    },
-    {
         "path": "config/spawnconditions.json",
         "size": 3003,
         "hash": "5da921036282b34a1f8688a20eb4ae8f217ff26a",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/spawnconditions.json"
-    },
-    {
-        "path": "config/stackdeobf.json",
-        "size": 130,
-        "hash": "f64f26adf375e4982c7f081c8e38865084294303",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/stackdeobf.json"
     },
     {
         "path": "config/tim_core.json",
@@ -2316,12 +2172,6 @@
         "url": "https://edge.forgecdn.net/files/7550/982/Fully%20Hisuian%20Starters%201.1.1.zip"
     },
     {
-        "path": "resourcepacks/Glowing Trim Armors MG-5.0.zip",
-        "size": 13429945,
-        "hash": "5d3b2a9b4ca0f1aa5f98d1c2ac424bfad296657c",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/resourcepacks/Glowing%20Trim%20Armors%20MG-5.0.zip"
-    },
-    {
         "path": "resourcepacks/Icon Fresh 0.4.zip",
         "size": 852471,
         "hash": "b9ddfb4614220612c7492666db730393954435b8",
@@ -2398,12 +2248,6 @@
         "size": 3148542,
         "hash": "b683791ddfbbde25c0450133f789ebc6fa9f2c7d",
         "url": "https://cdn.modrinth.com/data/lIDAJAby/versions/sPztKDIi/Cobblemotion_v1.5.1.zip"
-    },
-    {
-        "path": "config/soundsbegone.json",
-        "size": 121,
-        "hash": "1a7b32ab7f9ea3217e065d7aad6222f72da74673",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/soundsbegone.json"
     },
     {
         "path": "mods/hakks_christmas-1.1.1-mc1.21.1.jar",
