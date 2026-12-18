@@ -517,15 +517,15 @@
     },
     {
         "path": "mods/pokefaction-core-6.18.0.jar",
-        "size":49643958,
-        "hash":"f676beebd0678bd2de11bd117bd3464e86550e21",
+        "size":37695652,
+        "hash":"ec494103d23095443ab6b340dcc618f1ae3ec37f",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-core-6.18.0.jar"
     },
     {
-        "path": "mods/pokefaction-voix-1.0.jar",
-        "size": 32716361,
-        "hash": "b7331d65e9da548ca87ac16a1495ef504786d9b3",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-voix-1.0.jar"
+        "path": "mods/pokefaction-voix-1.2.jar",
+        "size": 18040930,
+        "hash": "79b4a4fad0b323a5b6f715dff03dc64c89ded48f",
+        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/pokefaction-voix-1.2.jar"
     },
     {
         "path": "mods/rctapi-fabric-1.21.1-0.15.2-beta.jar",
