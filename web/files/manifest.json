@@ -12,12 +12,6 @@
         "url": "https://edge.forgecdn.net/files/7585/679/accessories_compat_layer-fabric-0.1.12%2B1.21.1.jar"
     },
     {
-        "path": "mods/advancementdisable-fabric-1.0.1+1.21.jar",
-        "size": 430412,
-        "hash": "8bff07c3254e04ed4926051684f3af92151c650f",
-        "url": "https://edge.forgecdn.net/files/5510/149/advancementdisable-fabric-1.0.1%2B1.21.jar"
-    },
-    {
         "path": "mods/AdvancementPlaques-1.21.1-fabric-1.6.8.jar",
         "size": 195505,
         "hash": "e3a5a514bbcc18e2c4e3bc251eb9f48e64217405",
@@ -48,12 +42,6 @@
         "url": "https://edge.forgecdn.net/files/8424/819/balm-fabric-1.21.1-21.0.63.jar"
     },
     {
-        "path": "mods/beautify-2.0.0+1.21.1.jar",
-        "size": 837607,
-        "hash": "7b22fbf4997200c8f210a016f7af36309f52a1e1",
-        "url": "https://edge.forgecdn.net/files/7553/989/beautify-2.0.0%2B1.21.1.jar"
-    },
-    {
         "path": "mods/better-pokedex-scanner-1.0.0.jar",
         "size": 350293,
         "hash": "cfb76dc69acbe4ec18a7f59b0911c7399afd671e",
@@ -82,24 +70,6 @@
         "size": 52188,
         "hash": "ea0dd2747e5d52d1b64dd29498e59602e79d9b69",
         "url": "https://edge.forgecdn.net/files/5439/141/BetterThirdPerson-Fabric-1.21-1.9.0.jar"
-    },
-    {
-        "path": "mods/biomereplacer-2.1-hippo-fabric.jar",
-        "size": 138694,
-        "hash": "8e3573f3384e7031afa663d7fe3dbbd0011bae9c",
-        "url": "https://edge.forgecdn.net/files/6807/126/biomereplacer-2.1-hippo-fabric.jar"
-    },
-    {
-        "path": "mods/capturexp-fabric-1.7.3-1.3.0.jar",
-        "size": 22848,
-        "hash": "fe935920b30c7cce657c2fa5e4dd27f36ea640cf",
-        "url": "https://edge.forgecdn.net/files/7568/498/capturexp-fabric-1.7.3-1.3.0.jar"
-    },
-    {
-        "path": "mods/Carved Wood-fabric-1.21.1-1.9.7-B.jar",
-        "size": 2891665,
-        "hash": "af0a1cf8ad03421cb3e5522db432b5c224317309",
-        "url": "https://edge.forgecdn.net/files/8444/854/Carved%20Wood-fabric-1.21.1-1.9.7-B.jar"
     },
     {
         "path": "mods/catchindicator-fabric-1.7.0.jar",
@@ -214,12 +184,6 @@
         "size": 83679,
         "hash": "22d2407311298d0185b606aa1dd03ae33b98dff3",
         "url": "https://edge.forgecdn.net/files/6368/974/Controlling-fabric-1.21.1-19.0.5.jar"
-    },
-    {
-        "path": "mods/cupboard-fabric-1.21.1-4.2.jar",
-        "size": 27680,
-        "hash": "c790bd1c15a216f0291a99ac1e4dc1f4829270fc",
-        "url": "https://edge.forgecdn.net/files/8888/955/cupboard-fabric-1.21.1-4.2.jar"
     },
     {
         "path": "mods/customsplashscreen-2.2.0.jar",
@@ -366,12 +330,6 @@
         "url": "https://edge.forgecdn.net/files/8348/516/ImmediatelyFast-Fabric-1.6.11%2B1.21.1.jar"
     },
     {
-        "path": "mods/Incendium_1.21.x_v5.4.4.jar",
-        "size": 4267528,
-        "hash": "40da6da25ec45c4d88447733255e4281b6f22fef",
-        "url": "https://cdn.modrinth.com/data/ZVzW5oNS/versions/7mVvV9Th/Incendium_1.21.x_v5.4.4.jar"
-    },
-    {
         "path": "mods/infinite-music-0.4.6.jar",
         "size": 45913,
         "hash": "72ac27231cd80aab7ea509da6694c3696dc4c96a",
@@ -402,12 +360,6 @@
         "url": "https://edge.forgecdn.net/files/7564/151/LegendaryMonuments-Cobbleverse.jar"
     },
     {
-        "path": "mods/lenientdeath-1.2.5+1.21.1.jar",
-        "size": 920915,
-        "hash": "cca7eb614db1053e9b8f8f413bc7bc82edcd472a",
-        "url": "https://edge.forgecdn.net/files/5619/920/lenientdeath-1.2.5%2B1.21.1.jar"
-    },
-    {
         "path": "mods/libjf-3.17.3.jar",
         "size": 1283376,
         "hash": "2a08178e0ce192f209f1f230e7ff211157563734",
@@ -424,18 +376,6 @@
         "size": 1012926,
         "hash": "64ad3ad81a0c0227b14c8010fd006d90a6a24f0e",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/lithostitched-1.8.1-fabric-21.1-aw.jar"
-    },
-    {
-        "path": "mods/logprot-fabric-1.21-3.5.jar",
-        "size": 14813,
-        "hash": "f21ba69783586fe70f7ce036c06160591687a999",
-        "url": "https://edge.forgecdn.net/files/6293/746/logprot-fabric-1.21-3.5.jar"
-    },
-    {
-        "path": "mods/Luckys-Cozyhome-Refurnished-1.1.20.jar",
-        "size": 3121070,
-        "hash": "e65e20f982be0be2bf5e94101f560049b0463ab3",
-        "url": "https://edge.forgecdn.net/files/7273/189/Luckys-Cozyhome-Refurnished-1.1.20.jar"
     },
     {
         "path": "mods/LumyMon-0.6.6.jar",
@@ -462,18 +402,6 @@
         "url": "https://edge.forgecdn.net/files/6772/64/midnightlib-1.7.5-fabric%2B1.21.1.jar"
     },
     {
-        "path": "mods/moar-concrete-1.3.1.jar",
-        "size": 777538,
-        "hash": "541410660ff1198e24b99e007267a7ec256498e2",
-        "url": "https://cdn.modrinth.com/data/lXDzrLAm/versions/hG50ZysI/moar-concrete-1.3.1.jar"
-    },
-    {
-        "path": "mods/MobsBeGone-0.0.7.jar",
-        "size": 9837,
-        "hash": "6335518bd5ebce9734669f5ed5fb0df3e7ceabb4",
-        "url": "https://edge.forgecdn.net/files/6742/844/MobsBeGone-0.0.7.jar"
-    },
-    {
         "path": "mods/modernfix-fabric-5.25.1+mc1.21.1.jar",
         "size": 471258,
         "hash": "4ab39e9c736e7204146792c545ec5b29fc0a3872",
@@ -484,18 +412,6 @@
         "size": 973059,
         "hash": "8af1b0b9ee18eab5cd5e5c97c497f0e473c49e9a",
         "url": "https://edge.forgecdn.net/files/7808/443/modmenu-11.0.4.jar"
-    },
-    {
-        "path": "mods/MoogsEndStructures-universal-1.21-2.1.1.jar",
-        "size": 2285901,
-        "hash": "ef5f57f0e5d06a2f8bec5c073e01ddb061ad477a",
-        "url": "https://cdn.modrinth.com/data/r4PuRGfV/versions/S7bUhX4n/MoogsEndStructures-universal-1.21-2.1.1.jar"
-    },
-    {
-        "path": "mods/MoogsStructureLib-fabric-1.21.1-3.4.2.jar",
-        "size": 1092175,
-        "hash": "9e2bb2e9452c5edb1ee1fc87db6b897125417888",
-        "url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/wwRK5XgA/MoogsStructureLib-fabric-1.21.1-3.4.2.jar"
     },
     {
         "path": "mods/MoreCobblemonTweaks-fabric-1.3.3.jar",
@@ -526,12 +442,6 @@
         "size": 21464,
         "hash": "4a4849b36757a268253a3a87b4a02b60f59816a6",
         "url": "https://cdn.modrinth.com/data/fdtm99de/versions/BEfm3cNd/nethermap-4.0.0-1.21.1.jar"
-    },
-    {
-        "path": "mods/netherportalfix-fabric-1.21.1-21.1.3.jar",
-        "size": 213294,
-        "hash": "970677295778926b09c3539b38e884854bc4d3c7",
-        "url": "https://edge.forgecdn.net/files/6204/47/netherportalfix-fabric-1.21.1-21.1.3.jar"
     },
     {
         "path": "mods/NoChatRestrictions-Fabric-MC1.21.11-v1.0.0.jar",
@@ -606,12 +516,6 @@
         "url": "https://edge.forgecdn.net/files/7886/106/playerxp-fabric-1.0.9%2B1.21.1.jar"
     },
     {
-        "path": "mods/pokeblocks-1.4.0-1.21.1.jar",
-        "size": 1606467,
-        "hash": "74a6bb7102596b326d07f64281ee80aca0eedaa6",
-        "url": "https://edge.forgecdn.net/files/6376/530/pokeblocks-1.4.0-1.21.1.jar"
-    },
-    {
         "path": "mods/pokefaction-core-6.18.0.jar",
         "size":49643958,
         "hash":"f676beebd0678bd2de11bd117bd3464e86550e21",
@@ -646,12 +550,6 @@
         "size": 259211,
         "hash": "aca62b29c1b2a9ec73f321aceeeceaeaaec53744",
         "url": "https://edge.forgecdn.net/files/8410/879/reeses-sodium-options-fabric-2.2.3%2Bmc1.21.1.jar"
-    },
-    {
-        "path": "mods/repurposed_structures-7.5.21+1.21.1-fabric.jar",
-        "size": 8202318,
-        "hash": "edbe14eb66baf532a59b5c0095cbec2ce2c8b950",
-        "url": "https://edge.forgecdn.net/files/8237/898/repurposed_structures-7.5.21%2B1.21.1-fabric.jar"
     },
     {
         "path": "mods/resourcefullib-fabric-1.21-3.0.12.jar",
@@ -702,12 +600,6 @@
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/mods/SereneSeasons-fabric-1.21.1-10.1.0.9.jar"
     },
     {
-        "path": "mods/simplehomes-fabric-1.21.1-1.0.0.jar",
-        "size": 12300,
-        "hash": "962872c32ef75a21e5dae3adb93e211f79a53ad4",
-        "url": "https://edge.forgecdn.net/files/8360/693/simplehomes-fabric-1.21.1-1.0.0.jar"
-    },
-    {
         "path": "mods/simpletpa-fabric-1.21.1-1.1.0.jar",
         "size": 30864,
         "hash": "29e38954300c8d37c99964d34a1963537358c8dc",
@@ -750,12 +642,6 @@
         "url": "https://edge.forgecdn.net/files/7344/673/sophisticatedstorage-1.21.1-1.3.7.9.139.jar"
     },
     {
-        "path": "mods/spawnconditions-fabric-1.3-1.21.1.jar",
-        "size": 91018,
-        "hash": "b426f0774f259e2e40dae3fefb2e8c6edf6d253f",
-        "url": "https://edge.forgecdn.net/files/9083/445/spawnconditions-fabric-1.3-1.21.1.jar"
-    },
-    {
         "path": "mods/supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
         "size": 206993,
         "hash": "8427e42f1db8ea7b4b6c21cc94bfcfa398f0ff63",
@@ -766,12 +652,6 @@
         "size": 616830,
         "hash": "0091085edb9435f6eefc2ff562fcc8cffbc05981",
         "url": "https://edge.forgecdn.net/files/7783/365/supermartijn642corelib-1.1.21-fabric-mc1.21.jar"
-    },
-    {
-        "path": "mods/Terralith_1.21.x_v2.5.8.jar",
-        "size": 3115385,
-        "hash": "bee0cfb1a8cd4bf3d96bccea224fb45d74de9085",
-        "url": "https://edge.forgecdn.net/files/6090/387/Terralith_1.21.x_v2.5.8.jar"
     },
     {
         "path": "mods/timcore-fabric-1.7.3-1.32.0.jar",
@@ -834,34 +714,10 @@
         "url": "https://edge.forgecdn.net/files/7437/855/yet_another_config_lib_v3-3.8.2%2B1.21.1-fabric.jar"
     },
     {
-        "path": "mods/YungsApi-1.21.1-Fabric-5.1.9.jar",
-        "size": 1284146,
-        "hash": "28f46d1f21cf5b1ccb2efbccda6ba66ab2168407",
-        "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/9rzwORd6/YungsApi-1.21.1-Fabric-5.1.9.jar"
-    },
-    {
-        "path": "mods/YungsBetterEndIsland-1.21.1-Fabric-3.1.2.jar",
-        "size": 522278,
-        "hash": "22baef6e01ec03f9c340ce79750954557ef0a758",
-        "url": "https://cdn.modrinth.com/data/2BwBOmBQ/versions/zpUYcjIg/YungsBetterEndIsland-1.21.1-Fabric-3.1.2.jar"
-    },
-    {
-        "path": "mods/YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar",
-        "size": 736418,
-        "hash": "99096e90aba45f3fb4eec5b9daa8acdb6497fa72",
-        "url": "https://cdn.modrinth.com/data/Z2mXHnxP/versions/gxBGYcIL/YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar"
-    },
-    {
         "path": "mods/zamega-fabric-1.7.3.jar",
         "size": 2387420,
         "hash": "cefe9c25fc69f5c5da95a89225f7740377b3e58c",
         "url": "https://edge.forgecdn.net/files/7961/235/zamega-fabric-1.7.3.jar"
-    },
-    {
-        "path": "mods/zfastnoise-1.0.13+1.21.jar",
-        "size": 38857,
-        "hash": "9cd00c39b86e81e9ed11ce8148739bc3889c7c60",
-        "url": "https://edge.forgecdn.net/files/8393/128/zfastnoise-1.0.13%2B1.21.jar"
     },
     {
         "path": "mods/zoomify-2.15.2+1.21.1.jar",
@@ -894,22 +750,10 @@
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/badoptimizations.txt"
     },
     {
-        "path": "config/beautify.json",
-        "size": 118,
-        "hash": "549a62f65a167a466006fbee8e38c991ca47f068",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/beautify.json"
-    },
-    {
         "path": "config/betterthirdperson.json5",
         "size": 639,
         "hash": "ccc4ce55f817522bcb4291c77aad39523a2ee368",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/betterthirdperson.json5"
-    },
-    {
-        "path": "config/biome_replacer.properties",
-        "size": 245,
-        "hash": "40cd8fe2850f4df3c40fcf8d1fd9b87d2eaf2990",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/biome_replacer.properties"
     },
     {
         "path": "config/c2me.toml",
@@ -928,12 +772,6 @@
         "size": 452,
         "hash": "0034d877ec2ea3155efaf54db8549db1e094f003",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/cardinal-components-api.properties"
-    },
-    {
-        "path": "config/carved_wood-common.json",
-        "size": 703,
-        "hash": "206bbfb89d16aa2596dbd6b3fd3bab053f03e659",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/carved_wood-common.json"
     },
     {
         "path": "config/catchindicator-client.cfg",
@@ -1506,12 +1344,6 @@
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/konkrete/locals/pt_br.local"
     },
     {
-        "path": "config/lenientdeath.json5",
-        "size": 19144,
-        "hash": "1db1dc9229e898f3105bef5560f79f5e1ab5c9f5",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/lenientdeath.json5"
-    },
-    {
         "path": "config/libjf-config-core-v2.json5",
         "size": 29,
         "hash": "2fa1a32880c95b62e832e8c90376c75939b79057",
@@ -1558,12 +1390,6 @@
         "size": 34,
         "hash": "9a5bd042eb352a8d2fb2f946bba8d31d463abd37",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/midnightlib.json"
-    },
-    {
-        "path": "config/mobsbegone-blacklist.json",
-        "size": 2,
-        "hash": "97d170e1550eee4afc0af065b78cda302a97674c",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/mobsbegone-blacklist.json"
     },
     {
         "path": "config/modernfix-mixins.properties",
@@ -1704,12 +1530,6 @@
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/rctmod-client.toml"
     },
     {
-        "path": "config/repurposed_structures.json",
-        "size": 88,
-        "hash": "ea91ce24f5adb02243913975b0cb855cfaf77f7c",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/repurposed_structures.json"
-    },
-    {
         "path": "config/resourcepackoverrides.json",
         "size": 27,
         "hash": "75ed4e7203cce0a4b6ddc64378ba1bd286de66c0",
@@ -1816,12 +1636,6 @@
         "size": 186,
         "hash": "d578e18d501ad877880d4e8505fdfde1dfb1367a",
         "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/sophisticatedstorage-common.toml"
-    },
-    {
-        "path": "config/spawnconditions.json",
-        "size": 3003,
-        "hash": "5da921036282b34a1f8688a20eb4ae8f217ff26a",
-        "url": "https://raw.githubusercontent.com/kogareyli/pokefaction-launcher/main/web/files/config/spawnconditions.json"
     },
     {
         "path": "config/tim_core.json",
